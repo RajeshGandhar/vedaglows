@@ -16,23 +16,27 @@ const SITE = "https://vedaglows.com";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VedaGlows | 28-Day Ayurvedic Skin Reset Kit" },
+      { title: "VedaGlows | Ayurvedic Skin Reset Kit | From ₹499" },
       {
         name: "description",
         content:
-          "A simple 28-day Ayurvedic ritual to reduce breakouts, balance oil and restore your natural glow. Made for Indian skin.",
+          "Buy the VedaGlows 28-day Ayurvedic skin reset kit from ₹499. Gentle daily rituals for clearer, calmer skin with free shipping and COD.",
       },
-      { property: "og:title", content: "VedaGlows | 28-Day Ayurvedic Skin Reset Kit" },
+      { property: "og:title", content: "VedaGlows | Ayurvedic Skin Reset Kit | From ₹499" },
       {
         property: "og:description",
         content:
-          "Clear skin without the guesswork. A premium 28-day Ayurvedic ritual made for Indian skin.",
+          "Buy the VedaGlows 28-day Ayurvedic skin reset kit from ₹499. Gentle daily rituals for clearer, calmer skin with free shipping and COD.",
       },
       { property: "og:url", content: `${SITE}/` },
-      { property: "og:image", content: `${SITE}${"/assets/kit-hero-new.webp"}` },
-      { name: "twitter:title", content: "VedaGlows | 28-Day Ayurvedic Skin Reset Kit" },
-      { name: "twitter:description", content: "Clear skin without the guesswork. A premium 28-day Ayurvedic ritual made for Indian skin." },
-      { name: "twitter:image", content: `${SITE}${"/assets/kit-hero-new.webp"}` },
+      { property: "og:image", content: `${SITE}/assets/og-home.png` },
+      { name: "twitter:title", content: "VedaGlows | Ayurvedic Skin Reset Kit | From ₹499" },
+      {
+        name: "twitter:description",
+        content:
+          "Buy the VedaGlows 28-day Ayurvedic skin reset kit from ₹499. Gentle daily rituals for clearer, calmer skin with free shipping and COD.",
+      },
+      { name: "twitter:image", content: `${SITE}/assets/og-home.png` },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -50,8 +54,9 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Product",
           name: "VedaGlows 28-Day Skin Reset Kit",
-          image: [`${SITE}${"/assets/kit-hero-new.webp"}`],
-          description: "A 3-step Ayurvedic ritual — Daily Clean, Glow Repair, Deep Detox — made for Indian skin.",
+          image: [`${SITE}/assets/og-home.png`],
+          description:
+            "The VedaGlows 28-day Ayurvedic skin reset kit from ₹499 for clearer, calmer skin with daily rituals made for Indian skin.",
           brand: { "@type": "Brand", name: "VedaGlows" },
           offers: {
             "@type": "Offer",
@@ -83,14 +88,30 @@ function Index() {
     <main className="min-h-screen bg-[color:var(--ivory)]">
       <Navbar />
       <Hero />
-      <div className="cv-auto"><StoryProblem /></div>
-      <div className="cv-auto"><Results /></div>
-      <div className="cv-auto"><Formula /></div>
-      <div className="cv-auto"><StarterKit /></div>
-      <div className="cv-auto"><Trust /></div>
-      <div className="cv-auto"><Ritual /></div>
-      <div className="cv-auto"><Reset /></div>
-      <div className="cv-auto"><Footer /></div>
+      <div className="cv-auto">
+        <StoryProblem />
+      </div>
+      <div className="cv-auto">
+        <Results />
+      </div>
+      <div className="cv-auto">
+        <Formula />
+      </div>
+      <div className="cv-auto">
+        <StarterKit />
+      </div>
+      <div className="cv-auto">
+        <Trust />
+      </div>
+      <div className="cv-auto">
+        <Ritual />
+      </div>
+      <div className="cv-auto">
+        <Reset />
+      </div>
+      <div className="cv-auto">
+        <Footer />
+      </div>
     </main>
   );
 }

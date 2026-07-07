@@ -79,18 +79,32 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VedaGlows | Premium Skincare & Wellness" },
-      { name: "description", content: "Discover VedaGlows, your destination for premium skincare, beauty, and wellness products. Shop our exclusive collections today." },
+      { title: "VedaGlows | Ayurvedic Skin Reset Kit | From ₹499" },
+      {
+        name: "description",
+        content:
+          "Discover the VedaGlows 28-day Ayurvedic skin reset kit from ₹499. Gentle daily rituals for clearer, calmer skin with free shipping and COD.",
+      },
       { name: "author", content: "VedaGlows" },
-      { property: "og:title", content: "VedaGlows | Premium Skincare & Wellness" },
-      { property: "og:description", content: "Discover VedaGlows, your destination for premium skincare, beauty, and wellness products. Shop our exclusive collections today." },
+      { property: "og:title", content: "VedaGlows | Ayurvedic Skin Reset Kit | From ₹499" },
+      {
+        property: "og:description",
+        content:
+          "Discover the VedaGlows 28-day Ayurvedic skin reset kit from ₹499. Gentle daily rituals for clearer, calmer skin with free shipping and COD.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "VedaGlows" },
       { property: "og:url", content: "https://vedaglows.com" },
+      { property: "og:image", content: "https://vedaglows.com/assets/og-home.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@VedaGlows" },
-      { name: "twitter:title", content: "VedaGlows | Premium Skincare & Wellness" },
-      { name: "twitter:description", content: "Discover VedaGlows, your destination for premium skincare, beauty, and wellness products. Shop our exclusive collections today." },
+      { name: "twitter:title", content: "VedaGlows | Ayurvedic Skin Reset Kit | From ₹499" },
+      {
+        name: "twitter:description",
+        content:
+          "Discover the VedaGlows 28-day Ayurvedic skin reset kit from ₹499. Gentle daily rituals for clearer, calmer skin with free shipping and COD.",
+      },
+      { name: "twitter:image", content: "https://vedaglows.com/assets/og-home.png" },
     ],
     links: [
       {
@@ -136,4 +150,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-
