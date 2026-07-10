@@ -8,17 +8,34 @@ export function useAuth() {
 
   useEffect(() => {
     let mounted = true;
-    supabase.auth.getSession().then(({ data }) => {
-      if (!mounted) return;
-      setUser(data.session?.user ?? null);
-      setLoading(false);
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-      setUser(session?.user ?? null);
-    });
+    let authSubscription: { unsubscribe: () => void } | undefined;
+
+    const loadSession = async () => {
+      try {
+        const { data } = await supabase.auth.getSession();
+        if (!mounted) return;
+        setUser(data.session?.user ?? null);
+      } catch (error) {
+        console.warn("[Auth] Unable to initialize session", error);
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    };
+
+    void loadSession();
+
+    try {
+      const { data } = supabase.auth.onAuthStateChange((_e, session) => {
+        setUser(session?.user ?? null);
+      });
+      authSubscription = data.subscription;
+    } catch (error) {
+      console.warn("[Auth] Unable to subscribe to auth changes", error);
+    }
+
     return () => {
       mounted = false;
-      sub.subscription.unsubscribe();
+      authSubscription?.unsubscribe?.();
     };
   }, []);
 
