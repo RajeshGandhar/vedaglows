@@ -19,21 +19,19 @@ function LoginSuccessPage() {
       }}
     >
       <Navbar />
-      
+
       {/* Soft texture overlay */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.35] mix-blend-multiply"
         style={{
-          backgroundImage:
-            "radial-gradient(rgba(20,58,42,0.06) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(rgba(20,58,42,0.06) 1px, transparent 1px)",
           backgroundSize: "22px 22px",
         }}
       />
 
       <div className="flex-1 flex items-center justify-center p-4 relative z-10 pt-20">
         <div className="max-w-md w-full bg-white/80 backdrop-blur-xl border border-foreground/8 shadow-2xl rounded-[2rem] p-8 md:p-12 text-center relative overflow-hidden">
-          
           {/* Decorative glows */}
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#D4B978]/20 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2" />
           <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#3F8E5E]/20 blur-3xl rounded-full -translate-x-1/2 translate-y-1/2" />
@@ -47,11 +45,10 @@ function LoginSuccessPage() {
           <span className="inline-block text-[10px] tracking-[0.34em] uppercase text-[#143A2A]/70 font-semibold mb-2">
             Welcome Back
           </span>
-          <h1 className="font-serif italic text-4xl text-[#143A2A] mb-4">
-            Successfully Logged In
-          </h1>
+          <h1 className="font-serif italic text-4xl text-[#143A2A] mb-4">Successfully Logged In</h1>
           <p className="text-foreground/70 text-sm mb-10 leading-relaxed">
-            Your VedaGlows account is ready. Track your orders, view your rewards, or continue your skin reset journey.
+            Your VedaGlows account is ready. Track your orders, view your rewards, or continue your
+            skin reset journey.
           </p>
 
           <div className="flex flex-col gap-3">

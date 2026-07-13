@@ -3,7 +3,17 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useRouterState } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { X, Sparkles, ShoppingBag, ArrowRight, Check, Clock, Gift, Package, BadgeCheck } from "lucide-react";
+import {
+  X,
+  Sparkles,
+  ShoppingBag,
+  ArrowRight,
+  Check,
+  Clock,
+  Gift,
+  Package,
+  BadgeCheck,
+} from "lucide-react";
 import { getPopupSettings, type PopupConfig } from "@/lib/popup-settings.functions";
 import { getCompletedOrderCount } from "@/lib/orders.functions";
 import { usePopups } from "@/lib/popups-store";
@@ -15,7 +25,15 @@ const INK = "#143A2A";
 const GOLD = "#C9A86A";
 const IVORY = "#F4ECDC";
 
-function Shell({ onClose, children, maxW = "max-w-md" }: { onClose: () => void; children: React.ReactNode; maxW?: string }) {
+function Shell({
+  onClose,
+  children,
+  maxW = "max-w-md",
+}: {
+  onClose: () => void;
+  children: React.ReactNode;
+  maxW?: string;
+}) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
@@ -63,30 +81,52 @@ function BundleUpgradeDialog({ cfg }: { cfg: PopupConfig["bundleUpgrade"] }) {
   return (
     <Shell onClose={() => handle(false)}>
       <div className="p-6 sm:p-7">
-        <div className="flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase" style={{ color: GOLD }}>
+        <div
+          className="flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase"
+          style={{ color: GOLD }}
+        >
           <Sparkles className="h-3.5 w-3.5" /> Limited Bundle
         </div>
-        <h3 className="mt-2 font-serif italic font-light text-[1.7rem] sm:text-[2rem] leading-tight" style={{ color: INK }}>
+        <h3
+          className="mt-2 font-serif italic font-light text-[1.7rem] sm:text-[2rem] leading-tight"
+          style={{ color: INK }}
+        >
           {cfg.title}
         </h3>
         <p className="mt-1.5 text-sm text-foreground/70">{cfg.subtitle}</p>
 
-        <div className="mt-5 rounded-2xl p-4 sm:p-5" style={{ background: "rgba(20,58,42,0.05)", border: "1px solid rgba(20,58,42,0.12)" }}>
+        <div
+          className="mt-5 rounded-2xl p-4 sm:p-5"
+          style={{ background: "rgba(20,58,42,0.05)", border: "1px solid rgba(20,58,42,0.12)" }}
+        >
           <div className="flex items-end justify-between gap-3">
             <div>
-              <div className="text-[10px] tracking-[0.3em] uppercase text-foreground/55">2 Kits</div>
-              <div className="font-serif text-3xl sm:text-4xl" style={{ color: INK }}>{inr(twoPack)}</div>
-              <div className="text-xs text-foreground/55 line-through mt-0.5">{inr(twoSep)} separately</div>
+              <div className="text-[10px] tracking-[0.3em] uppercase text-foreground/55">
+                2 Kits
+              </div>
+              <div className="font-serif text-3xl sm:text-4xl" style={{ color: INK }}>
+                {inr(twoPack)}
+              </div>
+              <div className="text-xs text-foreground/55 line-through mt-0.5">
+                {inr(twoSep)} separately
+              </div>
             </div>
             <div
               className="text-[10px] font-semibold tracking-[0.22em] uppercase px-2.5 py-1 rounded-full"
-              style={{ background: `linear-gradient(135deg, ${GOLD} 0%, #E8C98A 100%)`, color: INK }}
+              style={{
+                background: `linear-gradient(135deg, ${GOLD} 0%, #E8C98A 100%)`,
+                color: INK,
+              }}
             >
               Save {inr(saved)}
             </div>
           </div>
           <ul className="mt-3 grid gap-1.5 text-[13px] text-foreground/80">
-            {["56 days of complete ritual", "Free shipping included", "Stays sealed — 24 month shelf life"].map((b) => (
+            {[
+              "56 days of complete ritual",
+              "Free shipping included",
+              "Stays sealed — 24 month shelf life",
+            ].map((b) => (
               <li key={b} className="flex items-center gap-2">
                 <Check className="h-3.5 w-3.5" style={{ color: INK }} strokeWidth={2.4} /> {b}
               </li>
@@ -98,11 +138,18 @@ function BundleUpgradeDialog({ cfg }: { cfg: PopupConfig["bundleUpgrade"] }) {
           <button
             onClick={() => handle(true)}
             className="w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[11.5px] tracking-[0.28em] uppercase font-semibold transition-transform hover:-translate-y-0.5"
-            style={{ background: `linear-gradient(135deg, ${INK} 0%, #1F5A40 100%)`, color: IVORY, boxShadow: "0 14px 28px -10px rgba(20,58,42,0.5)" }}
+            style={{
+              background: `linear-gradient(135deg, ${INK} 0%, #1F5A40 100%)`,
+              color: IVORY,
+              boxShadow: "0 14px 28px -10px rgba(20,58,42,0.5)",
+            }}
           >
             <ShoppingBag className="h-4 w-4" /> {cfg.primaryCta} · {inr(twoPack)}
           </button>
-          <button onClick={() => handle(false)} className="w-full rounded-full px-6 py-3 text-[11px] tracking-[0.28em] uppercase text-foreground/65 hover:text-foreground">
+          <button
+            onClick={() => handle(false)}
+            className="w-full rounded-full px-6 py-3 text-[11px] tracking-[0.28em] uppercase text-foreground/65 hover:text-foreground"
+          >
             {cfg.secondaryCta} · {inr(oneKit)}
           </button>
         </div>
@@ -130,27 +177,49 @@ function ExitIntentDialog({ cfg }: { cfg: PopupConfig["exitIntent"] }) {
   return (
     <Shell onClose={close}>
       <div className="relative p-6 sm:p-7 text-center">
-        <div className="mx-auto w-12 h-12 rounded-full grid place-items-center" style={{ background: `linear-gradient(135deg, ${GOLD} 0%, #E8C98A 100%)` }}>
+        <div
+          className="mx-auto w-12 h-12 rounded-full grid place-items-center"
+          style={{ background: `linear-gradient(135deg, ${GOLD} 0%, #E8C98A 100%)` }}
+        >
           <Gift className="h-5 w-5" style={{ color: INK }} />
         </div>
-        <h3 className="mt-3 font-serif italic font-light text-[1.7rem] sm:text-[2rem] leading-tight" style={{ color: INK }}>{cfg.title}</h3>
+        <h3
+          className="mt-3 font-serif italic font-light text-[1.7rem] sm:text-[2rem] leading-tight"
+          style={{ color: INK }}
+        >
+          {cfg.title}
+        </h3>
         <p className="mt-1.5 text-sm text-foreground/70">{cfg.subtitle}</p>
 
-        <div className="mt-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs" style={{ background: "rgba(20,58,42,0.07)", color: INK }}>
+        <div
+          className="mt-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs"
+          style={{ background: "rgba(20,58,42,0.07)", color: INK }}
+        >
           <Clock className="h-3.5 w-3.5" /> Expires in {mm}:{ss}
         </div>
 
-        <div className="mt-4 mx-auto inline-block rounded-xl px-5 py-3 font-mono tracking-[0.3em] text-lg sm:text-xl"
-          style={{ background: INK, color: IVORY, border: `1px dashed ${GOLD}` }}>
+        <div
+          className="mt-4 mx-auto inline-block rounded-xl px-5 py-3 font-mono tracking-[0.3em] text-lg sm:text-xl"
+          style={{ background: INK, color: IVORY, border: `1px dashed ${GOLD}` }}
+        >
           {cfg.coupon}
         </div>
 
-        <button onClick={claim}
+        <button
+          onClick={claim}
           className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[11.5px] tracking-[0.28em] uppercase font-semibold transition-transform hover:-translate-y-0.5"
-          style={{ background: `linear-gradient(135deg, ${INK} 0%, #1F5A40 100%)`, color: IVORY, boxShadow: "0 14px 28px -10px rgba(20,58,42,0.5)" }}>
+          style={{
+            background: `linear-gradient(135deg, ${INK} 0%, #1F5A40 100%)`,
+            color: IVORY,
+            boxShadow: "0 14px 28px -10px rgba(20,58,42,0.5)",
+          }}
+        >
           {cfg.cta} <ArrowRight className="h-4 w-4" />
         </button>
-        <button onClick={close} className="mt-2 w-full rounded-full px-6 py-2 text-[11px] tracking-[0.28em] uppercase text-foreground/55 hover:text-foreground">
+        <button
+          onClick={close}
+          className="mt-2 w-full rounded-full px-6 py-2 text-[11px] tracking-[0.28em] uppercase text-foreground/55 hover:text-foreground"
+        >
           No thanks
         </button>
       </div>
@@ -170,10 +239,16 @@ function CouponRewardDialog({ cfg }: { cfg: PopupConfig["couponReward"] }) {
   return (
     <Shell onClose={close}>
       <div className="p-6 sm:p-7">
-        <div className="flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase" style={{ color: GOLD }}>
+        <div
+          className="flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase"
+          style={{ color: GOLD }}
+        >
           <Gift className="h-3.5 w-3.5" /> Reward Unlocked
         </div>
-        <h3 className="mt-2 font-serif italic font-light text-[1.7rem] sm:text-[2rem] leading-tight" style={{ color: INK }}>
+        <h3
+          className="mt-2 font-serif italic font-light text-[1.7rem] sm:text-[2rem] leading-tight"
+          style={{ color: INK }}
+        >
           {cfg.title}
         </h3>
         <p className="mt-1.5 text-sm text-foreground/70">{cfg.subtitle}</p>
@@ -187,7 +262,9 @@ function CouponRewardDialog({ cfg }: { cfg: PopupConfig["couponReward"] }) {
               style={{ background: "rgba(20,58,42,0.05)", border: "1px solid rgba(20,58,42,0.12)" }}
             >
               <div>
-                <div className="font-mono tracking-[0.25em] text-sm" style={{ color: INK }}>{c.code}</div>
+                <div className="font-mono tracking-[0.25em] text-sm" style={{ color: INK }}>
+                  {c.code}
+                </div>
                 <div className="text-xs text-foreground/65 mt-0.5">{c.label}</div>
               </div>
               <ArrowRight className="h-4 w-4 opacity-50 group-hover:opacity-100" />
@@ -211,23 +288,42 @@ function SecondPurchaseDialog({ cfg }: { cfg: PopupConfig["secondPurchase"] }) {
   return (
     <Shell onClose={close}>
       <div className="p-6 sm:p-7 text-center">
-        <div className="mx-auto w-12 h-12 rounded-full grid place-items-center" style={{ background: `linear-gradient(135deg, ${GOLD} 0%, #E8C98A 100%)` }}>
+        <div
+          className="mx-auto w-12 h-12 rounded-full grid place-items-center"
+          style={{ background: `linear-gradient(135deg, ${GOLD} 0%, #E8C98A 100%)` }}
+        >
           <Sparkles className="h-5 w-5" style={{ color: INK }} />
         </div>
-        <h3 className="mt-3 font-serif italic font-light text-[1.7rem] sm:text-[2rem] leading-tight" style={{ color: INK }}>{cfg.title}</h3>
+        <h3
+          className="mt-3 font-serif italic font-light text-[1.7rem] sm:text-[2rem] leading-tight"
+          style={{ color: INK }}
+        >
+          {cfg.title}
+        </h3>
         <p className="mt-1.5 text-sm text-foreground/70">{cfg.subtitle}</p>
 
-        <div className="mt-4 mx-auto inline-block rounded-xl px-5 py-3 font-mono tracking-[0.3em] text-lg sm:text-xl"
-          style={{ background: INK, color: IVORY, border: `1px dashed ${GOLD}` }}>
+        <div
+          className="mt-4 mx-auto inline-block rounded-xl px-5 py-3 font-mono tracking-[0.3em] text-lg sm:text-xl"
+          style={{ background: INK, color: IVORY, border: `1px dashed ${GOLD}` }}
+        >
           {cfg.coupon}
         </div>
 
-        <button onClick={claim}
+        <button
+          onClick={claim}
           className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[11.5px] tracking-[0.28em] uppercase font-semibold transition-transform hover:-translate-y-0.5"
-          style={{ background: `linear-gradient(135deg, ${INK} 0%, #1F5A40 100%)`, color: IVORY, boxShadow: "0 14px 28px -10px rgba(20,58,42,0.5)" }}>
+          style={{
+            background: `linear-gradient(135deg, ${INK} 0%, #1F5A40 100%)`,
+            color: IVORY,
+            boxShadow: "0 14px 28px -10px rgba(20,58,42,0.5)",
+          }}
+        >
           {cfg.cta} <ArrowRight className="h-4 w-4" />
         </button>
-        <button onClick={close} className="mt-2 w-full rounded-full px-6 py-2 text-[11px] tracking-[0.28em] uppercase text-foreground/55 hover:text-foreground">
+        <button
+          onClick={close}
+          className="mt-2 w-full rounded-full px-6 py-2 text-[11px] tracking-[0.28em] uppercase text-foreground/55 hover:text-foreground"
+        >
           No thanks
         </button>
       </div>
@@ -278,17 +374,32 @@ export function PopupManager() {
               boxShadow: "0 20px 50px -16px rgba(20,58,42,0.35), 0 0 0 1px rgba(201,168,106,0.3)",
             }}
           >
-            <div className="h-10 w-10 rounded-full grid place-items-center shrink-0"
-              style={{ background: `linear-gradient(135deg,${GOLD} 0%,#E8C98A 100%)` }}>
+            <div
+              className="h-10 w-10 rounded-full grid place-items-center shrink-0"
+              style={{ background: `linear-gradient(135deg,${GOLD} 0%,#E8C98A 100%)` }}
+            >
               <Package className="h-4 w-4" style={{ color: INK }} />
             </div>
             <div className="min-w-0">
-              <div className="text-[10px] tracking-[0.28em] uppercase font-semibold" style={{ color: GOLD }}>Low stock</div>
-              <div className="text-[13px] leading-snug font-medium" style={{ color: INK }}>{msg}</div>
+              <div
+                className="text-[10px] tracking-[0.28em] uppercase font-semibold"
+                style={{ color: GOLD }}
+              >
+                Low stock
+              </div>
+              <div className="text-[13px] leading-snug font-medium" style={{ color: INK }}>
+                {msg}
+              </div>
             </div>
           </div>
         ),
-        { duration: 6500, position: typeof window !== "undefined" && window.innerWidth < 640 ? "bottom-center" : "bottom-left" },
+        {
+          duration: 6500,
+          position:
+            typeof window !== "undefined" && window.innerWidth < 640
+              ? "bottom-center"
+              : "bottom-left",
+        },
       );
       markShown("lowStock");
     }, cfg.lowStock.delaySeconds * 1000);
@@ -308,9 +419,10 @@ export function PopupManager() {
       return window.setTimeout(() => {
         const raw = msgs[i % msgs.length];
         const parts = raw.split("|").map((s) => s.trim());
-        const [name, city, product, when] = parts.length >= 3
-          ? [parts[0], parts[1], parts[2], parts[3] ?? "just now"]
-          : [raw, "", "", "just now"];
+        const [name, city, product, when] =
+          parts.length >= 3
+            ? [parts[0], parts[1], parts[2], parts[3] ?? "just now"]
+            : [raw, "", "", "just now"];
         const initial = (name?.[0] ?? "•").toUpperCase();
         toast.custom(
           () => (
@@ -324,14 +436,21 @@ export function PopupManager() {
             >
               <div
                 className="h-10 w-10 rounded-full grid place-items-center text-sm font-serif shrink-0"
-                style={{ background: `linear-gradient(135deg,${INK} 0%,#1F5A40 100%)`, color: IVORY }}
+                style={{
+                  background: `linear-gradient(135deg,${INK} 0%,#1F5A40 100%)`,
+                  color: IVORY,
+                }}
               >
                 {initial}
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[13px] font-semibold truncate" style={{ color: INK }}>{name}</span>
-                  {city && <span className="text-[11px] text-foreground/55 truncate">· {city}</span>}
+                  <span className="text-[13px] font-semibold truncate" style={{ color: INK }}>
+                    {name}
+                  </span>
+                  {city && (
+                    <span className="text-[11px] text-foreground/55 truncate">· {city}</span>
+                  )}
                   <BadgeCheck className="h-3.5 w-3.5 shrink-0" style={{ color: GOLD }} />
                 </div>
                 {product && (
@@ -339,11 +458,19 @@ export function PopupManager() {
                     Verified order · <span style={{ color: INK }}>{product}</span>
                   </div>
                 )}
-                <div className="text-[10px] tracking-[0.18em] uppercase text-foreground/45 mt-0.5">{when}</div>
+                <div className="text-[10px] tracking-[0.18em] uppercase text-foreground/45 mt-0.5">
+                  {when}
+                </div>
               </div>
             </div>
           ),
-          { duration: 5500, position: typeof window !== "undefined" && window.innerWidth < 640 ? "bottom-center" : "bottom-left" },
+          {
+            duration: 5500,
+            position:
+              typeof window !== "undefined" && window.innerWidth < 640
+                ? "bottom-center"
+                : "bottom-left",
+          },
         );
         i += 1;
         handle = schedule();
@@ -409,21 +536,29 @@ export function PopupManager() {
     };
     document.addEventListener("mouseleave", onLeave);
     window.addEventListener("scroll", onScroll, { passive: true });
-    ["mousemove", "keydown", "touchstart", "click"].forEach((ev) => window.addEventListener(ev, resetIdle, { passive: true }));
+    ["mousemove", "keydown", "touchstart", "click"].forEach((ev) =>
+      window.addEventListener(ev, resetIdle, { passive: true }),
+    );
     const cleanup = () => {
       document.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("scroll", onScroll);
-      ["mousemove", "keydown", "touchstart", "click"].forEach((ev) => window.removeEventListener(ev, resetIdle));
+      ["mousemove", "keydown", "touchstart", "click"].forEach((ev) =>
+        window.removeEventListener(ev, resetIdle),
+      );
       clearTimeout(idleT);
     };
     return cleanup;
   }, [cfg, suppress, hasShown, open, markShown, setStarterKitQty]);
 
   if (!cfg) return null;
-  if (active === "bundleUpgrade" && cfg.bundleUpgrade.enabled) return <BundleUpgradeDialog cfg={cfg.bundleUpgrade} />;
-  if (active === "exitIntent" && cfg.exitIntent.enabled) return <ExitIntentDialog cfg={cfg.exitIntent} />;
-  if (active === "couponReward" && cfg.couponReward.enabled) return <CouponRewardDialog cfg={cfg.couponReward} />;
-  if (active === "secondPurchase" && cfg.secondPurchase.enabled) return <SecondPurchaseDialog cfg={cfg.secondPurchase} />;
+  if (active === "bundleUpgrade" && cfg.bundleUpgrade.enabled)
+    return <BundleUpgradeDialog cfg={cfg.bundleUpgrade} />;
+  if (active === "exitIntent" && cfg.exitIntent.enabled)
+    return <ExitIntentDialog cfg={cfg.exitIntent} />;
+  if (active === "couponReward" && cfg.couponReward.enabled)
+    return <CouponRewardDialog cfg={cfg.couponReward} />;
+  if (active === "secondPurchase" && cfg.secondPurchase.enabled)
+    return <SecondPurchaseDialog cfg={cfg.secondPurchase} />;
   return null;
 }
 
@@ -431,7 +566,11 @@ export function PopupManager() {
 export function useTryBundleUpgrade() {
   const { open, setBundleResolver, hasShown, markShown } = usePopups();
   const fetchCfg = useServerFn(getPopupSettings);
-  const { data } = useQuery({ queryKey: ["popup-settings"], queryFn: () => fetchCfg(), staleTime: 60_000 });
+  const { data } = useQuery({
+    queryKey: ["popup-settings"],
+    queryFn: () => fetchCfg(),
+    staleTime: 60_000,
+  });
   return (currentQty: number) =>
     new Promise<"upgrade" | "single">((resolve) => {
       const cfg = data?.config.bundleUpgrade;

@@ -26,12 +26,12 @@ export function PageLoader() {
     } else {
       // Complete the bar
       setProgress(100);
-      
+
       // Wait for the transition to finish before hiding
       hideTimeout = setTimeout(() => {
         setShow(false);
         setTimeout(() => setProgress(0), 300); // reset after hidden
-      }, 500); 
+      }, 500);
     }
 
     return () => {
@@ -49,7 +49,7 @@ export function PageLoader() {
         style={{
           width: `${Math.min(progress, 100)}%`,
           opacity: progress === 100 ? 0 : 1,
-          transitionProperty: 'width, opacity',
+          transitionProperty: "width, opacity",
         }}
       >
         {/* Glow effect at the tip of the loading bar */}

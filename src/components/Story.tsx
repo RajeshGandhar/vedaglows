@@ -107,8 +107,20 @@ export function StoryProblem() {
   ];
 
   const jars = [
-    { name: "Daily Clean", step: "Cleanse", src: dailyClean, glow: "rgba(170,200,150,0.55)", rot: -4 },
-    { name: "Glow Repair", step: "Repair", src: glowRepair, glow: "rgba(240,200,130,0.55)", rot: 0 },
+    {
+      name: "Daily Clean",
+      step: "Cleanse",
+      src: dailyClean,
+      glow: "rgba(170,200,150,0.55)",
+      rot: -4,
+    },
+    {
+      name: "Glow Repair",
+      step: "Repair",
+      src: glowRepair,
+      glow: "rgba(240,200,130,0.55)",
+      rot: 0,
+    },
     { name: "Deep Detox", step: "Detox", src: deepDetox, glow: "rgba(180,120,80,0.5)", rot: 4 },
   ];
 
@@ -128,14 +140,16 @@ export function StoryProblem() {
           filter: "blur(22px)",
         }}
       />
-      <img decoding="async"
+      <img
+        decoding="async"
         src={leaf1}
         alt=""
         aria-hidden
         className="hidden md:block absolute top-[4%] left-[3%] w-[90px] opacity-50"
         style={{ transform: "rotate(-20deg)", animation: "float-slower 12s ease-in-out infinite" }}
       />
-      <img decoding="async"
+      <img
+        decoding="async"
         src={leaf2}
         alt=""
         aria-hidden
@@ -153,10 +167,8 @@ export function StoryProblem() {
 
         {/* Headline */}
         <h2 className="font-serif text-center text-foreground leading-[1.02] tracking-[-0.02em] font-light text-[clamp(1.8rem,4.6vw,3.6rem)] max-w-[900px] mx-auto">
-          Most Skincare Isn&apos;t{" "}
-          <span className="italic text-primary/85">Complicated.</span>
-          <br className="hidden sm:block" />{" "}
-          It&apos;s Just Confusing.
+          Most Skincare Isn&apos;t <span className="italic text-primary/85">Complicated.</span>
+          <br className="hidden sm:block" /> It&apos;s Just Confusing.
         </h2>
 
         {/* Pain point chips */}
@@ -203,8 +215,7 @@ export function StoryProblem() {
 
         {/* Sub-headline */}
         <h3 className="mt-5 md:mt-6 font-serif text-center text-foreground leading-[1.02] tracking-[-0.02em] font-light text-[clamp(1.6rem,3.6vw,2.6rem)]">
-          Three Formulas.{" "}
-          <span className="italic text-primary/85">One Ritual.</span>
+          Three Formulas. <span className="italic text-primary/85">One Ritual.</span>
         </h3>
 
         {/* Jars row */}
@@ -229,7 +240,8 @@ export function StoryProblem() {
                     filter: "blur(8px)",
                   }}
                 />
-                <img decoding="async"
+                <img
+                  decoding="async"
                   src={j.src}
                   alt={`VedaGlows ${j.name}`}
                   className="relative max-h-full w-auto object-contain transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.04]"
@@ -298,7 +310,8 @@ export function StoryRitual() {
       />
 
       {/* Botanicals */}
-      <img decoding="async"
+      <img
+        decoding="async"
         src={leaf1}
         alt=""
         aria-hidden
@@ -309,7 +322,8 @@ export function StoryRitual() {
           filter: "drop-shadow(0 14px 14px rgba(40,60,30,0.15))",
         }}
       />
-      <img decoding="async"
+      <img
+        decoding="async"
         src={leaf2}
         alt=""
         aria-hidden
@@ -335,12 +349,11 @@ export function StoryRitual() {
             <span className="h-px w-10 bg-foreground/30" />
           </div>
           <h2 className="font-serif text-foreground leading-[0.98] tracking-[-0.025em] font-light text-[clamp(2.4rem,5.6vw,4.6rem)]">
-            The Complete{" "}
-            <span className="italic text-primary/85">Skin Reset</span> Ritual
+            The Complete <span className="italic text-primary/85">Skin Reset</span> Ritual
           </h2>
           <p className="mt-5 mx-auto max-w-[620px] text-[clamp(0.95rem,1.15vw,1.1rem)] leading-[1.65] text-foreground/65">
-            Three carefully designed formulas that work together to cleanse,
-            repair, and reset your skin in under five minutes a day.
+            Three carefully designed formulas that work together to cleanse, repair, and reset your
+            skin in under five minutes a day.
           </p>
 
           {/* Live indicator */}
@@ -477,7 +490,8 @@ export function StoryRitual() {
                       }}
                     />
 
-                    <img decoding="async"
+                    <img
+                      decoding="async"
                       src={prod.src}
                       alt={`VedaGlows ${prod.name}`}
                       draggable={false}
@@ -488,9 +502,7 @@ export function StoryRitual() {
                         filter: isActive
                           ? "drop-shadow(0 60px 50px rgba(60,30,15,0.45)) drop-shadow(0 14px 22px rgba(60,30,15,0.25))"
                           : "drop-shadow(0 24px 26px rgba(60,30,15,0.22)) drop-shadow(0 6px 10px rgba(60,30,15,0.14))",
-                        animation: isActive
-                          ? "float-slow 6s ease-in-out infinite"
-                          : "none",
+                        animation: isActive ? "float-slow 6s ease-in-out infinite" : "none",
                       }}
                     />
 
@@ -498,9 +510,7 @@ export function StoryRitual() {
                       <span
                         className="text-[10px] tracking-[0.4em] uppercase transition-colors duration-500"
                         style={{
-                          color: isActive
-                            ? "var(--primary)"
-                            : "rgb(0 0 0 / 0.4)",
+                          color: isActive ? "var(--primary)" : "rgb(0 0 0 / 0.4)",
                         }}
                       >
                         Step 0{PRODUCTS.indexOf(prod) + 1}
@@ -508,9 +518,7 @@ export function StoryRitual() {
                       <span
                         className="mt-2 font-serif italic font-light text-[clamp(1.1rem,1.5vw,1.5rem)] transition-colors duration-500"
                         style={{
-                          color: isActive
-                            ? "rgb(0 0 0 / 0.95)"
-                            : "rgb(0 0 0 / 0.55)",
+                          color: isActive ? "rgb(0 0 0 / 0.95)" : "rgb(0 0 0 / 0.55)",
                         }}
                       >
                         {prod.name}
@@ -569,11 +577,7 @@ export function StoryRitual() {
                   key={b}
                   className="inline-flex items-center gap-1.5 text-[10.5px] tracking-[0.2em] uppercase px-3 py-1.5 rounded-full border border-foreground/15"
                 >
-                  <Check
-                    className="h-3 w-3"
-                    strokeWidth={2.5}
-                    style={{ color: active.hue }}
-                  />
+                  <Check className="h-3 w-3" strokeWidth={2.5} style={{ color: active.hue }} />
                   {b}
                 </li>
               ))}
@@ -651,10 +655,7 @@ function FlowStepFragment({
       </button>
 
       {index < PRODUCTS.length - 1 && (
-        <div
-          aria-hidden
-          className="relative h-px w-full bg-foreground/20 self-center"
-        >
+        <div aria-hidden className="relative h-px w-full bg-foreground/20 self-center">
           <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-foreground/30" />
         </div>
       )}

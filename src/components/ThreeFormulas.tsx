@@ -43,11 +43,7 @@ const PRODUCTS: Product[] = [
     img: dailyClean,
     rot: -4,
     glow: "rgba(190,215,170,0.7)",
-    benefits: [
-      "Removes dirt and oil",
-      "Prepares skin for repair",
-      "Gentle daily cleansing",
-    ],
+    benefits: ["Removes dirt and oil", "Prepares skin for repair", "Gentle daily cleansing"],
   },
   {
     id: "glow",
@@ -58,11 +54,7 @@ const PRODUCTS: Product[] = [
     img: glowRepair,
     rot: 4,
     glow: "rgba(240,200,130,0.7)",
-    benefits: [
-      "Supports brighter looking skin",
-      "Helps improve texture",
-      "Restores natural glow",
-    ],
+    benefits: ["Supports brighter looking skin", "Helps improve texture", "Restores natural glow"],
   },
   {
     id: "detox",
@@ -73,11 +65,7 @@ const PRODUCTS: Product[] = [
     img: deepDetox,
     rot: -3,
     glow: "rgba(200,150,100,0.6)",
-    benefits: [
-      "Deep pore cleansing",
-      "Removes buildup",
-      "Supports clearer skin",
-    ],
+    benefits: ["Deep pore cleansing", "Removes buildup", "Supports clearer skin"],
   },
 ];
 
@@ -117,7 +105,8 @@ export function ThreeFormulas() {
           filter: "blur(24px)",
         }}
       />
-      <img decoding="async"
+      <img
+        decoding="async"
         src={leaf1}
         alt=""
         aria-hidden
@@ -127,7 +116,8 @@ export function ThreeFormulas() {
           animation: "float-slower 12s ease-in-out infinite",
         }}
       />
-      <img decoding="async"
+      <img
+        decoding="async"
         src={leaf2}
         alt=""
         aria-hidden
@@ -147,12 +137,11 @@ export function ThreeFormulas() {
             <span className="h-px w-8 bg-foreground/30" />
           </div>
           <h2 className="font-serif text-foreground leading-[0.95] tracking-[-0.025em] font-light text-[clamp(2.2rem,5.2vw,4rem)]">
-            Three Formulas.{" "}
-            <span className="italic text-primary/85">One Ritual.</span>
+            Three Formulas. <span className="italic text-primary/85">One Ritual.</span>
           </h2>
           <p className="mt-3 md:mt-4 mx-auto max-w-[520px] text-[14px] leading-[1.65] text-foreground/65">
-            Three premium Ayurvedic formulas that cleanse, repair, and reset
-            your skin — in under 5 minutes a day.
+            Three premium Ayurvedic formulas that cleanse, repair, and reset your skin — in under 5
+            minutes a day.
           </p>
         </div>
 
@@ -230,8 +219,7 @@ function ProductCard({ p }: { p: Product }) {
         background:
           "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(247,243,236,0.65) 100%)",
         border: "1px solid rgba(20,58,42,0.10)",
-        boxShadow:
-          "0 18px 44px -22px rgba(60,40,20,0.22), 0 1px 0 rgba(255,255,255,0.8) inset",
+        boxShadow: "0 18px 44px -22px rgba(60,40,20,0.22), 0 1px 0 rgba(255,255,255,0.8) inset",
       }}
     >
       {/* hover shadow boost */}
@@ -239,8 +227,7 @@ function ProductCard({ p }: { p: Product }) {
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{
-          boxShadow:
-            "0 40px 80px -30px rgba(60,40,20,0.35), 0 0 0 1px rgba(201,168,106,0.25)",
+          boxShadow: "0 40px 80px -30px rgba(60,40,20,0.35), 0 0 0 1px rgba(201,168,106,0.25)",
         }}
       />
 
@@ -263,7 +250,8 @@ function ProductCard({ p }: { p: Product }) {
             filter: "blur(10px)",
           }}
         />
-        <img decoding="async"
+        <img
+          decoding="async"
           src={p.img}
           alt={`VedaGlows ${p.name}`}
           className="relative max-h-full w-auto object-contain transition-all duration-700 group-hover:-translate-y-2 group-hover:scale-[1.04]"
@@ -303,9 +291,7 @@ function ProductCard({ p }: { p: Product }) {
           <h3 className="font-serif italic font-light text-foreground text-[1.45rem] leading-tight">
             {p.name}
           </h3>
-          <p className="mt-1 text-[13px] text-foreground/65 leading-snug">
-            {p.short}
-          </p>
+          <p className="mt-1 text-[13px] text-foreground/65 leading-snug">{p.short}</p>
         </div>
 
         {/* Rating */}
@@ -326,10 +312,7 @@ function ProductCard({ p }: { p: Product }) {
         {/* Benefits — always visible */}
         <ul className="flex flex-col gap-1.5 mt-1">
           {p.benefits.map((b) => (
-            <li
-              key={b}
-              className="flex items-start gap-2 text-[12.5px] text-foreground/80"
-            >
+            <li key={b} className="flex items-start gap-2 text-[12.5px] text-foreground/80">
               <Check
                 className="h-3.5 w-3.5 mt-0.5 shrink-0"
                 strokeWidth={2}
@@ -402,10 +385,8 @@ function StarterKitHighlight() {
     <div
       className="relative mt-0 rounded-[28px] overflow-hidden"
       style={{
-        background:
-          "linear-gradient(135deg, rgba(20,58,42,0.97) 0%, rgba(31,90,64,0.97) 100%)",
-        boxShadow:
-          "0 40px 80px -30px rgba(20,58,42,0.6), 0 0 0 1px rgba(232,201,138,0.25) inset",
+        background: "linear-gradient(135deg, rgba(20,58,42,0.97) 0%, rgba(31,90,64,0.97) 100%)",
+        boxShadow: "0 40px 80px -30px rgba(20,58,42,0.6), 0 0 0 1px rgba(232,201,138,0.25) inset",
       }}
     >
       {/* gold accent glow */}
@@ -413,8 +394,7 @@ function StarterKitHighlight() {
         aria-hidden
         className="pointer-events-none absolute -right-20 -top-20 h-[320px] w-[320px] rounded-full"
         style={{
-          background:
-            "radial-gradient(closest-side, rgba(232,201,138,0.45), rgba(20,58,42,0) 70%)",
+          background: "radial-gradient(closest-side, rgba(232,201,138,0.45), rgba(20,58,42,0) 70%)",
           filter: "blur(20px)",
         }}
       />
@@ -424,8 +404,7 @@ function StarterKitHighlight() {
         <div
           className="rounded-b-full px-5 py-1.5 text-[10px] font-semibold tracking-[0.28em] uppercase"
           style={{
-            background:
-              "linear-gradient(135deg, #C9A86A 0%, #E8C98A 100%)",
+            background: "linear-gradient(135deg, #C9A86A 0%, #E8C98A 100%)",
             color: "#143A2A",
             boxShadow: "0 14px 28px -10px rgba(201,168,106,0.6)",
           }}
@@ -438,19 +417,27 @@ function StarterKitHighlight() {
         {/* Left content */}
         <div className="relative">
           {/* floating leaves */}
-          <img decoding="async"
+          <img
+            decoding="async"
             src={leaf1}
             alt=""
             aria-hidden
             className="pointer-events-none absolute -left-6 -top-4 h-16 w-16 opacity-40"
-            style={{ animation: "kitLeafA 9s ease-in-out infinite", filter: "drop-shadow(0 8px 14px rgba(0,0,0,0.4))" }}
+            style={{
+              animation: "kitLeafA 9s ease-in-out infinite",
+              filter: "drop-shadow(0 8px 14px rgba(0,0,0,0.4))",
+            }}
           />
-          <img decoding="async"
+          <img
+            decoding="async"
             src={leaf2}
             alt=""
             aria-hidden
             className="pointer-events-none absolute right-2 bottom-0 h-14 w-14 opacity-30"
-            style={{ animation: "kitLeafB 11s ease-in-out infinite", filter: "drop-shadow(0 8px 14px rgba(0,0,0,0.4))" }}
+            style={{
+              animation: "kitLeafB 11s ease-in-out infinite",
+              filter: "drop-shadow(0 8px 14px rgba(0,0,0,0.4))",
+            }}
           />
 
           {/* Kit image */}
@@ -472,7 +459,8 @@ function StarterKitHighlight() {
                 boxShadow: "0 30px 60px -30px rgba(0,0,0,0.6)",
               }}
             >
-              <img decoding="async"
+              <img
+                decoding="async"
                 src={kitAsset}
                 alt="VedaGlows Starter Kit"
                 className="w-full h-auto transition-transform duration-700 hover:scale-105"
@@ -495,10 +483,7 @@ function StarterKitHighlight() {
             </div>
           </div>
 
-          <div
-            className="text-[10.5px] tracking-[0.32em] uppercase"
-            style={{ color: "#E8C98A" }}
-          >
+          <div className="text-[10.5px] tracking-[0.32em] uppercase" style={{ color: "#E8C98A" }}>
             The Complete Ritual · 28 Days
           </div>
           <h3 className="font-serif italic font-light text-[color:var(--ivory)] mt-2 text-[clamp(1.9rem,3.6vw,2.6rem)] leading-[1.05]">
@@ -537,8 +522,8 @@ function StarterKitHighlight() {
           </div>
 
           <p className="mt-3 text-[13.5px] leading-[1.65] text-[color:var(--ivory)]/75 max-w-[440px]">
-            Everything you need to reset your skin in 28 days. Save 40% when you
-            buy the full ritual together.
+            Everything you need to reset your skin in 28 days. Save 40% when you buy the full ritual
+            together.
           </p>
 
           {/* Step flow */}
@@ -559,11 +544,18 @@ function StarterKitHighlight() {
                   >
                     0{i + 1}
                   </span>
-                  <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.4} style={{ color: "#E8C98A" }} />
+                  <Check
+                    className="h-3.5 w-3.5 shrink-0"
+                    strokeWidth={2.4}
+                    style={{ color: "#E8C98A" }}
+                  />
                   <span className="whitespace-nowrap">{p.name}</span>
                 </div>
                 {i < PRODUCTS.length - 1 && (
-                  <ArrowRight className="h-3 w-3 shrink-0" style={{ color: "rgba(232,201,138,0.55)" }} />
+                  <ArrowRight
+                    className="h-3 w-3 shrink-0"
+                    style={{ color: "rgba(232,201,138,0.55)" }}
+                  />
                 )}
               </div>
             ))}
@@ -589,8 +581,14 @@ function StarterKitHighlight() {
           >
             <span className="flex items-center gap-1.5 font-semibold text-[#F4ECDC]/90 whitespace-nowrap">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping" style={{ background: "#FF6B6B" }} />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ background: "#FF6B6B" }} />
+                <span
+                  className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping"
+                  style={{ background: "#FF6B6B" }}
+                />
+                <span
+                  className="relative inline-flex h-1.5 w-1.5 rounded-full"
+                  style={{ background: "#FF6B6B" }}
+                />
               </span>
               Live · Only {kitsLeft} kits left
             </span>
@@ -628,13 +626,9 @@ function StarterKitHighlight() {
                 <span className="font-serif text-[1.9rem] leading-none text-[color:var(--ivory)]">
                   ₹499
                 </span>
-                <span className="text-[12px] text-[color:var(--ivory)]/45 line-through">
-                  ₹1299
-                </span>
+                <span className="text-[12px] text-[color:var(--ivory)]/45 line-through">₹1299</span>
               </div>
-              <div className="mt-1 text-[10.5px] text-[color:var(--ivory)]/65">
-                1 Kit
-              </div>
+              <div className="mt-1 text-[10.5px] text-[color:var(--ivory)]/65">1 Kit</div>
             </div>
 
             {/* Bundle — highlighted */}
@@ -651,26 +645,20 @@ function StarterKitHighlight() {
               <div
                 className="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-[8.5px] font-semibold tracking-[0.22em] uppercase whitespace-nowrap"
                 style={{
-                  background:
-                    "linear-gradient(135deg, #C9A86A 0%, #E8C98A 100%)",
+                  background: "linear-gradient(135deg, #C9A86A 0%, #E8C98A 100%)",
                   color: "#143A2A",
                 }}
               >
                 ★ Most Popular
               </div>
-              <div
-                className="text-[9px] tracking-[0.24em] uppercase"
-                style={{ color: "#E8C98A" }}
-              >
+              <div className="text-[9px] tracking-[0.24em] uppercase" style={{ color: "#E8C98A" }}>
                 Bundle
               </div>
               <div className="mt-1 flex items-baseline gap-1.5">
                 <span className="font-serif text-[1.9rem] leading-none text-[color:var(--ivory)]">
-                  ₹998
+                  ₹899
                 </span>
-                <span className="text-[12px] text-[color:var(--ivory)]/45 line-through">
-                  ₹2598
-                </span>
+                <span className="text-[12px] text-[color:var(--ivory)]/45 line-through">₹2598</span>
               </div>
               <div className="mt-1 flex items-center gap-1.5 text-[10.5px] text-[color:var(--ivory)]/80">
                 2 Kits
@@ -705,8 +693,7 @@ function StarterKitHighlight() {
               className="w-full inline-flex items-center justify-center gap-2 rounded-full text-[12px] font-semibold tracking-[0.16em] uppercase transition-transform hover:-translate-y-0.5"
               style={{
                 minHeight: 54,
-                background:
-                  "linear-gradient(135deg, #E8C98A 0%, #C9A86A 100%)",
+                background: "linear-gradient(135deg, #E8C98A 0%, #C9A86A 100%)",
                 color: "#143A2A",
                 boxShadow:
                   "0 20px 40px -16px rgba(201,168,106,0.65), 0 0 0 1px rgba(20,58,42,0.15) inset",
@@ -726,7 +713,7 @@ function StarterKitHighlight() {
               }}
             >
               <ArrowRight className="h-4 w-4" strokeWidth={2.2} style={{ color: "#E8C98A" }} />
-              Upgrade to 2 Kits · ₹998
+              Upgrade to 2 Kits · ₹899
             </button>
           </div>
 
@@ -746,4 +733,3 @@ function StarterKitHighlight() {
     </div>
   );
 }
-

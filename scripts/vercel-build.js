@@ -40,7 +40,7 @@ function cpDir(src, dest) {
 
 // Ensure dist/ exists
 if (!fs.existsSync(distDir)) {
-  console.error("❌ dist/ directory not found. Run `bun run build:vercel` first.");
+  console.error("❌ dist/ directory not found. Run `npm run build:vercel` first.");
   process.exit(1);
 }
 
@@ -51,10 +51,7 @@ fs.mkdirSync(outputDir, { recursive: true });
 // Generate Vercel config
 const vercelConfig = {
   version: 3,
-  routes: [
-    { handle: "filesystem" },
-    { src: "/(.*)", dest: "/__server" }
-  ]
+  routes: [{ handle: "filesystem" }, { src: "/(.*)", dest: "/__server" }],
 };
 fs.writeFileSync(path.join(outputDir, "config.json"), JSON.stringify(vercelConfig, null, 2));
 
@@ -68,9 +65,9 @@ if (fs.existsSync(path.join(distDir, "client"))) {
 if (fs.existsSync(path.join(distDir, "server"))) {
   cpDir(path.join(distDir, "server"), funcDir);
   const vcConfig = {
-    runtime: "nodejs20.x",
+    runtime: "nodejs22.x",
     handler: "server.js",
-    launcherType: "Nodejs"
+    launcherType: "Nodejs",
   };
   fs.writeFileSync(path.join(funcDir, ".vc-config.json"), JSON.stringify(vcConfig, null, 2));
   console.log("✅ Server function copied to .vercel/output/functions/__server.func/");

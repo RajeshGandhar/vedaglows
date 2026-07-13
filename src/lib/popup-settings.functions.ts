@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertAdmin } from "@/lib/assert-admin";
 
 export type PopupConfig = {
   bundleUpgrade: {
@@ -130,7 +131,11 @@ const configSchema = z.object({
     enabled: z.boolean(),
     title: z.string().min(1).max(200),
     subtitle: z.string().max(400),
-    coupon: z.string().min(1).max(64).regex(/^[A-Z0-9_-]+$/i),
+    coupon: z
+      .string()
+      .min(1)
+      .max(64)
+      .regex(/^[A-Z0-9_-]+$/i),
     timerSeconds: z.number().int().min(30).max(3600),
     cta: z.string().min(1).max(80),
     inactivitySeconds: z.number().int().min(5).max(600),
@@ -155,7 +160,11 @@ const configSchema = z.object({
     coupons: z
       .array(
         z.object({
-          code: z.string().min(1).max(64).regex(/^[A-Z0-9_-]+$/i),
+          code: z
+            .string()
+            .min(1)
+            .max(64)
+            .regex(/^[A-Z0-9_-]+$/i),
           label: z.string().min(1).max(120),
         }),
       )
@@ -166,7 +175,11 @@ const configSchema = z.object({
     enabled: z.boolean(),
     title: z.string().min(1).max(200),
     subtitle: z.string().max(400),
-    coupon: z.string().min(1).max(64).regex(/^[A-Z0-9_-]+$/i),
+    coupon: z
+      .string()
+      .min(1)
+      .max(64)
+      .regex(/^[A-Z0-9_-]+$/i),
     delaySeconds: z.number().int().min(5).max(600),
     cta: z.string().min(1).max(80),
   }),
@@ -178,18 +191,11 @@ export const updatePopupSettings = createServerFn({ method: "POST" })
     z.object({ config: configSchema }).parse(input),
   )
   .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: role } = await supabaseAdmin
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", context.userId)
-      .eq("role", "admin")
-      .maybeSingle();
-    if (!role) throw new Error("Forbidden");
     const { error } = await supabaseAdmin
       .from("popup_settings")
       .upsert({ id: "singleton", config: data.config as never });
     if (error) throw error;
     return { ok: true };
   });
-

@@ -19,4 +19,3 @@ export function useBuyNow() {
     navigate({ to: "/checkout" });
   };
 }
-

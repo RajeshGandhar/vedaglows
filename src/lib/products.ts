@@ -21,3 +21,9 @@ export const PRODUCTS = {
 export type ProductKey = keyof typeof PRODUCTS;
 
 export const SHIPPING_FEE = 0; // free shipping
+
+// 2 kits are bundle-priced; any other quantity is priced per single kit.
+export function getKitSubtotal(qty: number): number {
+  if (qty === 2) return PRODUCTS.BUNDLE_2.price;
+  return qty * PRODUCTS.STARTER_KIT.price;
+}

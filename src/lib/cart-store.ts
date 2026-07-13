@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { PRODUCTS } from "./products";
+import { PRODUCTS, getKitSubtotal } from "./products";
 
 export interface CartItem {
   sku: string;
@@ -63,7 +63,7 @@ export const useCart = create<CartState>()(
       subtotal: () => {
         const items = get().items;
         const qty = items.reduce((s, i) => s + i.quantity, 0);
-        return qty * PRODUCTS.STARTER_KIT.price;
+        return getKitSubtotal(qty);
       },
     }),
     { name: "vedaglow-cart" },

@@ -1,6 +1,9 @@
 export function renderErrorPage(error?: any): string {
   const errorMessage = error instanceof Error ? error.message : String(error || "Unknown error");
-  const stackTrace = error instanceof Error && error.stack ? `<pre style="text-align:left; background:#eee; padding:1rem; font-size:12px; overflow-x:auto;">${error.stack}</pre>` : "";
+  const stackTrace =
+    error instanceof Error && error.stack
+      ? `<pre style="text-align:left; background:#eee; padding:1rem; font-size:12px; overflow-x:auto;">${error.stack}</pre>`
+      : "";
 
   return `<!doctype html>
 <html lang="en">

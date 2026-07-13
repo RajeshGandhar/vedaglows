@@ -17,10 +17,10 @@ export function StickyBuyBar() {
   useEffect(() => {
     const footer = document.getElementById("site-footer");
     if (!footer || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      ([entry]) => setFooterVisible(entry.isIntersecting),
-      { rootMargin: "0px 0px -10% 0px", threshold: 0 },
-    );
+    const io = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting), {
+      rootMargin: "0px 0px -10% 0px",
+      threshold: 0,
+    });
     io.observe(footer);
     return () => io.disconnect();
   }, [pathname]);

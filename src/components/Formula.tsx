@@ -3,14 +3,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import ingNeem from "@/assets/ing-neem.jpg";
 import ingTulsi from "@/assets/ing-tulsi.jpg";
 import ingMint from "@/assets/ing-mint.jpg";
-import ingOrangePeel from "@/assets/ing-orange-peel.jpg";
 import ingKasturi from "@/assets/ing-kasturi-haldi.jpg";
 import ingSaffron from "@/assets/ing-saffron.jpg";
 import ingMulethi from "@/assets/ing-mulethi.jpg";
 import ingManjistha from "@/assets/ing-manjistha.jpg";
+import ingSandalwood from "@/assets/ing-turmeric.jpg";
 import ingCharcoal from "@/assets/ing-charcoal.jpg";
-import ingAmla from "@/assets/ing-amla.jpg";
 import ingMultani from "@/assets/ing-multani.jpg";
+import ingKaolin from "@/assets/ing-multani.jpg";
 
 const dailyCleanProduct = "/assets/dailyclean.webp";
 const glowRepairProduct = "/assets/glowrepair.webp";
@@ -28,18 +28,94 @@ type Ingredient = {
 };
 
 const INGREDIENTS: Ingredient[] = [
-  { name: "Neem", scientific: "Azadirachta indica", description: "Controls acne and excess oil", formula: "Daily Clean", tags: ["Acne", "Oil Control"], img: ingNeem },
-  { name: "Tulsi", scientific: "Ocimum sanctum", description: "Soothes and protects daily", formula: "Daily Clean", tags: ["Calm", "Purify"], img: ingTulsi },
-  { name: "Mint", scientific: "Mentha arvensis", description: "Cools and refreshes skin", formula: "Daily Clean", tags: ["Cooling", "Refresh"], img: ingMint },
-  { name: "Orange Peel", scientific: "Citrus sinensis", description: "Gently exfoliates and brightens", formula: "Daily Clean", tags: ["Brighten", "Exfoliate"], img: ingOrangePeel },
-  { name: "Kasturi Haldi", scientific: "Curcuma aromatica", description: "Reduces blemishes and spots", formula: "Glow Repair", tags: ["Brighten", "Even Tone"], img: ingKasturi },
-  { name: "Saffron", scientific: "Crocus sativus", description: "Improves radiance and glow", formula: "Glow Repair", tags: ["Glow", "Radiance"], img: ingSaffron },
-  { name: "Mulethi", scientific: "Glycyrrhiza glabra", description: "Lightens pigmentation naturally", formula: "Glow Repair", tags: ["Pigmentation", "Repair"], img: ingMulethi },
-  { name: "Manjistha", scientific: "Rubia cordifolia", description: "Improves skin clarity and tone", formula: "Glow Repair", tags: ["Clarity", "Even Tone"], img: ingManjistha },
-  { name: "Charcoal", scientific: "Bamboo activated", description: "Draws impurities from pores", formula: "Deep Detox", tags: ["Detox", "Pores"], img: ingCharcoal },
-  { name: "Amla", scientific: "Phyllanthus emblica", description: "Antioxidant Vitamin C boost", formula: "Deep Detox", tags: ["Antioxidant", "Glow"], img: ingAmla },
-  { name: "Neem", scientific: "Azadirachta indica", description: "Antibacterial deep cleanse", formula: "Deep Detox", tags: ["Acne", "Detox"], img: ingNeem },
-  { name: "Multani Mitti", scientific: "Fuller's Earth", description: "Deeply cleanses clogged pores", formula: "Deep Detox", tags: ["Pores", "Texture"], img: ingMultani },
+  {
+    name: "Neem",
+    scientific: "Azadirachta indica",
+    description: "Controls acne and excess oil",
+    formula: "Daily Clean",
+    tags: ["Acne", "Oil Control"],
+    img: ingNeem,
+  },
+  {
+    name: "Tulsi",
+    scientific: "Ocimum sanctum",
+    description: "Soothes and protects daily",
+    formula: "Daily Clean",
+    tags: ["Calm", "Purify"],
+    img: ingTulsi,
+  },
+  {
+    name: "Mint",
+    scientific: "Mentha arvensis",
+    description: "Cools and refreshes skin",
+    formula: "Daily Clean",
+    tags: ["Cooling", "Refresh"],
+    img: ingMint,
+  },
+  {
+    name: "Kasturi Haldi",
+    scientific: "Curcuma aromatica",
+    description: "Reduces blemishes and spots",
+    formula: "Glow Repair",
+    tags: ["Brighten", "Even Tone"],
+    img: ingKasturi,
+  },
+  {
+    name: "Saffron Extract",
+    scientific: "Crocus sativus",
+    description: "Improves radiance and glow",
+    formula: "Glow Repair",
+    tags: ["Glow", "Radiance"],
+    img: ingSaffron,
+  },
+  {
+    name: "Mulethi",
+    scientific: "Glycyrrhiza glabra",
+    description: "Lightens pigmentation naturally",
+    formula: "Glow Repair",
+    tags: ["Pigmentation", "Repair"],
+    img: ingMulethi,
+  },
+  {
+    name: "Manjistha",
+    scientific: "Rubia cordifolia",
+    description: "Improves skin clarity and tone",
+    formula: "Glow Repair",
+    tags: ["Clarity", "Even Tone"],
+    img: ingManjistha,
+  },
+  {
+    name: "Sandalwood",
+    scientific: "Santalum album",
+    description: "Soothes and evens skin tone",
+    formula: "Glow Repair",
+    tags: ["Soothe", "Even Tone"],
+    img: ingSandalwood,
+  },
+  {
+    name: "Activated Charcoal",
+    scientific: "Bamboo activated",
+    description: "Draws impurities from pores",
+    formula: "Deep Detox",
+    tags: ["Detox", "Pores"],
+    img: ingCharcoal,
+  },
+  {
+    name: "Kaolin Clay",
+    scientific: "Hydrated aluminium silicate",
+    description: "Gently absorbs excess oil",
+    formula: "Deep Detox",
+    tags: ["Detox", "Oil Control"],
+    img: ingKaolin,
+  },
+  {
+    name: "Fuller's Earth (Multani Mitti)",
+    scientific: "Fuller's Earth",
+    description: "Deeply cleanses clogged pores",
+    formula: "Deep Detox",
+    tags: ["Pores", "Texture"],
+    img: ingMultani,
+  },
 ];
 
 type Formula = {
@@ -60,7 +136,7 @@ const FORMULAS: Formula[] = [
     accent: "#7F9A6C",
     glow: "rgba(190,215,170,0.55)",
     shadow: "0 24px 50px -22px rgba(127,154,108,0.55)",
-    pills: ["Moong", "Oats", "Rice Flour", "Multani Mitti", "Aloe Vera", "Orange Peel", "Neem", "Tulsi", "Mint", "Rose"],
+    pills: ["Neem", "Tulsi", "Mint"],
   },
   {
     key: "Glow Repair",
@@ -69,7 +145,7 @@ const FORMULAS: Formula[] = [
     accent: "#C9A86A",
     glow: "rgba(240,200,130,0.55)",
     shadow: "0 24px 50px -22px rgba(201,168,106,0.55)",
-    pills: ["Moong", "Oats", "Rice Flour", "Multani Mitti", "Aloe Vera", "Rose", "Mulethi", "Sandalwood", "Manjistha", "Kasturi Haldi", "Saffron"],
+    pills: ["Mulethi", "Sandalwood", "Manjistha", "Kasturi Haldi", "Saffron Extract"],
   },
   {
     key: "Deep Detox",
@@ -78,7 +154,7 @@ const FORMULAS: Formula[] = [
     accent: "#8A5A3C",
     glow: "rgba(200,150,100,0.5)",
     shadow: "0 24px 50px -22px rgba(138,90,60,0.55)",
-    pills: ["Moong", "Oats", "Rice Flour", "Multani Mitti", "Aloe Vera", "Rose", "Orange Peel", "Neem", "Tulsi", "Manjistha", "Amla", "Charcoal"],
+    pills: ["Activated Charcoal", "Kaolin Clay", "Fuller's Earth (Multani Mitti)"],
   },
 ];
 
@@ -96,7 +172,7 @@ export function Formula() {
     if (!el) return;
     const obs = new IntersectionObserver(
       ([e]) => e.isIntersecting && (setVisible(true), obs.disconnect()),
-      { threshold: 0.05 }
+      { threshold: 0.05 },
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -119,12 +195,12 @@ export function Formula() {
   // Get ingredients for active formula and duplicate for marquee
   const activeIngredientsBase = useMemo(
     () => INGREDIENTS.filter((i) => i.formula === activeFormula),
-    [activeFormula]
+    [activeFormula],
   );
   // Duplicate enough times to cover a wide screen
   const marqueeItems = useMemo(
     () => [...activeIngredientsBase, ...activeIngredientsBase, ...activeIngredientsBase],
-    [activeIngredientsBase]
+    [activeIngredientsBase],
   );
 
   return (
@@ -157,8 +233,12 @@ export function Formula() {
           </div>
           <h2 className="font-serif text-foreground leading-[1.05] tracking-[-0.02em] font-light text-[clamp(1.6rem,3.2vw,2.4rem)]">
             Powered By Nature.
-            <span className="italic" style={{ color: activeData.accent, transition: "color 500ms" }}>
-              {" "}{activeFormula}.
+            <span
+              className="italic"
+              style={{ color: activeData.accent, transition: "color 500ms" }}
+            >
+              {" "}
+              {activeFormula}.
             </span>
           </h2>
         </div>
@@ -171,7 +251,11 @@ export function Formula() {
             transition: "opacity 0.6s ease-out 0.15s",
           }}
         >
-          <div key={activeFormula} className="relative flex group/marquee" style={{ animation: "fade-in 0.6s ease-out" }}>
+          <div
+            key={activeFormula}
+            className="relative flex group/marquee"
+            style={{ animation: "fade-in 0.6s ease-out" }}
+          >
             <div className="ing-marquee flex gap-3 md:gap-4 pr-3 md:pr-4 shrink-0">
               {marqueeItems.map((ing, i) => {
                 const accent = FORMULAS.find((f) => f.key === ing.formula)!.accent;
@@ -186,7 +270,10 @@ export function Formula() {
                       transition: "transform 500ms ease",
                     }}
                   >
-                    <div className="relative w-full overflow-hidden" style={{ aspectRatio: "4 / 3.4" }}>
+                    <div
+                      className="relative w-full overflow-hidden"
+                      style={{ aspectRatio: "4 / 3.4" }}
+                    >
                       <img
                         src={ing.img}
                         alt={ing.name}
@@ -197,7 +284,8 @@ export function Formula() {
                         aria-hidden
                         className="absolute inset-0"
                         style={{
-                          background: "linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(20,15,8,0.55) 100%)",
+                          background:
+                            "linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(20,15,8,0.55) 100%)",
                         }}
                       />
                       <div className="absolute bottom-0 left-0 right-0 p-2.5">
@@ -213,9 +301,12 @@ export function Formula() {
                 );
               })}
             </div>
-            
+
             {/* Duplicate for seamless loop */}
-            <div aria-hidden="true" className="ing-marquee flex gap-3 md:gap-4 pr-3 md:pr-4 shrink-0">
+            <div
+              aria-hidden="true"
+              className="ing-marquee flex gap-3 md:gap-4 pr-3 md:pr-4 shrink-0"
+            >
               {marqueeItems.map((ing, i) => {
                 const accent = FORMULAS.find((f) => f.key === ing.formula)!.accent;
                 return (
@@ -228,7 +319,10 @@ export function Formula() {
                       boxShadow: `0 18px 38px -20px ${accent}66, 0 0 0 1px ${accent}33 inset`,
                     }}
                   >
-                    <div className="relative w-full overflow-hidden" style={{ aspectRatio: "4 / 3.4" }}>
+                    <div
+                      className="relative w-full overflow-hidden"
+                      style={{ aspectRatio: "4 / 3.4" }}
+                    >
                       <img
                         src={ing.img}
                         alt={ing.name}
@@ -239,7 +333,8 @@ export function Formula() {
                         aria-hidden
                         className="absolute inset-0"
                         style={{
-                          background: "linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(20,15,8,0.55) 100%)",
+                          background:
+                            "linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(20,15,8,0.55) 100%)",
                         }}
                       />
                       <div className="absolute bottom-0 left-0 right-0 p-2.5">
@@ -285,7 +380,10 @@ export function Formula() {
                   transition: "all 600ms cubic-bezier(0.22,1,0.36,1)",
                 }}
               >
-                <div className="relative flex items-center justify-center" style={{ width: "100%", height: 90 }}>
+                <div
+                  className="relative flex items-center justify-center"
+                  style={{ width: "100%", height: 90 }}
+                >
                   <div
                     aria-hidden
                     className="absolute inset-0 rounded-full"

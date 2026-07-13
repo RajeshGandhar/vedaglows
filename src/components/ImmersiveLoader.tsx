@@ -1,6 +1,12 @@
 import { Sparkles, Leaf } from "lucide-react";
 
-export function ImmersiveLoader({ message = "Loading...", fullScreen = false }: { message?: string; fullScreen?: boolean }) {
+export function ImmersiveLoader({
+  message = "Loading...",
+  fullScreen = false,
+}: {
+  message?: string;
+  fullScreen?: boolean;
+}) {
   const content = (
     <div className="flex flex-col items-center justify-center space-y-4">
       <div className="relative flex h-16 w-16 items-center justify-center">
@@ -26,7 +32,7 @@ export function ImmersiveLoader({ message = "Loading...", fullScreen = false }: 
           className="absolute inset-0 opacity-[0.35] mix-blend-multiply pointer-events-none"
           style={{
             backgroundImage: "radial-gradient(rgba(20,58,42,0.06) 1px, transparent 1px)",
-            backgroundSize: "22px 22px"
+            backgroundSize: "22px 22px",
           }}
         />
         <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#D4B978]/15 blur-3xl rounded-full" />
@@ -36,9 +42,5 @@ export function ImmersiveLoader({ message = "Loading...", fullScreen = false }: 
     );
   }
 
-  return (
-    <div className="w-full flex items-center justify-center py-16">
-      {content}
-    </div>
-  );
+  return <div className="w-full flex items-center justify-center py-16">{content}</div>;
 }

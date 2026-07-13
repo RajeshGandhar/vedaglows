@@ -1,4 +1,18 @@
-import { Sparkles, Leaf, Layers, Users, Check, X, ShoppingBag, Truck, Lock, BadgeCheck, ShieldCheck, MapPin, Star } from "lucide-react";
+import {
+  Sparkles,
+  Leaf,
+  Layers,
+  Users,
+  Check,
+  X,
+  ShoppingBag,
+  Truck,
+  Lock,
+  BadgeCheck,
+  ShieldCheck,
+  MapPin,
+  Star,
+} from "lucide-react";
 
 const leaf1 = "/assets/leaf-1.webp";
 
@@ -122,7 +136,8 @@ export function Trust() {
         aria-hidden
         className="pointer-events-none absolute left-[-8%] top-[20%] h-[40vh] w-[40vh] rounded-full"
         style={{
-          background: "radial-gradient(closest-side, rgba(190,210,175,0.32), rgba(247,243,236,0) 70%)",
+          background:
+            "radial-gradient(closest-side, rgba(190,210,175,0.32), rgba(247,243,236,0) 70%)",
           filter: "blur(24px)",
         }}
       />
@@ -130,18 +145,21 @@ export function Trust() {
         aria-hidden
         className="pointer-events-none absolute right-[-6%] bottom-[15%] h-[40vh] w-[40vh] rounded-full"
         style={{
-          background: "radial-gradient(closest-side, rgba(255,232,190,0.32), rgba(247,243,236,0) 70%)",
+          background:
+            "radial-gradient(closest-side, rgba(255,232,190,0.32), rgba(247,243,236,0) 70%)",
           filter: "blur(22px)",
         }}
       />
-      <img decoding="async"
+      <img
+        decoding="async"
         src={leaf1}
         alt=""
         aria-hidden
         className="hidden md:block absolute top-[8%] right-[5%] w-[90px] opacity-45"
         style={{ transform: "rotate(28deg)", animation: "float-slower 12s ease-in-out infinite" }}
       />
-      <img decoding="async"
+      <img
+        decoding="async"
         src={leaf2}
         alt=""
         aria-hidden
@@ -163,7 +181,8 @@ export function Trust() {
           </h2>
           <p className="mt-4 mx-auto max-w-[620px] text-[13.5px] md:text-[14.5px] leading-[1.65] text-foreground/65">
             Most skincare brands sell dozens of products. VedaGlows focuses on{" "}
-            <span className="italic text-foreground/85">one simple ritual</span> designed to cleanse, repair and restore your skin.
+            <span className="italic text-foreground/85">one simple ritual</span> designed to
+            cleanse, repair and restore your skin.
           </p>
         </div>
 
@@ -234,10 +253,16 @@ export function Trust() {
                 </div>
                 <ul className="space-y-2.5">
                   {VEDA_POINTS.map((p) => (
-                    <li key={p} className="flex items-center gap-2.5 text-[13.5px] text-[#F4ECDC]/95">
+                    <li
+                      key={p}
+                      className="flex items-center gap-2.5 text-[13.5px] text-[#F4ECDC]/95"
+                    >
                       <span
                         className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                        style={{ background: "rgba(232,201,138,0.18)", border: "1px solid rgba(232,201,138,0.4)" }}
+                        style={{
+                          background: "rgba(232,201,138,0.18)",
+                          border: "1px solid rgba(232,201,138,0.4)",
+                        }}
                       >
                         <Check className="h-3 w-3 text-[#E8C98A]" />
                       </span>
@@ -264,10 +289,16 @@ export function Trust() {
               </div>
               <ul className="space-y-2.5">
                 {OTHER_POINTS.map((p) => (
-                  <li key={p} className="flex items-center gap-2.5 text-[13.5px] text-foreground/65">
+                  <li
+                    key={p}
+                    className="flex items-center gap-2.5 text-[13.5px] text-foreground/65"
+                  >
                     <span
                       className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                      style={{ background: "rgba(60,40,20,0.06)", border: "1px solid rgba(60,40,20,0.12)" }}
+                      style={{
+                        background: "rgba(60,40,20,0.06)",
+                        border: "1px solid rgba(60,40,20,0.12)",
+                      }}
                     >
                       <X className="h-3 w-3 text-foreground/50" />
                     </span>
@@ -283,7 +314,8 @@ export function Trust() {
         <div
           className="mt-10 md:mt-14 max-w-[1080px] mx-auto rounded-[28px] px-5 sm:px-8 py-8 sm:py-10"
           style={{
-            background: "linear-gradient(180deg, rgba(255,253,247,0.85) 0%, rgba(247,243,236,0.6) 100%)",
+            background:
+              "linear-gradient(180deg, rgba(255,253,247,0.85) 0%, rgba(247,243,236,0.6) 100%)",
             border: "1px solid rgba(60,40,20,0.09)",
             boxShadow: "0 30px 60px -36px rgba(60,40,20,0.22)",
           }}
@@ -328,7 +360,12 @@ export function Trust() {
           </div>
 
           {/* Divider */}
-          <div className="mt-7 sm:mt-8 mb-6 sm:mb-7 h-px w-full" style={{ background: "linear-gradient(90deg, transparent, rgba(60,40,20,0.14), transparent)" }} />
+          <div
+            className="mt-7 sm:mt-8 mb-6 sm:mb-7 h-px w-full"
+            style={{
+              background: "linear-gradient(90deg, transparent, rgba(60,40,20,0.14), transparent)",
+            }}
+          />
 
           {/* Inline CTA */}
           <div className="text-center">
@@ -339,7 +376,9 @@ export function Trust() {
               Starter Kit · Includes All 3 Formulas
             </p>
             <div className="mt-4 flex items-baseline justify-center gap-3">
-              <span className="font-serif text-foreground text-[clamp(2.2rem,4.6vw,3rem)] leading-none">₹499</span>
+              <span className="font-serif text-foreground text-[clamp(2.2rem,4.6vw,3rem)] leading-none">
+                ₹499
+              </span>
               <span className="text-[14px] line-through text-foreground/45">₹1299</span>
               <span
                 className="text-[9px] tracking-[0.28em] uppercase px-2 py-0.5 rounded-full font-semibold"
@@ -354,7 +393,8 @@ export function Trust() {
               style={{
                 background: "linear-gradient(135deg, #0E2F25 0%, #173E31 60%, #0A2620 100%)",
                 color: "#F4ECDC",
-                boxShadow: "0 18px 36px -14px rgba(14,47,37,0.45), 0 0 0 1px rgba(232,201,138,0.25)",
+                boxShadow:
+                  "0 18px 36px -14px rgba(14,47,37,0.45), 0 0 0 1px rgba(232,201,138,0.25)",
               }}
             >
               <ShoppingBag className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />

@@ -14,7 +14,14 @@ export const Route = createFileRoute("/_authenticated/admin/orders")({
   component: AdminOrders,
 });
 
-const STATUSES = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"] as const;
+const STATUSES = [
+  "pending",
+  "confirmed",
+  "processing",
+  "shipped",
+  "delivered",
+  "cancelled",
+] as const;
 const FILTERS = ["all", "pending", "processing", "shipped", "delivered", "cancelled"] as const;
 
 function AdminOrders() {
@@ -23,7 +30,7 @@ function AdminOrders() {
   const update = useServerFn(adminUpdateOrderStatus);
   const qc = useQueryClient();
   const { data } = useQuery({ queryKey: ["admin-orders"], queryFn: () => list() });
-  const [filter, setFilter] = useState<typeof FILTERS[number]>("all");
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("all");
   const [search, setSearch] = useState("");
 
   async function setStatus(id: string, status: string) {
@@ -56,7 +63,9 @@ function AdminOrders() {
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: orders.length };
-    orders.forEach((o: any) => { c[o.status] = (c[o.status] ?? 0) + 1; });
+    orders.forEach((o: any) => {
+      c[o.status] = (c[o.status] ?? 0) + 1;
+    });
     return c;
   }, [orders]);
 
@@ -115,10 +124,10 @@ function AdminOrders() {
             </thead>
             <tbody>
               {filtered.map((o: any) => (
-                <tr 
-                  key={o.id} 
+                <tr
+                  key={o.id}
                   onClick={(e) => {
-                    if ((e.target as HTMLElement).tagName === 'SELECT') return;
+                    if ((e.target as HTMLElement).tagName === "SELECT") return;
                     navigate({ to: "/admin/orders/$id", params: { id: o.id } });
                   }}
                   className="border-b border-foreground/5 hover:bg-[#FAF7F0]/80 transition-colors cursor-pointer group"
@@ -138,45 +147,76 @@ function AdminOrders() {
                       <span className="font-mono text-[10px] uppercase tracking-wider bg-[#D4B978]/15 text-[#8A6A1F] px-2 py-0.5 rounded-md">
                         {o.coupon_code}
                       </span>
-                    ) : <span className="text-foreground/30">—</span>}
+                    ) : (
+                      <span className="text-foreground/30">—</span>
+                    )}
                   </td>
-                  <td className="py-3 px-3 text-foreground/60 text-xs">{formatDate(o.created_at)}</td>
+                  <td className="py-3 px-3 text-foreground/60 text-xs">
+                    {formatDate(o.created_at)}
+                  </td>
                   <td className="py-3 px-3">
-                    <span className={`text-[10px] uppercase tracking-wider font-semibold ${
-                      o.payment_status === "paid" ? "text-[#0F4A2C]" :
-                      o.payment_status === "failed" ? "text-[#8A1F1F]" : "text-foreground/55"
-                    }`}>
+                    <span
+                      className={`text-[10px] uppercase tracking-wider font-semibold ${
+                        o.payment_status === "paid"
+                          ? "text-[#0F4A2C]"
+                          : o.payment_status === "failed"
+                            ? "text-[#8A1F1F]"
+                            : "text-foreground/55"
+                      }`}
+                    >
                       {o.payment_status ?? "—"}
                     </span>
                   </td>
-                  <td className="py-3 px-3 text-right font-semibold tabular-nums">{inr(Number(o.total))}</td>
+                  <td className="py-3 px-3 text-right font-semibold tabular-nums">
+                    {inr(Number(o.total))}
+                  </td>
                   <td className="py-3 px-3">
                     <select
                       value={o.status}
                       onChange={(e) => setStatus(o.id, e.target.value)}
                       className="rounded-lg border border-foreground/10 bg-white px-2 py-1 text-xs capitalize cursor-pointer hover:border-foreground/25"
                     >
-                      {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                      {STATUSES.map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
                     </select>
                   </td>
                   <td className="py-3 px-5 text-right">
-                    <Link to="/admin/orders/$id" params={{ id: o.id }} className="inline-flex items-center justify-center h-7 w-7 rounded-lg hover:bg-foreground/5 text-foreground/60 hover:text-foreground">
+                    <Link
+                      to="/admin/orders/$id"
+                      params={{ id: o.id }}
+                      className="inline-flex items-center justify-center h-7 w-7 rounded-lg hover:bg-foreground/5 text-foreground/60 hover:text-foreground"
+                    >
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
                   </td>
                 </tr>
               ))}
               {filtered.length === 0 && (
-                <tr><td colSpan={9} className="py-16 text-center text-foreground/40 text-sm">No orders match your filters.</td></tr>
+                <tr>
+                  <td colSpan={9} className="py-16 text-center text-foreground/40 text-sm">
+                    No orders match your filters.
+                  </td>
+                </tr>
               )}
             </tbody>
           </table>
         </div>
         {filtered.length > 0 && (
           <div className="flex items-center justify-between px-5 py-3 border-t border-foreground/5 text-xs text-foreground/55 bg-[#FAF7F0]/40">
-            <div>Showing <span className="font-semibold text-foreground">{filtered.length}</span> of {orders.length} orders</div>
+            <div>
+              Showing <span className="font-semibold text-foreground">{filtered.length}</span> of{" "}
+              {orders.length} orders
+            </div>
             <div className="flex items-center gap-3">
-              <span>Total: <span className="font-semibold text-foreground">{inr(filtered.reduce((s: number, o: any) => s + Number(o.total), 0))}</span></span>
+              <span>
+                Total:{" "}
+                <span className="font-semibold text-foreground">
+                  {inr(filtered.reduce((s: number, o: any) => s + Number(o.total), 0))}
+                </span>
+              </span>
             </div>
           </div>
         )}

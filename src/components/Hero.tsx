@@ -57,8 +57,10 @@ export function Hero() {
     const el = stageRef.current;
     if (!el) return;
     // Skip parallax on touch / coarse-pointer devices (mobile, tablet)
-    if (typeof window !== "undefined" &&
-        window.matchMedia?.("(hover: none), (pointer: coarse), (max-width: 1023px)").matches) {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(hover: none), (pointer: coarse), (max-width: 1023px)").matches
+    ) {
       return;
     }
     let raf = 0;
@@ -105,8 +107,7 @@ export function Hero() {
         <div
           className="relative flex"
           style={{
-            maskImage:
-              "linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%)",
+            maskImage: "linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%)",
             WebkitMaskImage:
               "linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%)",
           }}
@@ -180,7 +181,9 @@ export function Hero() {
                   boxShadow: "0 10px 24px -12px rgba(60,40,15,0.3)",
                 }}
               >
-                <span className="text-[12px]" style={{ color: "#C9A86A" }}>✦</span>
+                <span className="text-[12px]" style={{ color: "#C9A86A" }}>
+                  ✦
+                </span>
                 <span
                   className="text-[10px] tracking-[0.24em] uppercase font-medium"
                   style={{ color: "#143A2A" }}
@@ -211,8 +214,8 @@ export function Hero() {
             </h1>
 
             <p className="mt-4 md:mt-5 max-w-[460px] text-[14.5px] md:text-[15px] leading-[1.7] text-foreground/65 font-light">
-              A simple 28-day Ayurvedic ritual designed to reduce breakouts,
-              balance oil, and restore your natural glow.
+              A simple 28-day Ayurvedic ritual designed to reduce breakouts, balance oil, and
+              restore your natural glow.
             </p>
 
             {/* Social proof — never hidden */}
@@ -240,7 +243,6 @@ export function Hero() {
               </span>
             </div>
 
-
             {/* Pricing Card — visible before scroll */}
             <div
               id="hero-pricing"
@@ -262,9 +264,7 @@ export function Hero() {
                     <span className="font-serif text-[2.4rem] md:text-[2.6rem] leading-none text-foreground">
                       ₹499
                     </span>
-                    <span className="text-[15px] text-foreground/45 line-through">
-                      ₹1299
-                    </span>
+                    <span className="text-[15px] text-foreground/45 line-through">₹1299</span>
                   </div>
                 </div>
                 <div className="flex flex-col items-end gap-1.5 shrink-0">
@@ -293,7 +293,6 @@ export function Hero() {
               <div className="mt-5 flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={addToCart}
-
                   className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 text-[12px] tracking-[0.18em] uppercase text-primary-foreground transition-all duration-500 hover:-translate-y-0.5 flex-1"
                   style={{
                     minHeight: 56,
@@ -307,12 +306,10 @@ export function Hero() {
                 </button>
                 <button
                   onClick={buyNow}
-
                   className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 text-[12px] tracking-[0.18em] uppercase transition-all duration-500 hover:-translate-y-0.5 flex-1"
                   style={{
                     minHeight: 56,
-                    background:
-                      "linear-gradient(135deg, #E8C98A 0%, #C9A86A 100%)",
+                    background: "linear-gradient(135deg, #E8C98A 0%, #C9A86A 100%)",
                     color: "#143A2A",
                     boxShadow:
                       "0 22px 44px -18px rgba(201,168,106,0.6), 0 0 0 1px rgba(20,58,42,0.15) inset",
@@ -322,8 +319,6 @@ export function Hero() {
                   <span>Buy Now</span>
                 </button>
               </div>
-
-
             </div>
 
             {/* Trust icon grid */}
@@ -346,9 +341,7 @@ export function Hero() {
                   >
                     <Icon className="h-3.5 w-3.5" strokeWidth={1.8} />
                   </span>
-                  <span className="text-[11.5px] leading-tight text-foreground/80">
-                    {label}
-                  </span>
+                  <span className="text-[11.5px] leading-tight text-foreground/80">{label}</span>
                 </div>
               ))}
             </div>
@@ -374,7 +367,11 @@ export function Hero() {
                 </div>
               </div>
               <button
-                onClick={() => document.getElementById("starter-kit")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                onClick={() =>
+                  document
+                    .getElementById("starter-kit")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                }
                 className="shrink-0 inline-flex items-center gap-1.5 text-[10.5px] tracking-[0.18em] uppercase rounded-full px-3.5 py-2"
                 style={{
                   background: "rgba(232,201,138,0.18)",
@@ -457,7 +454,8 @@ export function Hero() {
             />
 
             {/* Ambient botanicals — soft, blurred, only a few */}
-            <img decoding="async"
+            <img
+              decoding="async"
               src={leaf1}
               alt=""
               aria-hidden
@@ -467,11 +465,11 @@ export function Hero() {
                 transform: tf(-26, -18, 22),
                 transition: trans,
                 animation: "float-slower 11s ease-in-out infinite",
-                filter:
-                  "drop-shadow(0 18px 18px rgba(40,60,30,0.15)) blur(1.2px)",
+                filter: "drop-shadow(0 18px 18px rgba(40,60,30,0.15)) blur(1.2px)",
               }}
             />
-            <img decoding="async"
+            <img
+              decoding="async"
               src={leaf2}
               alt=""
               aria-hidden
@@ -481,11 +479,11 @@ export function Hero() {
                 transform: tf(-22, -14, -24),
                 transition: trans,
                 animation: "float-slow 9s ease-in-out 0.6s infinite",
-                filter:
-                  "drop-shadow(0 16px 16px rgba(40,60,30,0.15)) blur(1.4px)",
+                filter: "drop-shadow(0 16px 16px rgba(40,60,30,0.15)) blur(1.4px)",
               }}
             />
-            <img decoding="async"
+            <img
+              decoding="async"
               src={turmeric}
               alt=""
               aria-hidden
@@ -495,8 +493,7 @@ export function Hero() {
                 transform: tf(28, 18, -18),
                 transition: trans,
                 animation: "float-slow 10s ease-in-out 1.2s infinite",
-                filter:
-                  "drop-shadow(0 12px 12px rgba(120,70,20,0.22)) blur(0.8px)",
+                filter: "drop-shadow(0 12px 12px rgba(120,70,20,0.22)) blur(0.8px)",
               }}
             />
 
@@ -548,7 +545,8 @@ export function Hero() {
               }}
             >
               <div className="relative">
-                <img decoding="async"
+                <img
+                  decoding="async"
                   src={deepDetox}
                   alt="VedaGlows Deep Detox"
                   className="relative w-full h-auto transition-transform duration-700 hover:scale-[1.04]"
@@ -573,7 +571,8 @@ export function Hero() {
               }}
             >
               <div className="relative">
-                <img decoding="async"
+                <img
+                  decoding="async"
                   src={glowRepair}
                   alt="VedaGlows Glow Repair"
                   className="relative w-full h-auto transition-transform duration-700 hover:scale-[1.04]"
@@ -598,7 +597,8 @@ export function Hero() {
               }}
             >
               <div className="relative">
-                <img decoding="async"
+                <img
+                  decoding="async"
                   src={dailyClean}
                   alt="VedaGlows Daily Clean"
                   className="relative w-full h-auto transition-transform duration-700 hover:scale-[1.04]"
@@ -661,8 +661,8 @@ function MobileProductShowcase({
   // Accent + beam origin per active jar → links the box to the live jar
   const ACCENTS = [
     { core: "232,201,138", edge: "201,168,106", beamX: "22%" }, // Glow Repair (left)
-    { core: "205,133,63", edge: "140,80,35", beamX: "50%" },    // Deep Detox (center)
-    { core: "120,160,110", edge: "60,110,70", beamX: "78%" },   // Daily Clean (right)
+    { core: "205,133,63", edge: "140,80,35", beamX: "50%" }, // Deep Detox (center)
+    { core: "120,160,110", edge: "60,110,70", beamX: "78%" }, // Daily Clean (right)
   ];
   const accent = ACCENTS[activeIdx];
   // Re-key charge burst so it replays every time the active jar changes
@@ -711,10 +711,46 @@ function MobileProductShowcase({
 
       {/* Floating leaves */}
       {[
-        { left: "6%", top: "10%", lx: "18px", lr: "220deg", d: "0s", dur: "7s", size: 22, rot: -18 },
-        { left: "84%", top: "18%", lx: "-22px", lr: "-200deg", d: "1.4s", dur: "8s", size: 18, rot: 24 },
-        { left: "12%", top: "55%", lx: "26px", lr: "180deg", d: "2.6s", dur: "9s", size: 16, rot: 12 },
-        { left: "88%", top: "60%", lx: "-18px", lr: "-220deg", d: "3.2s", dur: "7.5s", size: 20, rot: -10 },
+        {
+          left: "6%",
+          top: "10%",
+          lx: "18px",
+          lr: "220deg",
+          d: "0s",
+          dur: "7s",
+          size: 22,
+          rot: -18,
+        },
+        {
+          left: "84%",
+          top: "18%",
+          lx: "-22px",
+          lr: "-200deg",
+          d: "1.4s",
+          dur: "8s",
+          size: 18,
+          rot: 24,
+        },
+        {
+          left: "12%",
+          top: "55%",
+          lx: "26px",
+          lr: "180deg",
+          d: "2.6s",
+          dur: "9s",
+          size: 16,
+          rot: 12,
+        },
+        {
+          left: "88%",
+          top: "60%",
+          lx: "-18px",
+          lr: "-220deg",
+          d: "3.2s",
+          dur: "7.5s",
+          size: 20,
+          rot: -10,
+        },
       ].map((l, i) => (
         <img
           key={i}
@@ -755,8 +791,7 @@ function MobileProductShowcase({
             top: s.top,
             width: s.size,
             height: s.size,
-            background:
-              "radial-gradient(circle, #FFF3D1 0%, #E8C98A 40%, rgba(232,201,138,0) 70%)",
+            background: "radial-gradient(circle, #FFF3D1 0%, #E8C98A 40%, rgba(232,201,138,0) 70%)",
             borderRadius: "9999px",
             filter: "blur(0.4px)",
             animation: `twinkle 2.6s ease-in-out ${s.d} infinite`,
@@ -767,7 +802,6 @@ function MobileProductShowcase({
 
       {/* Jars Container */}
       <div className="relative w-full max-w-[340px] h-[240px] flex items-center justify-center">
-
         {/* Deep Detox (Center Back) */}
         <div
           className="absolute top-[-14px] left-1/2 -translate-x-1/2 w-[44%] z-10"
@@ -781,9 +815,10 @@ function MobileProductShowcase({
               className="relative transition-all duration-700 ease-out"
               style={{
                 transform: activeIdx === 1 ? "scale(1.08) translateY(-6px)" : "scale(0.9)",
-                filter: activeIdx === 1
-                  ? "drop-shadow(0 24px 28px rgba(60,30,15,0.5)) drop-shadow(0 0 18px rgba(232,201,138,0.55))"
-                  : "drop-shadow(0 10px 14px rgba(60,30,15,0.22))",
+                filter:
+                  activeIdx === 1
+                    ? "drop-shadow(0 24px 28px rgba(60,30,15,0.5)) drop-shadow(0 0 18px rgba(232,201,138,0.55))"
+                    : "drop-shadow(0 10px 14px rgba(60,30,15,0.22))",
                 zIndex: activeIdx === 1 ? 30 : 10,
               }}
             >
@@ -816,9 +851,10 @@ function MobileProductShowcase({
               className="relative transition-all duration-700 ease-out"
               style={{
                 transform: activeIdx === 0 ? "scale(1.08) translateY(-6px)" : "scale(0.9)",
-                filter: activeIdx === 0
-                  ? "drop-shadow(0 24px 28px rgba(140,100,30,0.5)) drop-shadow(0 0 18px rgba(232,201,138,0.55))"
-                  : "drop-shadow(0 10px 14px rgba(140,100,30,0.22))",
+                filter:
+                  activeIdx === 0
+                    ? "drop-shadow(0 24px 28px rgba(140,100,30,0.5)) drop-shadow(0 0 18px rgba(232,201,138,0.55))"
+                    : "drop-shadow(0 10px 14px rgba(140,100,30,0.22))",
                 zIndex: activeIdx === 0 ? 30 : 20,
               }}
             >
@@ -851,9 +887,10 @@ function MobileProductShowcase({
               className="relative transition-all duration-700 ease-out"
               style={{
                 transform: activeIdx === 2 ? "scale(1.08) translateY(-6px)" : "scale(0.9)",
-                filter: activeIdx === 2
-                  ? "drop-shadow(0 24px 28px rgba(40,60,30,0.5)) drop-shadow(0 0 18px rgba(232,201,138,0.55))"
-                  : "drop-shadow(0 10px 14px rgba(40,60,30,0.22))",
+                filter:
+                  activeIdx === 2
+                    ? "drop-shadow(0 24px 28px rgba(40,60,30,0.5)) drop-shadow(0 0 18px rgba(232,201,138,0.55))"
+                    : "drop-shadow(0 10px 14px rgba(40,60,30,0.22))",
                 zIndex: activeIdx === 2 ? 30 : 20,
               }}
             >
@@ -875,7 +912,10 @@ function MobileProductShowcase({
       </div>
 
       {/* ——— Kit box: living centerpiece linked to the active jar ——— */}
-      <div className="relative mt-1 mb-2 w-full flex justify-center" style={{ animation: "fade-up-mobile 0.8s 0.8s ease-out both" }}>
+      <div
+        className="relative mt-1 mb-2 w-full flex justify-center"
+        style={{ animation: "fade-up-mobile 0.8s 0.8s ease-out both" }}
+      >
         {/* Energy beam flowing from the box UP to the currently active jar */}
         <div
           aria-hidden
@@ -927,8 +967,10 @@ function MobileProductShowcase({
               width: "150%",
               height: "150%",
               background: `conic-gradient(from 0deg, rgba(${accent.core},0) 0deg, rgba(${accent.core},0.5) 120deg, rgba(${accent.edge},0.28) 220deg, rgba(${accent.core},0.5) 300deg, rgba(${accent.core},0) 360deg)`,
-              maskImage: "radial-gradient(closest-side, transparent 46%, #000 55%, transparent 78%)",
-              WebkitMaskImage: "radial-gradient(closest-side, transparent 46%, #000 55%, transparent 78%)",
+              maskImage:
+                "radial-gradient(closest-side, transparent 46%, #000 55%, transparent 78%)",
+              WebkitMaskImage:
+                "radial-gradient(closest-side, transparent 46%, #000 55%, transparent 78%)",
               filter: "blur(6px)",
               animation: "aura-swirl 16s linear infinite",
             }}
@@ -960,7 +1002,12 @@ function MobileProductShowcase({
           />
 
           {/* The box itself — 3D breathing tilt */}
-          <div style={{ animation: "box-breathe 6.5s ease-in-out infinite", transformStyle: "preserve-3d" }}>
+          <div
+            style={{
+              animation: "box-breathe 6.5s ease-in-out infinite",
+              transformStyle: "preserve-3d",
+            }}
+          >
             <div className="relative overflow-hidden rounded-[6px]">
               <img
                 src="/kitt.png"
@@ -1000,14 +1047,16 @@ function MobileProductShowcase({
       </div>
 
       {/* Info Card (Glass effect) */}
-      <div className="relative mt-2 w-[92%] max-w-[330px] rounded-[22px] p-4 flex items-center justify-center min-h-[82px] overflow-hidden"
-           style={{
-             background: "rgba(255,255,255,0.62)",
-             backdropFilter: "blur(14px)",
-             WebkitBackdropFilter: "blur(14px)",
-             border: "1px solid rgba(255,255,255,0.85)",
-             boxShadow: "0 14px 40px rgba(20,58,42,0.10), 0 1px 0 rgba(255,255,255,0.9) inset"
-           }}>
+      <div
+        className="relative mt-2 w-[92%] max-w-[330px] rounded-[22px] p-4 flex items-center justify-center min-h-[82px] overflow-hidden"
+        style={{
+          background: "rgba(255,255,255,0.62)",
+          backdropFilter: "blur(14px)",
+          WebkitBackdropFilter: "blur(14px)",
+          border: "1px solid rgba(255,255,255,0.85)",
+          boxShadow: "0 14px 40px rgba(20,58,42,0.10), 0 1px 0 rgba(255,255,255,0.9) inset",
+        }}
+      >
         {/* Shimmer sweep */}
         <span
           aria-hidden
@@ -1058,10 +1107,7 @@ function MobileProductShowcase({
                 i === activeIdx
                   ? "linear-gradient(90deg, #C9A86A, #E8C98A)"
                   : "rgba(20,58,42,0.22)",
-              boxShadow:
-                i === activeIdx
-                  ? "0 2px 10px rgba(201,168,106,0.55)"
-                  : "none",
+              boxShadow: i === activeIdx ? "0 2px 10px rgba(201,168,106,0.55)" : "none",
             }}
           />
         ))}
@@ -1069,8 +1115,6 @@ function MobileProductShowcase({
     </div>
   );
 }
-
-
 
 /* ——————————————————————————————————————————————————————
    Sticky mobile purchase bar
@@ -1101,8 +1145,7 @@ function StickyMobileBuyBar({ thumbnail }: { thumbnail: string }) {
           backdropFilter: "blur(18px) saturate(140%)",
           WebkitBackdropFilter: "blur(18px) saturate(140%)",
           border: "1px solid rgba(20,58,42,0.12)",
-          boxShadow:
-            "0 -8px 28px -10px rgba(60,40,20,0.25), 0 1px 0 rgba(255,255,255,0.7) inset",
+          boxShadow: "0 -8px 28px -10px rgba(60,40,20,0.25), 0 1px 0 rgba(255,255,255,0.7) inset",
         }}
       >
         <div
@@ -1112,7 +1155,8 @@ function StickyMobileBuyBar({ thumbnail }: { thumbnail: string }) {
               "radial-gradient(closest-side, rgba(255,222,170,0.7), rgba(247,243,236,0) 75%)",
           }}
         >
-          <img decoding="async"
+          <img
+            decoding="async"
             src={thumbnail}
             alt=""
             className="h-full w-full object-contain"
@@ -1126,9 +1170,7 @@ function StickyMobileBuyBar({ thumbnail }: { thumbnail: string }) {
           </div>
           <div className="flex items-baseline gap-1.5 leading-tight">
             <span className="font-serif text-[18px] text-foreground">₹499</span>
-            <span className="text-[11px] text-foreground/45 line-through">
-              ₹1299
-            </span>
+            <span className="text-[11px] text-foreground/45 line-through">₹1299</span>
             <span
               className="text-[9px] font-semibold tracking-[0.14em] uppercase px-1.5 py-0.5 rounded-full"
               style={{ background: "#E8C98A", color: "#143A2A" }}

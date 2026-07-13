@@ -56,12 +56,14 @@ VedaGlows is a modern, premium e-commerce web application focused on Ayurvedic s
 ### Installation
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/your-username/vedaglows-web.git
    cd vedaglows-web
    ```
 
 2. **Install dependencies:**
+
    ```bash
    npm install
    ```
@@ -70,22 +72,26 @@ VedaGlows is a modern, premium e-commerce web application focused on Ayurvedic s
    ```bash
    cp .env.example .env
    ```
-   *Fill in the `.env` file with your Supabase and Razorpay credentials. See the Environment Variables section for details.*
+   _Fill in the `.env` file with your Supabase and Razorpay credentials. See the Environment Variables section for details._
 
 ### Running Development Server
 
 Start the development server with Vite:
+
 ```bash
 npm run dev
 ```
+
 The application will be available at `http://localhost:3000`.
 
 ### Building for Production
 
 To create a production-ready build:
+
 ```bash
 npm run build
 ```
+
 The optimized bundle will be generated in the `out/` and `dist/` directories.
 
 ---
@@ -105,15 +111,20 @@ Your `.env` file must include the following keys to ensure full functionality:
 ## 🔐 Integrations Setup
 
 ### Authentication Flow (Supabase)
+
 Authentication is handled entirely via Supabase GoTrue.
+
 - **Middleware**: Server-side route validation occurs in `src/integrations/supabase/auth-middleware.ts`.
 - **Protected Routes**: Any route inside `src/routes/_authenticated/` is automatically protected. If an unauthenticated user attempts to access these pages, they are safely redirected to `/auth`.
 
 ### Database Architecture
+
 Supabase acts as the primary PostgreSQL database.
+
 - Database schemas and row-level security (RLS) policies govern product availability, cart tracking, and secure order processing.
 
 ### Payment Flow (Razorpay)
+
 1. User clicks "Checkout".
 2. Server-side logic (`src/lib/orders.functions.ts`) creates an order securely with Razorpay.
 3. Razorpay SDK is initialized on the client side, opening the payment modal.
@@ -150,7 +161,7 @@ This project is optimized for deployment on **Vercel** or any standard Node.js h
 3. Add all your Environment Variables to the Vercel dashboard.
 4. Deploy!
 
-*(Note: Vercel automatically handles HTTP to HTTPS routing and static asset caching).*
+_(Note: Vercel automatically handles HTTP to HTTPS routing and static asset caching)._
 
 ---
 

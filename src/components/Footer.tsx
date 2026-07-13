@@ -90,8 +90,7 @@ export function Footer() {
         aria-hidden
         className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-[60vh] w-[80vw] rounded-full"
         style={{
-          background:
-            "radial-gradient(closest-side, rgba(232,201,138,0.18), transparent 70%)",
+          background: "radial-gradient(closest-side, rgba(232,201,138,0.18), transparent 70%)",
           filter: "blur(40px)",
         }}
       />
@@ -141,8 +140,7 @@ export function Footer() {
             className="mt-5 sm:mt-6 max-w-md mx-auto text-[13px] sm:text-base font-light leading-relaxed px-2"
             style={{ color: "rgba(244,236,220,0.62)" }}
           >
-            Modern Ayurvedic skincare designed to help you build a routine you'll
-            actually follow.
+            Modern Ayurvedic skincare designed to help you build a routine you'll actually follow.
           </p>
 
           {/* Email capture */}
@@ -259,7 +257,11 @@ export function Footer() {
                       boxShadow: "inset 0 1px 0 rgba(244,236,220,0.18)",
                     }}
                   >
-                    <Headphones className="h-6 w-6" style={{ color: "#E8C98A" }} strokeWidth={1.6} />
+                    <Headphones
+                      className="h-6 w-6"
+                      style={{ color: "#E8C98A" }}
+                      strokeWidth={1.6}
+                    />
                   </span>
                 </span>
 
@@ -282,9 +284,15 @@ export function Footer() {
                       <span className="relative flex h-1.5 w-1.5">
                         <span
                           className="absolute inline-flex h-full w-full rounded-full opacity-75"
-                          style={{ background: "#4ADE80", animation: "supportPing 1.8s ease-out infinite" }}
+                          style={{
+                            background: "#4ADE80",
+                            animation: "supportPing 1.8s ease-out infinite",
+                          }}
                         />
-                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ background: "#4ADE80" }} />
+                        <span
+                          className="relative inline-flex h-1.5 w-1.5 rounded-full"
+                          style={{ background: "#4ADE80" }}
+                        />
                       </span>
                       Online Now
                     </span>
@@ -317,8 +325,12 @@ export function Footer() {
                         <Mail className="h-3.5 w-3.5" style={{ color: "#E8C98A" }} />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[9px] tracking-[0.22em] uppercase text-[#F4ECDC]/50">Email</span>
-                        <span className="block text-[12px] text-[#F4ECDC]/90 truncate">vedaglows@gmail.com</span>
+                        <span className="block text-[9px] tracking-[0.22em] uppercase text-[#F4ECDC]/50">
+                          Email
+                        </span>
+                        <span className="block text-[12px] text-[#F4ECDC]/90 truncate">
+                          vedaglows@gmail.com
+                        </span>
                       </span>
                     </a>
                     <a
@@ -336,8 +348,12 @@ export function Footer() {
                         <Phone className="h-3.5 w-3.5" style={{ color: "#E8C98A" }} />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[9px] tracking-[0.22em] uppercase text-[#F4ECDC]/50">Call</span>
-                        <span className="block text-[12px] text-[#F4ECDC]/90 truncate">+91 90589 64964</span>
+                        <span className="block text-[9px] tracking-[0.22em] uppercase text-[#F4ECDC]/50">
+                          Call
+                        </span>
+                        <span className="block text-[12px] text-[#F4ECDC]/90 truncate">
+                          +91 90589 64964
+                        </span>
                       </span>
                     </a>
                     <a
@@ -357,8 +373,12 @@ export function Footer() {
                         <Instagram className="h-3.5 w-3.5" style={{ color: "#E8C98A" }} />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[9px] tracking-[0.22em] uppercase text-[#F4ECDC]/50">DM Us</span>
-                        <span className="block text-[12px] text-[#F4ECDC]/90 truncate">@vedaglows</span>
+                        <span className="block text-[9px] tracking-[0.22em] uppercase text-[#F4ECDC]/50">
+                          DM Us
+                        </span>
+                        <span className="block text-[12px] text-[#F4ECDC]/90 truncate">
+                          @vedaglows
+                        </span>
                       </span>
                     </a>
                   </div>
@@ -447,8 +467,7 @@ export function Footer() {
               className="mt-4 text-[13px] leading-relaxed font-light max-w-[280px]"
               style={{ color: "rgba(244,236,220,0.55)" }}
             >
-              Modern Ayurvedic skincare focused on simplicity, consistency, and
-              visible results.
+              Modern Ayurvedic skincare focused on simplicity, consistency, and visible results.
             </p>
             <div
               className="mt-5 flex flex-wrap items-center gap-2 text-[11px] tracking-[0.18em] uppercase"
@@ -482,7 +501,10 @@ export function Footer() {
           <FooterLinkCol title="Company" items={COMPANY_LINKS} />
 
           <div>
-            <div className="text-[10px] tracking-[0.35em] uppercase mb-5" style={{ color: "#E8C98A" }}>
+            <div
+              className="text-[10px] tracking-[0.35em] uppercase mb-5"
+              style={{ color: "#E8C98A" }}
+            >
               Follow Us
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -572,8 +594,7 @@ export function Footer() {
             aria-hidden
             className="absolute left-5 right-5 sm:left-6 sm:right-6 bottom-0 h-px"
             style={{
-              background:
-                "linear-gradient(90deg, transparent, rgba(232,201,138,0.4), transparent)",
+              background: "linear-gradient(90deg, transparent, rgba(232,201,138,0.4), transparent)",
             }}
           />
         </div>

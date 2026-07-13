@@ -7,16 +7,9 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 const nitroPreset = process.env.NITRO_PRESET;
 
 export default defineConfig(({ command }) => ({
-  plugins: [
-    tanstackStart(),
-    react(),
-    tailwindcss(),
-    tsconfigPaths(),
-  ],
+  plugins: [tanstackStart(), react(), tailwindcss(), tsconfigPaths()],
   nitro: { preset: nitroPreset || "vercel" },
   ssr: {
-    noExternal: command === 'build' ? true : undefined,
-  }
+    noExternal: command === "build" ? true : undefined,
+  },
 }));
-
-

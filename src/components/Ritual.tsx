@@ -17,7 +17,7 @@ type Product = {
   glow: string;
   rot: number;
   tagline: string;
-  ingredients: { name: string; pct: string }[];
+  keyIngredients: string[];
   use: string;
   time: string;
   texture: string;
@@ -36,18 +36,7 @@ const PRODUCTS: Product[] = [
     glow: "rgba(170,200,150,0.55)",
     rot: -4,
     tagline: "Wake the skin.",
-    ingredients: [
-      { name: "Moong", pct: "22%" },
-      { name: "Oats", pct: "18%" },
-      { name: "Rice Flour", pct: "15%" },
-      { name: "Multani Mitti", pct: "12%" },
-      { name: "Aloe Vera", pct: "10%" },
-      { name: "Orange Peel", pct: "8%" },
-      { name: "Neem", pct: "5%" },
-      { name: "Tulsi", pct: "4%" },
-      { name: "Mint", pct: "3%" },
-      { name: "Rose Petal", pct: "3%" },
-    ],
+    keyIngredients: ["Neem", "Tulsi", "Mint"],
     use: "Morning · 30 sec massage",
     time: "AM",
     texture: "Fine herbal powder",
@@ -64,20 +53,7 @@ const PRODUCTS: Product[] = [
     glow: "rgba(240,200,130,0.55)",
     rot: 0,
     tagline: "Restore the glow.",
-    ingredients: [
-      { name: "Moong", pct: "18%" },
-      { name: "Oats", pct: "15%" },
-      { name: "Rice Flour", pct: "12%" },
-      { name: "Multani Mitti", pct: "10%" },
-      { name: "Aloe Vera", pct: "9%" },
-      { name: "Rose Petal", pct: "8%" },
-      { name: "Orange Peel", pct: "7%" },
-      { name: "Mulethi", pct: "6%" },
-      { name: "Sandalwood", pct: "5%" },
-      { name: "Manjistha", pct: "4%" },
-      { name: "Kasturi Haldi", pct: "3%" },
-      { name: "Saffron Extract", pct: "3%" },
-    ],
+    keyIngredients: ["Mulethi", "Sandalwood", "Manjistha", "Kasturi Haldi", "Saffron Extract"],
     use: "AM + PM · leave 5 min",
     time: "AM · PM",
     texture: "Golden silk powder",
@@ -94,20 +70,7 @@ const PRODUCTS: Product[] = [
     glow: "rgba(180,120,80,0.5)",
     rot: 4,
     tagline: "Reset from within.",
-    ingredients: [
-      { name: "Moong", pct: "18%" },
-      { name: "Oats", pct: "15%" },
-      { name: "Rice Flour", pct: "12%" },
-      { name: "Multani Mitti", pct: "10%" },
-      { name: "Aloe Vera", pct: "9%" },
-      { name: "Rose Petal", pct: "8%" },
-      { name: "Orange Peel", pct: "7%" },
-      { name: "Neem", pct: "6%" },
-      { name: "Tulsi", pct: "5%" },
-      { name: "Manjistha", pct: "4%" },
-      { name: "Amla", pct: "3%" },
-      { name: "Activated Bamboo Charcoal", pct: "3%" },
-    ],
+    keyIngredients: ["Activated Charcoal", "Kaolin Clay", "Fuller's Earth (Multani Mitti)"],
     use: "Weekly · 10 min mask",
     time: "Weekly",
     texture: "Earthy clay blend",
@@ -226,31 +189,22 @@ export function Ritual() {
               Key Ingredients
             </div>
             <ul className="space-y-2.5">
-              {active.ingredients.map((ing, i) => (
+              {active.keyIngredients.map((name, i) => (
                 <li
-                  key={ing.name}
-                  className="group"
+                  key={name}
+                  className="flex items-center gap-2.5"
                   style={{
                     animation: `fade-up 600ms ease-out ${i * 90}ms both`,
                   }}
                 >
-                  <div className="flex items-baseline justify-between mb-1.5">
-                    <span className="font-serif italic text-[1.05rem] text-foreground/90">
-                      {ing.name}
-                    </span>
-                    <span className="text-[11px] tracking-[0.3em] text-foreground/60 tabular-nums">
-                      {ing.pct}
-                    </span>
-                  </div>
-                  <div className="h-[2px] w-full bg-foreground/10 rounded-full overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-1000 ease-out"
-                      style={{
-                        width: ing.pct,
-                        background: active.hue,
-                      }}
-                    />
-                  </div>
+                  <Check
+                    className="h-3.5 w-3.5 shrink-0"
+                    strokeWidth={2.5}
+                    style={{ color: active.hue }}
+                  />
+                  <span className="font-serif italic text-[1.05rem] text-foreground/90">
+                    {name}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -546,18 +500,14 @@ export function Ritual() {
                   Key Ingredients
                 </div>
                 <ul className="space-y-2">
-                  {active.ingredients.map((ing) => (
-                    <li key={ing.name}>
-                      <div className="flex justify-between text-[11px] mb-1">
-                        <span className="font-serif italic text-foreground/90">{ing.name}</span>
-                        <span className="text-foreground/60 tabular-nums">{ing.pct}</span>
-                      </div>
-                      <div className="h-[2px] w-full bg-foreground/10 rounded-full overflow-hidden">
-                        <div
-                          className="h-full rounded-full transition-all duration-1000 ease-out"
-                          style={{ width: ing.pct, background: active.hue }}
-                        />
-                      </div>
+                  {active.keyIngredients.map((name) => (
+                    <li key={name} className="flex items-center gap-2 text-[11px]">
+                      <Check
+                        className="h-3 w-3 shrink-0"
+                        strokeWidth={2.5}
+                        style={{ color: active.hue }}
+                      />
+                      <span className="font-serif italic text-foreground/90">{name}</span>
                     </li>
                   ))}
                 </ul>

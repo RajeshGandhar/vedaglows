@@ -1,11 +1,26 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
-  LayoutDashboard, Package, ShoppingBag, Ticket, Users, BarChart3,
-  Bell, Settings, LogOut,
+  LayoutDashboard,
+  Package,
+  ShoppingBag,
+  Ticket,
+  Users,
+  BarChart3,
+  Bell,
+  Settings,
+  LogOut,
 } from "lucide-react";
 import {
-  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,
-  SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -48,7 +63,12 @@ export function AdminSidebar() {
     >
       <SidebarHeader className="px-4 py-5 border-b border-white/5">
         <Link to="/admin" className="flex items-center gap-2.5">
-          <img decoding="async" src="/favicon.png" alt="VedaGlows" className="h-9 w-9 rounded-xl shrink-0 object-cover" />
+          <img
+            decoding="async"
+            src="/favicon.png"
+            alt="VedaGlows"
+            className="h-9 w-9 rounded-xl shrink-0 object-cover"
+          />
           {!collapsed && (
             <div className="leading-tight">
               <div className="font-serif text-xl tracking-tight">VedaGlows</div>
@@ -65,11 +85,18 @@ export function AdminSidebar() {
                 const active = exact ? pathname === to : pathname.startsWith(to);
                 return (
                   <SidebarMenuItem key={to}>
-                    <SidebarMenuButton asChild isActive={active} tooltip={label} className="data-[active=true]:bg-[#D4B978]/15 data-[active=true]:text-[#D4B978] hover:bg-white/5 text-[#EEE7D5]/85 rounded-xl">
+                    <SidebarMenuButton
+                      asChild
+                      isActive={active}
+                      tooltip={label}
+                      className="data-[active=true]:bg-[#D4B978]/15 data-[active=true]:text-[#D4B978] hover:bg-white/5 text-[#EEE7D5]/85 rounded-xl"
+                    >
                       <Link to={to as any} className="flex items-center gap-3">
                         <Icon className="h-4 w-4 shrink-0" />
                         {!collapsed && <span className="text-[13px] font-medium">{label}</span>}
-                        {active && !collapsed && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#D4B978]" />}
+                        {active && !collapsed && (
+                          <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#D4B978]" />
+                        )}
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -82,7 +109,11 @@ export function AdminSidebar() {
       <SidebarFooter className="px-2 pb-4 border-t border-white/5">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton onClick={logout} tooltip="Logout" className="text-[#EEE7D5]/85 hover:bg-white/5 rounded-xl">
+            <SidebarMenuButton
+              onClick={logout}
+              tooltip="Logout"
+              className="text-[#EEE7D5]/85 hover:bg-white/5 rounded-xl"
+            >
               <LogOut className="h-4 w-4" />
               {!collapsed && <span className="text-[13px] font-medium">Logout</span>}
             </SidebarMenuButton>

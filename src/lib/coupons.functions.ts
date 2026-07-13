@@ -1,38 +1,41 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { optionalSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { getPromoCoupon } from "@/lib/promo-coupons";
 
 export const validateCoupon = createServerFn({ method: "POST" })
   .middleware([optionalSupabaseAuth])
   .inputValidator((input: { code: string; subtotal: number; quantity?: number }) =>
     z
       .object({
-        code: z.string().min(1).max(64).regex(/^[A-Z0-9_-]+$/i),
+        code: z
+          .string()
+          .min(1)
+          .max(64)
+          .regex(/^[A-Z0-9_-]+$/i),
         subtotal: z.number().positive(),
         quantity: z.number().int().nonnegative().optional(),
       })
       .parse(input),
   )
   .handler(async ({ data }) => {
-    // Special hard-coded coupon: ROHIT5 → 2 kits for ₹499 total
-    if (data.code.toUpperCase() === "ROHIT5") {
-      if ((data.quantity ?? 0) < 2) {
-        return { ok: false as const, error: "ROHIT5 requires 2 Starter Kits in cart" };
+    const promo = getPromoCoupon(data.code);
+    if (promo) {
+      if (promo.minQuantity && (data.quantity ?? 0) < promo.minQuantity) {
+        return {
+          ok: false as const,
+          error: `${promo.code} requires ${promo.minQuantity} Starter Kits in cart`,
+        };
       }
-      const discount = Math.max(0, data.subtotal - 499);
+      const discount = promo.computeDiscount(data.subtotal);
       return {
         ok: true as const,
-        coupon: { id: "rohit5", code: "ROHIT5", discount_type: "fixed", discount_value: discount },
-        discount,
-      };
-    }
-    
-    // Special hard-coded coupon: VDG10 → 10% off
-    if (data.code.toUpperCase() === "VDG10") {
-      const discount = Math.round((data.subtotal * 10) / 100);
-      return {
-        ok: true as const,
-        coupon: { id: "vdg10", code: "VDG10", discount_type: "percentage", discount_value: 10 },
+        coupon: {
+          id: promo.id,
+          code: promo.code,
+          discount_type: promo.discountType,
+          discount_value: promo.discountType === "fixed" ? discount : promo.discountValue,
+        },
         discount,
       };
     }
@@ -42,7 +45,6 @@ export const validateCoupon = createServerFn({ method: "POST" })
       .select("*")
       .eq("code", data.code.toUpperCase())
       .maybeSingle();
-
 
     if (error || !coupon) return { ok: false as const, error: "Invalid coupon code" };
     if (!coupon.active) return { ok: false as const, error: "Coupon is inactive" };

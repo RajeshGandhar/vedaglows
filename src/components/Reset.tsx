@@ -1,5 +1,16 @@
 import { useEffect, useState } from "react";
-import { ShoppingBag, Zap, Check, Truck, Lock, BadgeCheck, ShieldCheck, Users, Star, Sparkles } from "lucide-react";
+import {
+  ShoppingBag,
+  Zap,
+  Check,
+  Truck,
+  Lock,
+  BadgeCheck,
+  ShieldCheck,
+  Users,
+  Star,
+  Sparkles,
+} from "lucide-react";
 
 import { useAddStarterKit, useBuyNow } from "@/lib/buy-actions";
 
@@ -84,12 +95,19 @@ export function Reset() {
             className="font-serif leading-[1.02] tracking-[-0.02em] font-light text-[clamp(1.9rem,4.6vw,3.8rem)]"
             style={{ color: INK }}
           >
-            Ready For <span className="italic" style={{ color: ACCENT }}>Clearer Skin?</span>
+            Ready For{" "}
+            <span className="italic" style={{ color: ACCENT }}>
+              Clearer Skin?
+            </span>
             <br />
             Start Your 28-Day Skin Reset Today.
           </h2>
-          <p className="mt-4 mx-auto max-w-[560px] text-[13.5px] md:text-[14.5px] leading-[1.65]" style={{ color: MUTED }}>
-            Join <span style={{ color: INK }}>7,200+ customers</span> who simplified their skincare routine with VedaGlows.
+          <p
+            className="mt-4 mx-auto max-w-[560px] text-[13.5px] md:text-[14.5px] leading-[1.65]"
+            style={{ color: MUTED }}
+          >
+            Join <span style={{ color: INK }}>7,200+ customers</span> who simplified their skincare
+            routine with VedaGlows.
           </p>
         </div>
 
@@ -111,11 +129,13 @@ export function Reset() {
               style={{
                 background: "linear-gradient(160deg, rgba(244,236,220,0.06), rgba(0,0,0,0.25))",
                 border: "1px solid rgba(232,201,138,0.18)",
-                boxShadow: "0 50px 100px -40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(244,236,220,0.08)",
+                boxShadow:
+                  "0 50px 100px -40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(244,236,220,0.08)",
               }}
             >
               <div style={{ animation: "resetFloat 7s ease-in-out infinite" }}>
-                <img decoding="async"
+                <img
+                  decoding="async"
                   src={"/kittbelow.png"}
                   alt="VedaGlows 28-Day Skin Reset Starter Kit with Daily Clean, Glow Repair, and Deep Detox"
                   className="w-full h-auto"
@@ -147,8 +167,14 @@ export function Reset() {
                 }}
               >
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping" style={{ background: "#F7D7A0" }} />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ background: "#F7D7A0" }} />
+                  <span
+                    className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping"
+                    style={{ background: "#F7D7A0" }}
+                  />
+                  <span
+                    className="relative inline-flex h-1.5 w-1.5 rounded-full"
+                    style={{ background: "#F7D7A0" }}
+                  />
                 </span>
                 Only {stock} Kits Left
               </div>
@@ -170,12 +196,20 @@ export function Reset() {
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1 text-[11px]" style={{ color: ACCENT }}>
-                  {[...Array(5)].map((_, i) => <Star key={i} className="h-3 w-3 fill-current" />)}
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-3 w-3 fill-current" />
+                  ))}
                 </div>
-                <p className="italic font-serif text-[14px] leading-snug mt-1" style={{ color: INK }}>
+                <p
+                  className="italic font-serif text-[14px] leading-snug mt-1"
+                  style={{ color: INK }}
+                >
                   "My skin looked calmer and brighter within weeks."
                 </p>
-                <div className="mt-1 text-[9px] tracking-[0.28em] uppercase" style={{ color: MUTED }}>
+                <div
+                  className="mt-1 text-[9px] tracking-[0.28em] uppercase"
+                  style={{ color: MUTED }}
+                >
                   Priya · Verified Customer
                 </div>
               </div>
@@ -196,13 +230,26 @@ export function Reset() {
               28-Day Starter Kit
             </div>
             <div className="flex items-end flex-wrap gap-x-4 gap-y-2">
-              <div className="font-serif leading-none" style={{ fontSize: "clamp(56px, 7vw, 88px)", color: INK }}>
+              <div
+                className="font-serif leading-none"
+                style={{ fontSize: "clamp(56px, 7vw, 88px)", color: INK }}
+              >
                 ₹499
               </div>
               <div className="flex flex-col pb-2 gap-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] tracking-[0.3em] uppercase opacity-65" style={{ color: MUTED }}>MRP</span>
-                  <span className="text-[16px] line-through opacity-60 font-serif" style={{ color: MUTED }}>₹1299</span>
+                  <span
+                    className="text-[10px] tracking-[0.3em] uppercase opacity-65"
+                    style={{ color: MUTED }}
+                  >
+                    MRP
+                  </span>
+                  <span
+                    className="text-[16px] line-through opacity-60 font-serif"
+                    style={{ color: MUTED }}
+                  >
+                    ₹1299
+                  </span>
                 </div>
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span
@@ -227,15 +274,25 @@ export function Reset() {
 
             {/* What's included */}
             <div className="mt-5">
-              <div className="text-[9px] tracking-[0.35em] uppercase mb-2.5" style={{ color: ACCENT }}>
+              <div
+                className="text-[9px] tracking-[0.35em] uppercase mb-2.5"
+                style={{ color: ACCENT }}
+              >
                 What's Included
               </div>
               <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
                 {INCLUDED.map((it) => (
-                  <li key={it} className="flex items-center gap-2 text-[12.5px]" style={{ color: INK }}>
+                  <li
+                    key={it}
+                    className="flex items-center gap-2 text-[12.5px]"
+                    style={{ color: INK }}
+                  >
                     <span
                       className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full"
-                      style={{ background: "rgba(232,201,138,0.18)", border: `1px solid ${ACCENT}55` }}
+                      style={{
+                        background: "rgba(232,201,138,0.18)",
+                        border: `1px solid ${ACCENT}55`,
+                      }}
                     >
                       <Check className="h-2.5 w-2.5" style={{ color: ACCENT }} />
                     </span>
@@ -277,7 +334,10 @@ export function Reset() {
             </div>
 
             {/* Trust */}
-            <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-2 text-[10px]" style={{ color: MUTED }}>
+            <div
+              className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-2 text-[10px]"
+              style={{ color: MUTED }}
+            >
               {TRUST.map(({ Icon, label }) => (
                 <span key={label} className="inline-flex items-center gap-1.5">
                   <Icon className="h-3 w-3" style={{ color: ACCENT }} />
@@ -299,12 +359,20 @@ export function Reset() {
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1 text-[11px]" style={{ color: ACCENT }}>
-                  {[...Array(5)].map((_, i) => <Star key={i} className="h-3 w-3 fill-current" />)}
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-3 w-3 fill-current" />
+                  ))}
                 </div>
-                <p className="italic font-serif text-[13.5px] leading-snug mt-1" style={{ color: INK }}>
+                <p
+                  className="italic font-serif text-[13.5px] leading-snug mt-1"
+                  style={{ color: INK }}
+                >
                   "My skin looked calmer and brighter within weeks."
                 </p>
-                <div className="mt-1 text-[9px] tracking-[0.28em] uppercase" style={{ color: MUTED }}>
+                <div
+                  className="mt-1 text-[9px] tracking-[0.28em] uppercase"
+                  style={{ color: MUTED }}
+                >
                   Priya · Verified Customer
                 </div>
               </div>

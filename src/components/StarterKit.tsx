@@ -3,6 +3,7 @@ import { Truck, ShieldCheck, Lock, BadgeCheck, Check, Star, Leaf } from "lucide-
 
 import { useCart } from "@/lib/cart-store";
 import { useCartDrawer } from "@/lib/cart-drawer-store";
+import { PRODUCTS, getKitSubtotal } from "@/lib/products";
 
 const SERIF: React.CSSProperties = { fontFamily: "'Instrument Serif', serif" };
 
@@ -16,8 +17,23 @@ const BUNDLES: Array<{
   perKit: number;
   badge?: string;
 }> = [
-  { id: 1, title: "1 Kit", subtitle: "Try it out", price: 499, mrp: 1299, perKit: 499 },
-  { id: 2, title: "2 Kits", subtitle: "Most Popular", price: 998, mrp: 2598, perKit: 499, badge: "Most Popular" },
+  {
+    id: 1,
+    title: "1 Kit",
+    subtitle: "Try it out",
+    price: getKitSubtotal(1),
+    mrp: PRODUCTS.STARTER_KIT.compareAt,
+    perKit: getKitSubtotal(1),
+  },
+  {
+    id: 2,
+    title: "2 Kits",
+    subtitle: "Most Popular",
+    price: getKitSubtotal(2),
+    mrp: PRODUCTS.BUNDLE_2.compareAt,
+    perKit: Math.round(getKitSubtotal(2) / 2),
+    badge: "Most Popular",
+  },
 ];
 
 const BENEFITS = [
@@ -34,10 +50,26 @@ const TRUST = [
 ];
 
 const GALLERY = [
-  { src: "/kit image.png", alt: "VedaGlows 28-Day Skin Reset Kit — full set with box", label: "The Kit" },
-  { src: "/assets/kit-daily-clean.webp", alt: "Daily Clean — Gentle Herbal Cleanser", label: "Daily Clean" },
-  { src: "/assets/kit-glow-repair.webp", alt: "Glow Repair — Brightening & Skin Repair", label: "Glow Repair" },
-  { src: "/assets/kit-deep-detox.webp", alt: "Deep Detox — Herbal Detox Facial", label: "Deep Detox" },
+  {
+    src: "/kit image.png",
+    alt: "VedaGlows 28-Day Skin Reset Kit — full set with box",
+    label: "The Kit",
+  },
+  {
+    src: "/assets/kit-daily-clean.webp",
+    alt: "Daily Clean — Gentle Herbal Cleanser",
+    label: "Daily Clean",
+  },
+  {
+    src: "/assets/kit-glow-repair.webp",
+    alt: "Glow Repair — Brightening & Skin Repair",
+    label: "Glow Repair",
+  },
+  {
+    src: "/assets/kit-deep-detox.webp",
+    alt: "Deep Detox — Herbal Detox Facial",
+    label: "Deep Detox",
+  },
   { src: "/6.png", alt: "Additional view 2", label: "View 2" },
   { src: "/7.png", alt: "Additional view 3", label: "View 3" },
   { src: "/8.png", alt: "Additional view 4", label: "View 4" },
@@ -86,7 +118,8 @@ export function StarterKit() {
             onTouchEnd={() => setPaused(false)}
           >
             {GALLERY.map((img, i) => (
-              <img decoding="async"
+              <img
+                decoding="async"
                 key={img.src}
                 src={img.src}
                 alt={img.alt}
@@ -108,7 +141,9 @@ export function StarterKit() {
                   onClick={() => setActiveImg(i)}
                   aria-label={`Show image ${i + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
-                    activeImg === i ? "w-6 bg-[#0E2F25]" : "w-1.5 bg-[#0E2F25]/35 hover:bg-[#0E2F25]/60"
+                    activeImg === i
+                      ? "w-6 bg-[#0E2F25]"
+                      : "w-1.5 bg-[#0E2F25]/35 hover:bg-[#0E2F25]/60"
                   }`}
                 />
               ))}
@@ -130,7 +165,13 @@ export function StarterKit() {
                   }`}
                   aria-label={img.label}
                 >
-                  <img decoding="async" src={img.src} alt={img.label} className="w-full h-full object-contain" draggable={false} />
+                  <img
+                    decoding="async"
+                    src={img.src}
+                    alt={img.label}
+                    className="w-full h-full object-contain"
+                    draggable={false}
+                  />
                 </button>
               );
             })}
@@ -161,7 +202,9 @@ export function StarterKit() {
             </span>
             <span className="font-medium text-[#0E2F25]">4.8</span>
             <span className="text-[#7C8B82]">·</span>
-            <a href="#reviews" className="underline-offset-4 hover:underline">7,200+ reviews</a>
+            <a href="#reviews" className="underline-offset-4 hover:underline">
+              7,200+ reviews
+            </a>
           </div>
 
           {/* Description */}
@@ -202,9 +245,7 @@ export function StarterKit() {
                     {b.badge && (
                       <span
                         className={`absolute -top-2 left-1/2 -translate-x-1/2 text-[8.5px] tracking-[0.22em] uppercase font-bold px-2 py-0.5 rounded-full ${
-                          b.id === 2
-                            ? "bg-[#E8C98A] text-[#0E2F25]"
-                            : "bg-[#0E2F25] text-[#E8C98A]"
+                          b.id === 2 ? "bg-[#E8C98A] text-[#0E2F25]" : "bg-[#0E2F25] text-[#E8C98A]"
                         }`}
                       >
                         {b.badge}
@@ -221,7 +262,9 @@ export function StarterKit() {
                     >
                       ₹{b.price}
                     </div>
-                    <div className={`text-[10.5px] mt-0.5 ${active ? "text-[#F4ECDC]/70" : "text-[#7C8B82]"}`}>
+                    <div
+                      className={`text-[10.5px] mt-0.5 ${active ? "text-[#F4ECDC]/70" : "text-[#7C8B82]"}`}
+                    >
                       ₹{b.perKit}/kit
                     </div>
                   </button>
@@ -261,7 +304,6 @@ export function StarterKit() {
           </div>
         </div>
       </div>
-
     </section>
   );
 }

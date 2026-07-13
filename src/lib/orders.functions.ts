@@ -3,6 +3,8 @@ import { z } from "zod";
 import Razorpay from "razorpay";
 import crypto from "crypto";
 import { requireSupabaseAuth, optionalSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { getPromoCoupon } from "@/lib/promo-coupons";
+import { getKitSubtotal } from "@/lib/products";
 
 const addressSchema = z.object({
   full_name: z.string().min(1).max(120),
@@ -26,7 +28,12 @@ export const createOrder = createServerFn({ method: "POST" })
   .middleware([optionalSupabaseAuth])
   .inputValidator(
     (input: {
-      items: Array<{ product_sku: string; product_name: string; quantity: number; unit_price: number }>;
+      items: Array<{
+        product_sku: string;
+        product_name: string;
+        quantity: number;
+        unit_price: number;
+      }>;
       address: z.infer<typeof addressSchema>;
       coupon_code?: string | null;
       payment_method: "cod" | "online";
@@ -49,7 +56,7 @@ export const createOrder = createServerFn({ method: "POST" })
     // Recompute totals server-side (NEVER trust client)
     // Apply linear pricing for starter kits
     const qty = data.items.reduce((s, i) => s + i.quantity, 0);
-    let subtotal = qty * 499;
+    let subtotal = getKitSubtotal(qty);
 
     let discount = 0;
     let couponId: string | null = null;
@@ -57,24 +64,25 @@ export const createOrder = createServerFn({ method: "POST" })
 
     if (data.coupon_code) {
       const code = data.coupon_code.toUpperCase();
-      if (code === "ROHIT5") {
-        if (qty >= 2) {
-          discount = Math.max(0, subtotal - 499);
-          couponId = "rohit5";
-          couponCode = "ROHIT5";
+      const promo = getPromoCoupon(code);
+      if (promo) {
+        if (!promo.minQuantity || qty >= promo.minQuantity) {
+          discount = promo.computeDiscount(subtotal);
+          couponId = promo.id;
+          couponCode = promo.code;
         }
-      } else if (code === "VDG10") {
-        discount = Math.round((subtotal * 10) / 100);
-        couponId = "vdg10";
-        couponCode = "VDG10";
       } else {
         const { data: c } = await supabaseAdmin
           .from("coupons")
           .select("*")
           .eq("code", code)
           .maybeSingle();
-        if (c && c.active && (!c.expires_at || new Date(c.expires_at) > new Date()) &&
-            (c.max_uses == null || c.used_count < c.max_uses)) {
+        if (
+          c &&
+          c.active &&
+          (!c.expires_at || new Date(c.expires_at) > new Date()) &&
+          (c.max_uses == null || c.used_count < c.max_uses)
+        ) {
           discount =
             c.discount_type === "percentage"
               ? Math.round((subtotal * Number(c.discount_value)) / 100)
@@ -105,7 +113,7 @@ export const createOrder = createServerFn({ method: "POST" })
       razorpayOrderId = rpOrder.id;
     }
 
-    const initialPaymentStatus = (total === 0) ? "paid" : "pending";
+    const initialPaymentStatus = total === 0 ? "paid" : "pending";
 
     const { data: order, error: orderErr } = await supabaseAdmin
       .from("orders")
@@ -153,12 +161,23 @@ export const createOrder = createServerFn({ method: "POST" })
       });
       await supabaseAdmin
         .from("coupons")
-        .update({ used_count: (await supabaseAdmin.from("coupons").select("used_count").eq("id", couponId).single()).data!.used_count + 1 })
+        .update({
+          used_count:
+            (await supabaseAdmin.from("coupons").select("used_count").eq("id", couponId).single())
+              .data!.used_count + 1,
+        })
         .eq("id", couponId);
     }
 
-
-    return { ok: true as const, orderId: order.id, orderNumber: order.order_number, razorpayOrderId, amount: razorpayAmount, currency: "INR", keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID };
+    return {
+      ok: true as const,
+      orderId: order.id,
+      orderNumber: order.order_number,
+      razorpayOrderId,
+      amount: razorpayAmount,
+      currency: "INR",
+      keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID,
+    };
   });
 
 export const verifyPayment = createServerFn({ method: "POST" })
@@ -195,6 +214,20 @@ export const verifyPayment = createServerFn({ method: "POST" })
         .update({ payment_status: "failed" })
         .eq("id", data.orderId);
       throw new Error("Invalid signature");
+    }
+
+    // Ensure the verified Razorpay order actually belongs to this order —
+    // otherwise a valid signature from a cheap order could be replayed to mark
+    // a different, unrelated order as paid.
+    const { data: order, error: fetchErr } = await supabaseAdmin
+      .from("orders")
+      .select("razorpay_order_id")
+      .eq("id", data.orderId)
+      .single();
+
+    if (fetchErr || !order) throw new Error(fetchErr?.message ?? "Order not found");
+    if (order.razorpay_order_id !== data.razorpay_order_id) {
+      throw new Error("Order/payment mismatch");
     }
 
     const { error } = await supabaseAdmin
@@ -241,7 +274,9 @@ export const getMyOrder = createServerFn({ method: "GET" })
 
 export const markPaymentFailed = createServerFn({ method: "POST" })
   .middleware([optionalSupabaseAuth])
-  .inputValidator((input: { orderId: string }) => z.object({ orderId: z.string().uuid() }).parse(input))
+  .inputValidator((input: { orderId: string }) =>
+    z.object({ orderId: z.string().uuid() }).parse(input),
+  )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     await supabaseAdmin.from("orders").update({ payment_status: "failed" }).eq("id", data.orderId);

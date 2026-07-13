@@ -14,7 +14,7 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const today = new Date().toISOString().split('T')[0];
+        const today = new Date().toISOString().split("T")[0];
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0", lastmod: today },
           { path: "/about", changefreq: "monthly", priority: "0.8", lastmod: today },
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const urls = entries.map(
           (e) =>
-            `  <url>\n    <loc>\${BASE_URL}\${e.path}</loc>\n    <lastmod>\${e.lastmod}</lastmod>\n    <changefreq>\${e.changefreq}</changefreq>\n    <priority>\${e.priority}</priority>\n  </url>`,
+            `  <url>\n    <loc>${BASE_URL}${e.path}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
         );
 
         const xml = [

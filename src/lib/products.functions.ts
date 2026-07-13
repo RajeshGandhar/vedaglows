@@ -2,11 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { PRODUCTS } from "@/lib/products";
-
-async function assertAdmin(supabase: any, userId: string) {
-  const { data } = await supabase.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle();
-  if (!data) throw new Error("Forbidden");
-}
+import { assertAdmin } from "@/lib/assert-admin";
 
 export const adminListProducts = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -52,7 +48,11 @@ export const adminUpsertProduct = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const payload = { ...data, image_url: data.image_url || null, updated_at: new Date().toISOString() };
+    const payload = {
+      ...data,
+      image_url: data.image_url || null,
+      updated_at: new Date().toISOString(),
+    };
     const { error } = await (supabaseAdmin as any).from("product_overrides").upsert(payload);
     if (error) throw new Error(error.message);
     return { ok: true };

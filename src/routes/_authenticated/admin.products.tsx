@@ -25,7 +25,9 @@ function AdminProducts() {
       toast.success("Product saved");
       setEditing(null);
       qc.invalidateQueries({ queryKey: ["admin-products"] });
-    } catch (e: any) { toast.error(e.message); }
+    } catch (e: any) {
+      toast.error(e.message);
+    }
   }
 
   const products = data?.products ?? [];
@@ -40,7 +42,11 @@ function AdminProducts() {
         <SummaryStat label="Products" value={products.length} />
         <SummaryStat label="Active" value={activeCount} accent="#3F8E5E" />
         <SummaryStat label="Total Stock" value={totalStock} />
-        <SummaryStat label="Low Stock" value={lowStockCount} accent={lowStockCount > 0 ? "#C0392B" : undefined} />
+        <SummaryStat
+          label="Low Stock"
+          value={lowStockCount}
+          accent={lowStockCount > 0 ? "#C0392B" : undefined}
+        />
       </div>
 
       {/* Product list */}
@@ -70,7 +76,12 @@ function AdminProducts() {
               {/* Thumb */}
               <div className="h-14 w-14 md:h-16 md:w-16 rounded-xl bg-gradient-to-br from-[#F4ECDC] to-[#E8D9B5] grid place-items-center overflow-hidden shrink-0">
                 {p.image_url ? (
-                  <img decoding="async" src={p.image_url} alt={p.name} className="w-full h-full object-cover" />
+                  <img
+                    decoding="async"
+                    src={p.image_url}
+                    alt={p.name}
+                    className="w-full h-full object-cover"
+                  />
                 ) : (
                   <Package className="h-5 w-5 text-[#143A2A]/35" />
                 )}
@@ -79,19 +90,27 @@ function AdminProducts() {
               {/* Name + description + status pills */}
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="font-serif text-[17px] text-[#143A2A] leading-tight truncate">{p.name}</h3>
-                  <span className={`text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded-full font-semibold ${p.enabled ? "bg-emerald-100 text-emerald-800" : "bg-foreground/5 text-foreground/50"}`}>
+                  <h3 className="font-serif text-[17px] text-[#143A2A] leading-tight truncate">
+                    {p.name}
+                  </h3>
+                  <span
+                    className={`text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded-full font-semibold ${p.enabled ? "bg-emerald-100 text-emerald-800" : "bg-foreground/5 text-foreground/50"}`}
+                  >
                     {p.enabled ? "Active" : "Disabled"}
                   </span>
                   {!p.visible && (
-                    <span className="text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800">Hidden</span>
+                    <span className="text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800">
+                      Hidden
+                    </span>
                   )}
                 </div>
                 <p className="text-xs text-foreground/55 mt-0.5 line-clamp-1">{p.description}</p>
                 {/* Mobile-only price/stock row */}
                 <div className="md:hidden mt-2 flex items-center gap-3 text-xs">
                   <span className="font-serif text-base text-[#143A2A]">{inr(p.price)}</span>
-                  {p.mrp > p.price && <span className="text-foreground/40 line-through">{inr(p.mrp)}</span>}
+                  {p.mrp > p.price && (
+                    <span className="text-foreground/40 line-through">{inr(p.mrp)}</span>
+                  )}
                   <span className="text-foreground/30">·</span>
                   <span className={lowStock ? "text-red-600 font-medium" : "text-foreground/60"}>
                     {p.stock} in stock
@@ -100,7 +119,9 @@ function AdminProducts() {
               </div>
 
               {/* SKU (desktop) */}
-              <div className="hidden md:block font-mono text-[11px] text-foreground/55 uppercase tracking-wider truncate">{p.sku}</div>
+              <div className="hidden md:block font-mono text-[11px] text-foreground/55 uppercase tracking-wider truncate">
+                {p.sku}
+              </div>
 
               {/* Price (desktop) */}
               <div className="hidden md:block">
@@ -115,8 +136,14 @@ function AdminProducts() {
 
               {/* Stock (desktop) */}
               <div className="hidden md:block">
-                <div className={`text-sm font-medium ${lowStock ? "text-red-600" : "text-[#143A2A]"}`}>{p.stock}</div>
-                <div className="text-[10px] text-foreground/50 mt-0.5">{lowStock ? "Low stock" : "In stock"}</div>
+                <div
+                  className={`text-sm font-medium ${lowStock ? "text-red-600" : "text-[#143A2A]"}`}
+                >
+                  {p.stock}
+                </div>
+                <div className="text-[10px] text-foreground/50 mt-0.5">
+                  {lowStock ? "Low stock" : "In stock"}
+                </div>
               </div>
 
               {/* Edit */}
@@ -133,29 +160,91 @@ function AdminProducts() {
       </div>
 
       {editing && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onClick={() => setEditing(null)}>
-          <div className="bg-white rounded-3xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4"
+          onClick={() => setEditing(null)}
+        >
+          <div
+            className="bg-white rounded-3xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex justify-between items-center mb-4">
               <h3 className="font-serif text-2xl">Edit Product</h3>
-              <button onClick={() => setEditing(null)}><X className="h-5 w-5" /></button>
+              <button onClick={() => setEditing(null)}>
+                <X className="h-5 w-5" />
+              </button>
             </div>
             <div className="space-y-3">
-              <Field label="Name" value={editing.name} onChange={(v) => setEditing({ ...editing, name: v })} />
-              <Field label="Description" textarea value={editing.description} onChange={(v) => setEditing({ ...editing, description: v })} />
-              <Field label="Image URL" value={editing.image_url ?? ""} onChange={(v) => setEditing({ ...editing, image_url: v })} placeholder="https://…" />
+              <Field
+                label="Name"
+                value={editing.name}
+                onChange={(v) => setEditing({ ...editing, name: v })}
+              />
+              <Field
+                label="Description"
+                textarea
+                value={editing.description}
+                onChange={(v) => setEditing({ ...editing, description: v })}
+              />
+              <Field
+                label="Image URL"
+                value={editing.image_url ?? ""}
+                onChange={(v) => setEditing({ ...editing, image_url: v })}
+                placeholder="https://…"
+              />
               <div className="grid grid-cols-3 gap-3">
-                <Field label="Price (₹)" type="number" value={String(editing.price)} onChange={(v) => setEditing({ ...editing, price: Number(v) || 0 })} />
-                <Field label="MRP (₹)" type="number" value={String(editing.mrp)} onChange={(v) => setEditing({ ...editing, mrp: Number(v) || 0 })} />
-                <Field label="Stock" type="number" value={String(editing.stock)} onChange={(v) => setEditing({ ...editing, stock: Number(v) || 0 })} />
+                <Field
+                  label="Price (₹)"
+                  type="number"
+                  value={String(editing.price)}
+                  onChange={(v) => setEditing({ ...editing, price: Number(v) || 0 })}
+                />
+                <Field
+                  label="MRP (₹)"
+                  type="number"
+                  value={String(editing.mrp)}
+                  onChange={(v) => setEditing({ ...editing, mrp: Number(v) || 0 })}
+                />
+                <Field
+                  label="Stock"
+                  type="number"
+                  value={String(editing.stock)}
+                  onChange={(v) => setEditing({ ...editing, stock: Number(v) || 0 })}
+                />
               </div>
               <div className="flex gap-4 pt-2">
-                <label className="inline-flex items-center gap-2 text-sm"><input type="checkbox" checked={editing.enabled} onChange={(e) => setEditing({ ...editing, enabled: e.target.checked })} /> Enabled</label>
-                <label className="inline-flex items-center gap-2 text-sm"><input type="checkbox" checked={editing.visible} onChange={(e) => setEditing({ ...editing, visible: e.target.checked })} /> Visible on store</label>
+                <label className="inline-flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={editing.enabled}
+                    onChange={(e) => setEditing({ ...editing, enabled: e.target.checked })}
+                  />{" "}
+                  Enabled
+                </label>
+                <label className="inline-flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={editing.visible}
+                    onChange={(e) => setEditing({ ...editing, visible: e.target.checked })}
+                  />{" "}
+                  Visible on store
+                </label>
               </div>
             </div>
             <div className="mt-5 flex gap-2 justify-end">
-              <button onClick={() => setEditing(null)} className="rounded-full px-4 py-2 text-xs uppercase tracking-widest border border-foreground/20">Cancel</button>
-              <button onClick={save} className="rounded-full px-4 py-2 text-xs uppercase tracking-widest text-white" style={{ background: "#143A2A" }}>Save</button>
+              <button
+                onClick={() => setEditing(null)}
+                className="rounded-full px-4 py-2 text-xs uppercase tracking-widest border border-foreground/20"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={save}
+                className="rounded-full px-4 py-2 text-xs uppercase tracking-widest text-white"
+                style={{ background: "#143A2A" }}
+              >
+                Save
+              </button>
             </div>
           </div>
         </div>
@@ -164,22 +253,62 @@ function AdminProducts() {
   );
 }
 
-function SummaryStat({ label, value, accent = "#143A2A" }: { label: string; value: number | string; accent?: string }) {
+function SummaryStat({
+  label,
+  value,
+  accent = "#143A2A",
+}: {
+  label: string;
+  value: number | string;
+  accent?: string;
+}) {
   return (
     <div className="rounded-xl bg-white p-4 border border-foreground/10">
-      <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/55 font-semibold">{label}</div>
-      <div className="font-serif text-2xl mt-1" style={{ color: accent }}>{value}</div>
+      <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/55 font-semibold">
+        {label}
+      </div>
+      <div className="font-serif text-2xl mt-1" style={{ color: accent }}>
+        {value}
+      </div>
     </div>
   );
 }
 
-function Field({ label, value, onChange, type = "text", textarea, placeholder }: { label: string; value: string; onChange: (v: string) => void; type?: string; textarea?: boolean; placeholder?: string }) {
+function Field({
+  label,
+  value,
+  onChange,
+  type = "text",
+  textarea,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  type?: string;
+  textarea?: boolean;
+  placeholder?: string;
+}) {
   return (
     <label className="block text-sm">
       <span className="text-[10px] uppercase tracking-widest text-foreground/55">{label}</span>
-      {textarea
-        ? <textarea value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border border-foreground/15 px-3 py-2 text-sm" />
-        : <input type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className="mt-1 w-full rounded-xl border border-foreground/15 px-3 py-2 text-sm" />}
+      {textarea ? (
+        <textarea
+          value={value}
+          placeholder={placeholder}
+          onChange={(e) => onChange(e.target.value)}
+          rows={3}
+          className="mt-1 w-full rounded-xl border border-foreground/15 px-3 py-2 text-sm"
+        />
+      ) : (
+        <input
+          type={type}
+          value={value}
+          placeholder={placeholder}
+          onChange={(e) => onChange(e.target.value)}
+          className="mt-1 w-full rounded-xl border border-foreground/15 px-3 py-2 text-sm"
+        />
+      )}
     </label>
   );
 }

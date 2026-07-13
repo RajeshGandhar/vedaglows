@@ -7,14 +7,19 @@ export const Route = createFileRoute("/faqs")({
   head: () => ({
     meta: [
       { title: "FAQs - VedaGlows" },
-      { name: "description", content: "Answers to common questions about VedaGlows products, ingredients, shipping, returns and skincare routines." },
+      {
+        name: "description",
+        content:
+          "Answers to common questions about VedaGlows products, ingredients, shipping, returns and skincare routines.",
+      },
       { property: "og:title", content: "Frequently Asked Questions - VedaGlows" },
-      { property: "og:description", content: "Everything you need to know about VedaGlows herbal skincare." },
+      {
+        property: "og:description",
+        content: "Everything you need to know about VedaGlows herbal skincare.",
+      },
       { property: "og:url", content: "https://vedaglows.com/faqs" },
     ],
-    links: [
-      { rel: "canonical", href: "https://vedaglows.com/faqs" },
-    ],
+    links: [{ rel: "canonical", href: "https://vedaglows.com/faqs" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -81,9 +86,12 @@ function FAQPage() {
   return (
     <PageShell eyebrow="Got Questions?" title="Frequently Asked Questions">
       <p>
-        Everything you need to know about VedaGlows products, ingredients,
-        shipping and your skincare routine. Can't find your answer?{" "}
-        <a href="mailto:vedaglows@gmail.com" className="text-primary underline-offset-4 hover:underline">
+        Everything you need to know about VedaGlows products, ingredients, shipping and your
+        skincare routine. Can't find your answer?{" "}
+        <a
+          href="mailto:vedaglows@gmail.com"
+          className="text-primary underline-offset-4 hover:underline"
+        >
           Email us
         </a>
         .
@@ -116,9 +124,7 @@ function FAQPage() {
                 className="overflow-hidden transition-all duration-300"
                 style={{ maxHeight: isOpen ? 400 : 0, opacity: isOpen ? 1 : 0 }}
               >
-                <p className="pb-5 pr-12 text-[14.5px] leading-[1.7] text-foreground/70">
-                  {f.a}
-                </p>
+                <p className="pb-5 pr-12 text-[14.5px] leading-[1.7] text-foreground/70">{f.a}</p>
               </div>
             </div>
           );

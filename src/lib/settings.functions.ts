@@ -1,18 +1,18 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-
-async function assertAdmin(supabase: any, userId: string) {
-  const { data } = await supabase.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle();
-  if (!data) throw new Error("Forbidden");
-}
+import { assertAdmin } from "@/lib/assert-admin";
 
 export const adminGetSettings = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data, error } = await (supabaseAdmin as any).from("store_settings").select("*").eq("id", "singleton").maybeSingle();
+    const { data, error } = await (supabaseAdmin as any)
+      .from("store_settings")
+      .select("*")
+      .eq("id", "singleton")
+      .maybeSingle();
     if (error) throw new Error(error.message);
     return { settings: data };
   });

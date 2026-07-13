@@ -41,10 +41,17 @@ export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
       { title: "Secure Checkout - VedaGlows" },
-      { name: "description", content: "Complete your VedaGlows order on our secure checkout. Free shipping across India, Cash on Delivery available, 7-day satisfaction promise." },
+      {
+        name: "description",
+        content:
+          "Complete your VedaGlows order on our secure checkout. Free shipping across India, Cash on Delivery available, 7-day satisfaction promise.",
+      },
       { name: "robots", content: "noindex, follow" },
       { property: "og:title", content: "Secure Checkout - VedaGlows" },
-      { property: "og:description", content: "Complete your VedaGlows order securely. Free shipping, COD and a 7-day promise." },
+      {
+        property: "og:description",
+        content: "Complete your VedaGlows order securely. Free shipping, COD and a 7-day promise.",
+      },
       { property: "og:url", content: "https://vedaglows.com/checkout" },
     ],
   }),
@@ -117,7 +124,8 @@ function CheckoutPage() {
       .eq("id", user.id)
       .maybeSingle()
       .then(({ data }) => {
-        if (data) setAddress((a) => ({ ...a, full_name: data.full_name ?? "", phone: data.phone ?? "" }));
+        if (data)
+          setAddress((a) => ({ ...a, full_name: data.full_name ?? "", phone: data.phone ?? "" }));
       });
   }, [user]);
 
@@ -125,7 +133,7 @@ function CheckoutPage() {
   const sub = subtotalFn();
   const retail = qty * PRODUCTS.STARTER_KIT.price;
   const total = Math.max(0, sub - discount);
-  const totalSaved = discount;
+  const totalSaved = retail - sub + discount;
   const codFee = 0;
   const grandTotal = total;
 
@@ -255,23 +263,23 @@ function CheckoutPage() {
           },
           notes: {
             order_id: res.orderId,
-          }
+          },
         };
         const rzp = new (window as any).Razorpay(options);
-        rzp.on('payment.failed', function (response: any) {
-           toast.error("Payment failed. Please try again.");
-           navigate({ to: "/order/$id", params: { id: res.orderId } });
-           setSubmitting(false);
+        rzp.on("payment.failed", function (response: any) {
+          toast.error("Payment failed. Please try again.");
+          navigate({ to: "/order/$id", params: { id: res.orderId } });
+          setSubmitting(false);
         });
-        
+
         // Handle modal close
         options.modal = {
-          ondismiss: function() {
+          ondismiss: function () {
             setSubmitting(false);
             navigate({ to: "/order/$id", params: { id: res.orderId } });
-          }
+          },
         };
-        
+
         rzp.open();
       } else {
         clear();
@@ -359,7 +367,6 @@ function CheckoutPage() {
             />
           </aside>
         </div>
-
       </div>
 
       {/* Mobile sticky CTA */}
@@ -384,8 +391,14 @@ function CheckoutHeader() {
   ];
   return (
     <header className="text-center md:text-left">
-      <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase font-semibold" style={{ color: "#1F5A40" }}>
-        <span className="grid place-items-center h-5 w-5 rounded-full" style={{ background: "rgba(31,90,64,0.12)" }}>
+      <div
+        className="inline-flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase font-semibold"
+        style={{ color: "#1F5A40" }}
+      >
+        <span
+          className="grid place-items-center h-5 w-5 rounded-full"
+          style={{ background: "rgba(31,90,64,0.12)" }}
+        >
           <Lock className="h-3 w-3" strokeWidth={2.6} />
         </span>
         Secure Checkout
@@ -396,7 +409,9 @@ function CheckoutHeader() {
       >
         VedaGlows 28-Day Skin Reset
       </h1>
-      <p className="mt-1 text-sm text-foreground/60">Complete your order — encrypted end-to-end, no spam, no resharing.</p>
+      <p className="mt-1 text-sm text-foreground/60">
+        Complete your order — encrypted end-to-end, no spam, no resharing.
+      </p>
       <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 text-[11px] text-foreground/65">
         {badges.map(({ Icon, label }) => (
           <span key={label} className="inline-flex items-center gap-1.5">
@@ -428,13 +443,20 @@ function Card({ children, className = "" }: { children: React.ReactNode; classNa
 function CardTitle({ children, hint }: { children: React.ReactNode; hint?: string }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1 mb-4">
-      <h2 className="font-serif italic text-[1.2rem] md:text-[1.35rem] leading-none" style={{ color: INK }}>{children}</h2>
-      {hint && <span className="text-[10px] md:text-[10.5px] tracking-[0.22em] uppercase text-foreground/45">{hint}</span>}
+      <h2
+        className="font-serif italic text-[1.2rem] md:text-[1.35rem] leading-none"
+        style={{ color: INK }}
+      >
+        {children}
+      </h2>
+      {hint && (
+        <span className="text-[10px] md:text-[10.5px] tracking-[0.22em] uppercase text-foreground/45">
+          {hint}
+        </span>
+      )}
     </div>
   );
 }
-
-
 
 /* ─────────────── Address Card with floating labels ─────────────── */
 
@@ -477,43 +499,91 @@ function AddressCard({ address, onChange }: { address: Address; onChange: (a: Ad
     <Card>
       <CardTitle hint="Step 1 of 2">Shipping Details</CardTitle>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <FloatingInput label="Full Name" value={address.full_name} onChange={upd("full_name")} colSpan={2} autoComplete="name" />
-        <FloatingInput 
-          label="Phone Number" 
-          value={address.phone} 
-          onChange={upd("phone")} 
-          type="tel" 
-          inputMode="numeric" 
-          autoComplete="tel" 
-          error={address.phone && !/^\d{10}$/.test(address.phone.trim()) ? "Please enter a valid 10-digit phone number" : undefined}
+        <FloatingInput
+          label="Full Name"
+          value={address.full_name}
+          onChange={upd("full_name")}
+          colSpan={2}
+          autoComplete="name"
         />
-        <FloatingInput 
-          label="Email" 
-          value={address.email} 
-          onChange={upd("email")} 
-          type="email" 
-          autoComplete="email" 
-          error={address.email && !/^\S+@\S+\.\S+$/.test(address.email.trim()) ? "Please enter a valid email address" : undefined}
+        <FloatingInput
+          label="Phone Number"
+          value={address.phone}
+          onChange={upd("phone")}
+          type="tel"
+          inputMode="numeric"
+          autoComplete="tel"
+          error={
+            address.phone && !/^\d{10}$/.test(address.phone.trim())
+              ? "Please enter a valid 10-digit phone number"
+              : undefined
+          }
         />
-        <FloatingInput label="Address" value={address.line1} onChange={upd("line1")} colSpan={2} autoComplete="address-line1" />
-        <FloatingInput label="Landmark (optional)" value={address.line2} onChange={upd("line2")} colSpan={2} autoComplete="address-line2" />
+        <FloatingInput
+          label="Email"
+          value={address.email}
+          onChange={upd("email")}
+          type="email"
+          autoComplete="email"
+          error={
+            address.email && !/^\S+@\S+\.\S+$/.test(address.email.trim())
+              ? "Please enter a valid email address"
+              : undefined
+          }
+        />
+        <FloatingInput
+          label="Address"
+          value={address.line1}
+          onChange={upd("line1")}
+          colSpan={2}
+          autoComplete="address-line1"
+        />
+        <FloatingInput
+          label="Landmark (optional)"
+          value={address.line2}
+          onChange={upd("line2")}
+          colSpan={2}
+          autoComplete="address-line2"
+        />
         <FloatingInput
           label="Pincode"
           value={address.pincode}
           onChange={upd("pincode")}
           inputMode="numeric"
           autoComplete="postal-code"
-          error={address.pincode && !/^\d{6}$/.test(address.pincode.trim()) ? "Please enter a valid 6-digit pincode" : undefined}
+          error={
+            address.pincode && !/^\d{6}$/.test(address.pincode.trim())
+              ? "Please enter a valid 6-digit pincode"
+              : undefined
+          }
           hint={
-            pinLookup === "loading" ? "Looking up city & state…" :
-            pinLookup === "ok" ? "City & state auto-filled" :
-            pinLookup === "fail" ? "Couldn't find that pincode — enter manually" :
-            undefined
+            pinLookup === "loading"
+              ? "Looking up city & state…"
+              : pinLookup === "ok"
+                ? "City & state auto-filled"
+                : pinLookup === "fail"
+                  ? "Couldn't find that pincode — enter manually"
+                  : undefined
           }
         />
-        <FloatingInput label="City" value={address.city} onChange={upd("city")} autoComplete="address-level2" />
-        <FloatingInput label="State" value={address.state} onChange={upd("state")} autoComplete="address-level1" />
-        <FloatingInput label="Country" value={address.country} onChange={upd("country")} autoComplete="country-name" />
+        <FloatingInput
+          label="City"
+          value={address.city}
+          onChange={upd("city")}
+          autoComplete="address-level2"
+        />
+        <FloatingInput
+          label="State"
+          value={address.state}
+          onChange={upd("state")}
+          autoComplete="address-level1"
+        />
+        <FloatingInput
+          label="Country"
+          value={address.country}
+          onChange={upd("country")}
+          autoComplete="country-name"
+        />
       </div>
     </Card>
   );
@@ -542,9 +612,7 @@ function FloatingInput({
 }) {
   const hasValue = value.length > 0;
   return (
-    <label
-      className={`relative block ${colSpan === 2 ? "sm:col-span-2" : ""}`}
-    >
+    <label className={`relative block ${colSpan === 2 ? "sm:col-span-2" : ""}`}>
       <input
         type={type}
         value={value}
@@ -560,7 +628,9 @@ function FloatingInput({
       />
       <span
         className={`pointer-events-none absolute left-4 transition-all duration-200 ${
-          hasValue ? "top-1.5 text-[10px] tracking-[0.18em] uppercase" : "top-1/2 -translate-y-1/2 text-[13px]"
+          hasValue
+            ? "top-1.5 text-[10px] tracking-[0.18em] uppercase"
+            : "top-1/2 -translate-y-1/2 text-[13px]"
         } peer-focus:top-1.5 peer-focus:translate-y-0 peer-focus:text-[10px] peer-focus:tracking-[0.18em] peer-focus:uppercase`}
         style={{ color: hasValue ? "rgba(20,58,42,0.55)" : "rgba(20,58,42,0.45)" }}
       >
@@ -596,7 +666,10 @@ function CouponCard({
 }) {
   return (
     <Card>
-      <div className="flex items-center gap-2 text-[10px] tracking-[0.28em] uppercase font-semibold" style={{ color: GOLD }}>
+      <div
+        className="flex items-center gap-2 text-[10px] tracking-[0.28em] uppercase font-semibold"
+        style={{ color: GOLD }}
+      >
         <Tag className="h-3.5 w-3.5" /> Have a coupon?
       </div>
       {applied ? (
@@ -612,11 +685,18 @@ function CouponCard({
               <Check className="h-3.5 w-3.5" strokeWidth={2.8} />
             </span>
             <div>
-              <div className="font-mono text-sm tracking-[0.18em]" style={{ color: INK }}>{applied}</div>
-              <div className="text-[11px]" style={{ color: "#1F5A40" }}>Coupon applied · You save {inr(discount)}</div>
+              <div className="font-mono text-sm tracking-[0.18em]" style={{ color: INK }}>
+                {applied}
+              </div>
+              <div className="text-[11px]" style={{ color: "#1F5A40" }}>
+                Coupon applied · You save {inr(discount)}
+              </div>
             </div>
           </div>
-          <button onClick={onRemove} className="text-[10px] tracking-[0.2em] uppercase text-foreground/55 hover:text-foreground">
+          <button
+            onClick={onRemove}
+            className="text-[10px] tracking-[0.2em] uppercase text-foreground/55 hover:text-foreground"
+          >
             Remove
           </button>
         </div>
@@ -679,10 +759,38 @@ function PayMark({ children }: { children: React.ReactNode }) {
   );
 }
 
-function PaymentCard({ value, onChange, total, codFee }: { value: PaymentMethod; onChange: (m: PaymentMethod) => void; total: number; codFee: number }) {
-  const methods: { id: PaymentMethod; label: string; sub: string; tag?: string; Icon: typeof Lock }[] = [
-    { id: "cod", label: "Cash on Delivery", sub: `Pay ₹${COD_ADVANCE} advance now · ${inr(Math.max(0, total - COD_ADVANCE))} on delivery`, tag: "Popular", Icon: Banknote },
-    { id: "razorpay", label: "Online Payment", sub: `Pay full amount (${inr(total)}) via Card, UPI, Netbanking · Powered by Razorpay`, tag: "Instant", Icon: Wallet },
+function PaymentCard({
+  value,
+  onChange,
+  total,
+  codFee,
+}: {
+  value: PaymentMethod;
+  onChange: (m: PaymentMethod) => void;
+  total: number;
+  codFee: number;
+}) {
+  const methods: {
+    id: PaymentMethod;
+    label: string;
+    sub: string;
+    tag?: string;
+    Icon: typeof Lock;
+  }[] = [
+    {
+      id: "cod",
+      label: "Cash on Delivery",
+      sub: `Pay ₹${COD_ADVANCE} advance now · ${inr(Math.max(0, total - COD_ADVANCE))} on delivery`,
+      tag: "Popular",
+      Icon: Banknote,
+    },
+    {
+      id: "razorpay",
+      label: "Online Payment",
+      sub: `Pay full amount (${inr(total)}) via Card, UPI, Netbanking · Powered by Razorpay`,
+      tag: "Instant",
+      Icon: Wallet,
+    },
   ];
   const codBalance = Math.max(0, total - COD_ADVANCE);
   void codFee;
@@ -711,7 +819,9 @@ function PaymentCard({ value, onChange, total, codFee }: { value: PaymentMethod;
               </span>
               <m.Icon className="h-4 w-4 shrink-0" style={{ color: active ? INK : GOLD }} />
               <div className="flex-1 min-w-0">
-                <div className="text-[13px] font-medium leading-tight" style={{ color: INK }}>{m.label}</div>
+                <div className="text-[13px] font-medium leading-tight" style={{ color: INK }}>
+                  {m.label}
+                </div>
                 <div className="text-[10.5px] text-foreground/55 leading-snug mt-0.5">{m.sub}</div>
                 {m.id === "razorpay" && (
                   <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
@@ -743,13 +853,16 @@ function PaymentCard({ value, onChange, total, codFee }: { value: PaymentMethod;
         <div
           className="mt-4 rounded-2xl p-4"
           style={{
-            background: "linear-gradient(180deg, rgba(201,168,106,0.10) 0%, rgba(201,168,106,0.04) 100%)",
+            background:
+              "linear-gradient(180deg, rgba(201,168,106,0.10) 0%, rgba(201,168,106,0.04) 100%)",
             border: `1px solid ${GOLD}55`,
           }}
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="font-serif italic text-[16px]" style={{ color: INK }}>Cash on Delivery</div>
+              <div className="font-serif italic text-[16px]" style={{ color: INK }}>
+                Cash on Delivery
+              </div>
               <div className="text-[11.5px] mt-0.5" style={{ color: INK_SOFT }}>
                 Confirm your order with ₹{COD_ADVANCE} advance payment
               </div>
@@ -758,8 +871,12 @@ function PaymentCard({ value, onChange, total, codFee }: { value: PaymentMethod;
               className="text-right rounded-xl px-3 py-2 shrink-0"
               style={{ background: "#FFFEFB", border: `1px solid ${GOLD}66` }}
             >
-              <div className="text-[9px] tracking-[0.2em] uppercase text-foreground/60">Pay Now</div>
-              <div className="font-serif text-[18px] leading-none" style={{ color: INK }}>₹{COD_ADVANCE}</div>
+              <div className="text-[9px] tracking-[0.2em] uppercase text-foreground/60">
+                Pay Now
+              </div>
+              <div className="font-serif text-[18px] leading-none" style={{ color: INK }}>
+                ₹{COD_ADVANCE}
+              </div>
             </div>
           </div>
           <div
@@ -770,19 +887,30 @@ function PaymentCard({ value, onChange, total, codFee }: { value: PaymentMethod;
               <span className="text-foreground/70">Advance Payment</span>
               <span style={{ color: INK }}>₹{COD_ADVANCE}</span>
             </div>
-            <div className="flex items-center justify-between px-3 py-2.5" style={{ borderTop: "1px solid rgba(20,58,42,0.08)" }}>
+            <div
+              className="flex items-center justify-between px-3 py-2.5"
+              style={{ borderTop: "1px solid rgba(20,58,42,0.08)" }}
+            >
               <span className="text-foreground/70">Balance (pay on delivery)</span>
               <span style={{ color: INK }}>{inr(codBalance)}</span>
             </div>
           </div>
-          <p className="mt-2 text-center text-[10.5px] text-foreground/55">Secure payment powered by Razorpay</p>
+          <p className="mt-2 text-center text-[10.5px] text-foreground/55">
+            Secure payment powered by Razorpay
+          </p>
         </div>
       )}
 
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10.5px] text-foreground/55">
-        <span className="inline-flex items-center gap-1.5"><Lock className="h-3 w-3" style={{ color: GOLD }} /> 256-bit Encrypted</span>
-        <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3 w-3" style={{ color: GOLD }} /> PCI-DSS Compliant</span>
-        <span className="inline-flex items-center gap-1.5"><BadgeCheck className="h-3 w-3" style={{ color: GOLD }} /> No card details stored</span>
+        <span className="inline-flex items-center gap-1.5">
+          <Lock className="h-3 w-3" style={{ color: GOLD }} /> 256-bit Encrypted
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <ShieldCheck className="h-3 w-3" style={{ color: GOLD }} /> PCI-DSS Compliant
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <BadgeCheck className="h-3 w-3" style={{ color: GOLD }} /> No card details stored
+        </span>
       </div>
     </Card>
   );
@@ -800,7 +928,10 @@ function SocialProofCard() {
         boxShadow: "0 18px 40px -22px rgba(20,58,42,0.5)",
       }}
     >
-      <div className="hidden sm:flex h-12 w-12 rounded-full shrink-0 items-center justify-center" style={{ background: "rgba(244,236,220,0.08)", border: `1px solid ${GOLD}55` }}>
+      <div
+        className="hidden sm:flex h-12 w-12 rounded-full shrink-0 items-center justify-center"
+        style={{ background: "rgba(244,236,220,0.08)", border: `1px solid ${GOLD}55` }}
+      >
         <Sparkles className="h-5 w-5" style={{ color: GOLD_SOFT }} />
       </div>
       <div className="flex-1 min-w-0">
@@ -808,9 +939,13 @@ function SocialProofCard() {
           {[...Array(5)].map((_, i) => (
             <Star key={i} className="h-3.5 w-3.5 fill-current" />
           ))}
-          <span className="ml-1.5 text-[12px]" style={{ color: IVORY }}>4.8/5</span>
+          <span className="ml-1.5 text-[12px]" style={{ color: IVORY }}>
+            4.8/5
+          </span>
         </div>
-        <p className="mt-1 font-serif italic text-[15px] leading-snug">7,200+ customers have completed this ritual.</p>
+        <p className="mt-1 font-serif italic text-[15px] leading-snug">
+          7,200+ customers have completed this ritual.
+        </p>
       </div>
     </div>
   );
@@ -864,7 +999,9 @@ function OrderSummaryCard({
     >
       <div className="p-4 md:p-6">
         <div className="flex items-end justify-between gap-3">
-          <h3 className="font-serif italic text-[1.35rem]" style={{ color: INK }}>Order Summary</h3>
+          <h3 className="font-serif italic text-[1.35rem]" style={{ color: INK }}>
+            Order Summary
+          </h3>
           {totalSaved > 0 && (
             <span
               className="text-[9.5px] tracking-[0.22em] uppercase font-semibold px-2.5 py-1 rounded-full"
@@ -881,17 +1018,34 @@ function OrderSummaryCard({
             <div key={it.sku} className="flex gap-3 items-center">
               <div
                 className="h-16 w-16 rounded-xl overflow-hidden shrink-0"
-                style={{ background: "linear-gradient(135deg, rgba(232,201,138,0.18), rgba(20,58,42,0.06))" }}
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(232,201,138,0.18), rgba(20,58,42,0.06))",
+                }}
               >
-                <img decoding="async" src={kitAsset} alt={it.name} className="w-full h-full object-cover" />
+                <img
+                  decoding="async"
+                  src={kitAsset}
+                  alt={it.name}
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="font-serif text-[14px] leading-tight truncate" style={{ color: INK }}>{it.name}</div>
-                    <div className="text-[11px] text-foreground/55 mt-0.5 truncate">Daily Clean · Glow Repair · Deep Detox</div>
+                    <div
+                      className="font-serif text-[14px] leading-tight truncate"
+                      style={{ color: INK }}
+                    >
+                      {it.name}
+                    </div>
+                    <div className="text-[11px] text-foreground/55 mt-0.5 truncate">
+                      Daily Clean · Glow Repair · Deep Detox
+                    </div>
                   </div>
-                  <div className="font-serif text-[15px] shrink-0" style={{ color: INK }}>{inr(it.price * it.quantity)}</div>
+                  <div className="font-serif text-[15px] shrink-0" style={{ color: INK }}>
+                    {inr(it.price * it.quantity)}
+                  </div>
                 </div>
                 {setStarterKitQty && it.sku === PRODUCTS.STARTER_KIT.sku ? (
                   <div className="mt-2 flex items-center justify-between gap-2">
@@ -911,7 +1065,10 @@ function OrderSummaryCard({
                       >
                         <Minus className="h-3 w-3" strokeWidth={2.2} />
                       </button>
-                      <span className="px-2 min-w-[22px] text-center text-[12.5px] font-semibold" style={{ color: INK }}>
+                      <span
+                        className="px-2 min-w-[22px] text-center text-[12.5px] font-semibold"
+                        style={{ color: INK }}
+                      >
                         {it.quantity}
                       </span>
                       <button
@@ -942,7 +1099,9 @@ function OrderSummaryCard({
         <div className="mt-5 pt-4 border-t border-foreground/10 flex flex-col gap-1.5 text-[13px]">
           <Row label={`Subtotal (${qty} ${qty === 1 ? "item" : "items"})`} value={inr(retail)} />
 
-          {discount > 0 && <Row label={`Coupon (${couponApplied})`} value={`− ${inr(discount)}`} positive />}
+          {discount > 0 && (
+            <Row label={`Coupon (${couponApplied})`} value={`− ${inr(discount)}`} positive />
+          )}
           <Row label="Shipping" value="FREE" positive />
           {codFee > 0 && <Row label="COD advance fee" value={`+ ${inr(codFee)}`} />}
         </div>
@@ -988,10 +1147,14 @@ function OrderSummaryCard({
                 ? `linear-gradient(135deg, #1F5A40 0%, ${INK_SOFT} 55%, ${INK} 100%)`
                 : "rgba(20,58,42,0.4)",
               color: IVORY,
-              boxShadow: addressValid ? "0 22px 44px -16px rgba(20,58,42,0.55), 0 0 0 1px rgba(244,236,220,0.18) inset" : "none",
+              boxShadow: addressValid
+                ? "0 22px 44px -16px rgba(20,58,42,0.55), 0 0 0 1px rgba(244,236,220,0.18) inset"
+                : "none",
             }}
           >
-            {submitting ? "Placing Order…" : (
+            {submitting ? (
+              "Placing Order…"
+            ) : (
               <>
                 Complete Order · {inr(total)}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -1000,7 +1163,9 @@ function OrderSummaryCard({
           </button>
         )}
         {!hideCta && !addressValid && (
-          <p className="mt-2 text-center text-[11px] text-foreground/55">Complete your shipping details to continue</p>
+          <p className="mt-2 text-center text-[11px] text-foreground/55">
+            Complete your shipping details to continue
+          </p>
         )}
       </div>
     </div>
@@ -1011,7 +1176,9 @@ function Row({ label, value, positive }: { label: string; value: string; positiv
   return (
     <div className="flex items-center justify-between">
       <span className="text-foreground/65">{label}</span>
-      <span style={{ color: positive ? "#1F5A40" : INK, fontWeight: positive ? 600 : 500 }}>{value}</span>
+      <span style={{ color: positive ? "#1F5A40" : INK, fontWeight: positive ? 600 : 500 }}>
+        {value}
+      </span>
     </div>
   );
 }
@@ -1043,15 +1210,23 @@ function MobileSummaryBar({
       <div className="flex items-center gap-2 text-left">
         {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
         <div>
-          <div className="text-[11px] text-foreground/60">{open ? "Hide" : "Show"} order summary</div>
+          <div className="text-[11px] text-foreground/60">
+            {open ? "Hide" : "Show"} order summary
+          </div>
           {totalSaved > 0 && (
-            <div className="text-[10.5px]" style={{ color: "#1F5A40" }}>You save {inr(totalSaved)}</div>
+            <div className="text-[10.5px]" style={{ color: "#1F5A40" }}>
+              You save {inr(totalSaved)}
+            </div>
           )}
         </div>
       </div>
       <div className="text-right">
-        <div className="text-[10px] tracking-[0.22em] uppercase text-foreground/55">{qty} {qty === 1 ? "item" : "items"}</div>
-        <div className="font-serif text-lg" style={{ color: INK }}>{inr(total)}</div>
+        <div className="text-[10px] tracking-[0.22em] uppercase text-foreground/55">
+          {qty} {qty === 1 ? "item" : "items"}
+        </div>
+        <div className="font-serif text-lg" style={{ color: INK }}>
+          {inr(total)}
+        </div>
       </div>
     </button>
   );
@@ -1071,9 +1246,12 @@ function MobileStickyCta({
   addressValid: boolean;
 }) {
   return (
-    <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[max(env(safe-area-inset-bottom),12px)] pt-3" style={{
-      background: "linear-gradient(180deg, rgba(247,241,229,0) 0%, #F7F1E5 60%)",
-    }}>
+    <div
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[max(env(safe-area-inset-bottom),12px)] pt-3"
+      style={{
+        background: "linear-gradient(180deg, rgba(247,241,229,0) 0%, #F7F1E5 60%)",
+      }}
+    >
       <button
         onClick={onCheckout}
         disabled={submitting || !addressValid}
@@ -1086,7 +1264,9 @@ function MobileStickyCta({
           boxShadow: "0 20px 40px -14px rgba(20,58,42,0.55)",
         }}
       >
-        {submitting ? "Placing…" : (
+        {submitting ? (
+          "Placing…"
+        ) : (
           <>
             Complete Order · {inr(total)}
             <ArrowRight className="h-4 w-4" />

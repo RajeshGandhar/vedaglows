@@ -88,8 +88,7 @@ const STORIES: Story[] = [
     rating: 5,
     product: "The Complete Ritual",
     days: 56,
-    quote:
-      "I'm 42 and my skin hasn't felt this firm in a decade. The ritual is honestly magic.",
+    quote: "I'm 42 and my skin hasn't felt this firm in a decade. The ritual is honestly magic.",
   },
   {
     img: customer6,
@@ -156,7 +155,8 @@ export function Results() {
           filter: "blur(24px)",
         }}
       />
-      <img decoding="async"
+      <img
+        decoding="async"
         src={leaf1}
         alt=""
         aria-hidden
@@ -166,7 +166,8 @@ export function Results() {
           animation: "float-slower 12s ease-in-out infinite",
         }}
       />
-      <img decoding="async"
+      <img
+        decoding="async"
         src={leaf2}
         alt=""
         aria-hidden
@@ -268,7 +269,7 @@ function BeforeAfterSlider() {
     const ratio = ((clientX - r.left) / r.width) * 100;
     const newPos = Math.max(0, Math.min(100, ratio));
     setPos(newPos);
-    
+
     if (newPos <= 2 && !unlockedRef.current) {
       unlockedRef.current = true;
       setShowCoupon(true);
@@ -307,8 +308,7 @@ function BeforeAfterSlider() {
       ref={frameRef}
       className="relative mx-auto w-full aspect-[4/5] sm:aspect-[5/6] md:aspect-[4/3] rounded-2xl overflow-hidden select-none cursor-ew-resize group"
       style={{
-        boxShadow:
-          "0 50px 80px -30px rgba(60,40,20,0.4), 0 18px 30px -15px rgba(60,40,20,0.22)",
+        boxShadow: "0 50px 80px -30px rgba(60,40,20,0.4), 0 18px 30px -15px rgba(60,40,20,0.22)",
       }}
       onMouseDown={(e) => startDrag(e.clientX)}
       onTouchStart={(e) => e.touches[0] && startDrag(e.touches[0].clientX)}
@@ -323,7 +323,8 @@ function BeforeAfterSlider() {
         if (e.key === "ArrowRight") setPos((p) => Math.min(100, p + 4));
       }}
     >
-      <img decoding="async"
+      <img
+        decoding="async"
         src={afterImg}
         alt="After 28 days"
         className="absolute inset-0 w-full h-full object-cover"
@@ -336,11 +337,9 @@ function BeforeAfterSlider() {
         After · Day 28
       </span>
 
-      <div
-        className="absolute inset-0 overflow-hidden"
-        style={{ width: `${pos}%` }}
-      >
-        <img decoding="async"
+      <div className="absolute inset-0 overflow-hidden" style={{ width: `${pos}%` }}>
+        <img
+          decoding="async"
           src={beforeImg}
           alt="Before"
           className="absolute inset-0 h-full object-cover"
@@ -370,7 +369,13 @@ function BeforeAfterSlider() {
             boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
           }}
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-foreground/80">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            className="text-foreground/80"
+          >
             <path
               d="M7 5L3 10l4 5M13 5l4 5-4 5"
               stroke="currentColor"
@@ -381,7 +386,7 @@ function BeforeAfterSlider() {
           </svg>
         </div>
       </div>
-      
+
       {showCoupon && <CouponModal onClose={() => setShowCoupon(false)} />}
     </div>
   );
@@ -486,15 +491,14 @@ function ReviewCard({ s }: { s: Story }) {
       data-review
       className="snap-start shrink-0 w-[85vw] sm:w-[60vw] md:w-[calc((100%-32px)/3)] flex flex-col rounded-2xl p-5 md:p-6"
       style={{
-        background:
-          "linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(247,243,236,0.7) 100%)",
+        background: "linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(247,243,236,0.7) 100%)",
         border: "1px solid rgba(20,58,42,0.10)",
-        boxShadow:
-          "0 18px 40px -22px rgba(60,40,20,0.22), 0 1px 0 rgba(255,255,255,0.8) inset",
+        boxShadow: "0 18px 40px -22px rgba(60,40,20,0.22), 0 1px 0 rgba(255,255,255,0.8) inset",
       }}
     >
       <div className="flex items-center gap-3">
-        <img decoding="async"
+        <img
+          decoding="async"
           src={s.img}
           alt={s.name}
           className="h-12 w-12 rounded-full object-cover"
@@ -523,15 +527,11 @@ function ReviewCard({ s }: { s: Story }) {
         </div>
       </div>
 
-      <p className="mt-4 text-[13.5px] leading-[1.6] text-foreground/80">
-        “{s.quote}”
-      </p>
+      <p className="mt-4 text-[13.5px] leading-[1.6] text-foreground/80">“{s.quote}”</p>
 
       <div className="mt-4 pt-4 border-t border-foreground/10 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-[9.5px] tracking-[0.22em] uppercase text-foreground/50">
-            Used
-          </div>
+          <div className="text-[9.5px] tracking-[0.22em] uppercase text-foreground/50">Used</div>
           <div className="text-[12px] text-foreground/85 truncate">{s.product}</div>
         </div>
         <span
@@ -555,10 +555,8 @@ function BuyingTrigger() {
     <div
       className="relative mt-12 md:mt-16 rounded-[28px] overflow-hidden"
       style={{
-        background:
-          "linear-gradient(160deg, #FFFFFF 0%, #FBF7EE 55%, #F4ECDC 100%)",
-        boxShadow:
-          "0 40px 80px -32px rgba(20,58,42,0.22), 0 0 0 1px rgba(201,168,106,0.28) inset",
+        background: "linear-gradient(160deg, #FFFFFF 0%, #FBF7EE 55%, #F4ECDC 100%)",
+        boxShadow: "0 40px 80px -32px rgba(20,58,42,0.22), 0 0 0 1px rgba(201,168,106,0.28) inset",
       }}
     >
       <div
@@ -574,26 +572,28 @@ function BuyingTrigger() {
         aria-hidden
         className="pointer-events-none absolute -left-20 bottom-[-60px] h-[260px] w-[260px] rounded-full"
         style={{
-          background:
-            "radial-gradient(closest-side, rgba(20,58,42,0.10), rgba(255,255,255,0) 70%)",
+          background: "radial-gradient(closest-side, rgba(20,58,42,0.10), rgba(255,255,255,0) 70%)",
           filter: "blur(22px)",
         }}
       />
 
       <div className="relative grid md:grid-cols-[1.1fr_1fr] gap-6 md:gap-10 px-5 md:px-10 py-8 md:py-10 items-center">
         <div>
-          <div
-            className="text-[10.5px] tracking-[0.32em] uppercase"
-            style={{ color: "#A8853F" }}
-          >
+          <div className="text-[10.5px] tracking-[0.32em] uppercase" style={{ color: "#A8853F" }}>
             ✦ Your Turn
           </div>
-          <h3 className="font-serif italic font-light mt-2 text-[clamp(1.8rem,3.6vw,2.6rem)] leading-[1.05]" style={{ color: "#143A2A" }}>
+          <h3
+            className="font-serif italic font-light mt-2 text-[clamp(1.8rem,3.6vw,2.6rem)] leading-[1.05]"
+            style={{ color: "#143A2A" }}
+          >
             Ready For Your Own Transformation?
           </h3>
-          <p className="mt-3 text-[13.5px] leading-[1.65] max-w-[460px]" style={{ color: "rgba(20,58,42,0.7)" }}>
-            Join 7,200+ customers using the VedaGlows Skin Reset System. Your
-            28-day glow starts the moment your kit arrives.
+          <p
+            className="mt-3 text-[13.5px] leading-[1.65] max-w-[460px]"
+            style={{ color: "rgba(20,58,42,0.7)" }}
+          >
+            Join 7,200+ customers using the VedaGlows Skin Reset System. Your 28-day glow starts the
+            moment your kit arrives.
           </p>
 
           <ul className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -628,22 +628,26 @@ function BuyingTrigger() {
           style={{
             background: "linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 100%)",
             border: "1px solid rgba(201,168,106,0.35)",
-            boxShadow: "0 18px 40px -22px rgba(20,58,42,0.25), 0 0 0 1px rgba(255,255,255,0.6) inset",
+            boxShadow:
+              "0 18px 40px -22px rgba(20,58,42,0.25), 0 0 0 1px rgba(255,255,255,0.6) inset",
           }}
         >
           <div className="flex items-end justify-between gap-3">
             <div>
-              <div
-                className="text-[10px] tracking-[0.22em] uppercase"
-                style={{ color: "#A8853F" }}
-              >
+              <div className="text-[10px] tracking-[0.22em] uppercase" style={{ color: "#A8853F" }}>
                 The Starter Kit
               </div>
               <div className="mt-1 flex items-baseline gap-2.5">
-                <span className="font-serif text-[2.4rem] md:text-[2.6rem] leading-none" style={{ color: "#143A2A" }}>
+                <span
+                  className="font-serif text-[2.4rem] md:text-[2.6rem] leading-none"
+                  style={{ color: "#143A2A" }}
+                >
                   ₹499
                 </span>
-                <span className="text-[13.5px] line-through" style={{ color: "rgba(20,58,42,0.45)" }}>
+                <span
+                  className="text-[13.5px] line-through"
+                  style={{ color: "rgba(20,58,42,0.45)" }}
+                >
                   ₹1299
                 </span>
               </div>
@@ -679,18 +683,13 @@ function BuyingTrigger() {
                 className="flex items-center gap-2 text-[12.5px]"
                 style={{ color: "rgba(20,58,42,0.85)" }}
               >
-                <Check
-                  className="h-3.5 w-3.5"
-                  strokeWidth={2.2}
-                  style={{ color: "#1F5A40" }}
-                />
+                <Check className="h-3.5 w-3.5" strokeWidth={2.2} style={{ color: "#1F5A40" }} />
                 {p}
               </li>
             ))}
           </ul>
 
           <ResultsAddButton />
-
         </div>
       </div>
     </div>
@@ -729,63 +728,90 @@ function CouponModal({ onClose }: { onClose: () => void }) {
 
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-in fade-in duration-300">
-      <div className="relative w-full max-w-sm rounded-[24px] overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl"
-           style={{
-             background: "linear-gradient(160deg, #FFFFFF 0%, #FFFDF7 55%, #F4ECDC 100%)",
-             border: "1px solid rgba(201,168,106,0.35)",
-           }}>
-        <button onClick={onClose} className="absolute right-4 top-4 rounded-full p-2 bg-black/10 hover:bg-black/20 transition z-20">
+      <div
+        className="relative w-full max-w-sm rounded-[24px] overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl"
+        style={{
+          background: "linear-gradient(160deg, #FFFFFF 0%, #FFFDF7 55%, #F4ECDC 100%)",
+          border: "1px solid rgba(201,168,106,0.35)",
+        }}
+      >
+        <button
+          onClick={onClose}
+          className="absolute right-4 top-4 rounded-full p-2 bg-black/10 hover:bg-black/20 transition z-20"
+        >
           <X className="h-4 w-4" style={{ color: "#FFFFFF" }} />
         </button>
 
-        <div className="h-32 w-full flex items-center justify-center relative overflow-hidden" style={{ background: "linear-gradient(135deg, #143A2A 0%, #0F2A1E 100%)" }}>
-           <div className="absolute inset-0 opacity-20" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`, backgroundSize: "128px 128px" }} />
-           <Gift className="h-12 w-12 text-[#E8C98A] relative z-10 animate-bounce" strokeWidth={1.5} />
+        <div
+          className="h-32 w-full flex items-center justify-center relative overflow-hidden"
+          style={{ background: "linear-gradient(135deg, #143A2A 0%, #0F2A1E 100%)" }}
+        >
+          <div
+            className="absolute inset-0 opacity-20"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+              backgroundSize: "128px 128px",
+            }}
+          />
+          <Gift
+            className="h-12 w-12 text-[#E8C98A] relative z-10 animate-bounce"
+            strokeWidth={1.5}
+          />
         </div>
 
         <div className="p-6 md:p-8 text-center relative z-10">
-          <div className="text-[10px] tracking-[0.25em] uppercase font-semibold mb-2" style={{ color: "#A8853F" }}>
+          <div
+            className="text-[10px] tracking-[0.25em] uppercase font-semibold mb-2"
+            style={{ color: "#A8853F" }}
+          >
             Secret Unlocked
           </div>
           <h3 className="font-serif text-[1.8rem] leading-[1.1] mb-3" style={{ color: "#143A2A" }}>
             Clear Skin Awaits
           </h3>
           <p className="text-[13.5px] leading-relaxed mb-6" style={{ color: "rgba(20,58,42,0.7)" }}>
-            You discovered our secret 10% discount! Use this code at checkout to kickstart your 28-day transformation.
+            You discovered our secret 10% discount! Use this code at checkout to kickstart your
+            28-day transformation.
           </p>
 
           <div className="relative mb-6 cursor-pointer group" onClick={handleCopy}>
-            <div className="text-[24px] tracking-[0.1em] font-mono font-bold py-3 px-4 rounded-xl border border-dashed transition-all group-hover:bg-[#E8C98A]/20"
-                 style={{ 
-                   borderColor: "#A8853F", 
-                   background: copied ? "rgba(232,201,138,0.25)" : "rgba(232,201,138,0.15)",
-                   color: "#143A2A" 
-                 }}>
+            <div
+              className="text-[24px] tracking-[0.1em] font-mono font-bold py-3 px-4 rounded-xl border border-dashed transition-all group-hover:bg-[#E8C98A]/20"
+              style={{
+                borderColor: "#A8853F",
+                background: copied ? "rgba(232,201,138,0.25)" : "rgba(232,201,138,0.15)",
+                color: "#143A2A",
+              }}
+            >
               GLOW10
             </div>
-            <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 text-[9px] tracking-[0.1em] uppercase px-2 transition-all"
-                 style={{
-                    background: copied ? "#143A2A" : "#F4ECDC",
-                    color: copied ? "#FFF" : "#A8853F",
-                    borderRadius: copied ? "4px" : "0",
-                 }}>
+            <div
+              className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 text-[9px] tracking-[0.1em] uppercase px-2 transition-all"
+              style={{
+                background: copied ? "#143A2A" : "#F4ECDC",
+                color: copied ? "#FFF" : "#A8853F",
+                borderRadius: copied ? "4px" : "0",
+              }}
+            >
               {copied ? "Copied!" : "Tap to copy"}
             </div>
           </div>
 
-          <button onClick={onClose} className="w-full inline-flex items-center justify-center rounded-full text-[12px] font-semibold tracking-[0.15em] uppercase transition-transform hover:-translate-y-0.5"
-                  style={{
-                    minHeight: 52,
-                    background: "linear-gradient(135deg, #E8C98A 0%, #C9A86A 100%)",
-                    color: "#143A2A",
-                    boxShadow: "0 10px 20px -10px rgba(201,168,106,0.6)",
-                  }}>
+          <button
+            onClick={onClose}
+            className="w-full inline-flex items-center justify-center rounded-full text-[12px] font-semibold tracking-[0.15em] uppercase transition-transform hover:-translate-y-0.5"
+            style={{
+              minHeight: 52,
+              background: "linear-gradient(135deg, #E8C98A 0%, #C9A86A 100%)",
+              color: "#143A2A",
+              boxShadow: "0 10px 20px -10px rgba(201,168,106,0.6)",
+            }}
+          >
             Claim & Continue
           </button>
         </div>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }
-

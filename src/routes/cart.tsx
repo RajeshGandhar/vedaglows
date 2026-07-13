@@ -3,16 +3,33 @@ import { Navbar } from "@/components/Navbar";
 import { useCart } from "@/lib/cart-store";
 import { PRODUCTS } from "@/lib/products";
 import { inr } from "@/lib/format";
-import { Minus, Plus, Trash2, ShoppingBag, Sparkles, Truck, BadgeCheck, Lock, ShieldCheck } from "lucide-react";
+import {
+  Minus,
+  Plus,
+  Trash2,
+  ShoppingBag,
+  Sparkles,
+  Truck,
+  BadgeCheck,
+  Lock,
+  ShieldCheck,
+} from "lucide-react";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
       { title: "Your Cart - VedaGlows" },
-      { name: "description", content: "Review your VedaGlows 28-Day Skin Reset Kit selection, adjust quantities and head to secure checkout with free shipping and COD." },
+      {
+        name: "description",
+        content:
+          "Review your VedaGlows 28-Day Skin Reset Kit selection, adjust quantities and head to secure checkout with free shipping and COD.",
+      },
       { name: "robots", content: "noindex, follow" },
       { property: "og:title", content: "Your Cart - VedaGlows" },
-      { property: "og:description", content: "Review your VedaGlows starter kit selection and continue to secure checkout." },
+      {
+        property: "og:description",
+        content: "Review your VedaGlows starter kit selection and continue to secure checkout.",
+      },
       { property: "og:url", content: "https://vedaglows.com/cart" },
     ],
   }),
@@ -40,7 +57,11 @@ function CartPage() {
           <ShoppingBag className="mx-auto h-12 w-12 text-foreground/30" strokeWidth={1.2} />
           <h1 className="mt-6 font-serif italic text-3xl">Your cart is empty</h1>
           <p className="mt-2 text-sm text-foreground/60">Start your 28-day skin reset today.</p>
-          <Link to="/" className="mt-8 inline-block rounded-full px-8 py-3 text-xs tracking-[0.22em] uppercase text-primary-foreground" style={{ background: "#143A2A" }}>
+          <Link
+            to="/"
+            className="mt-8 inline-block rounded-full px-8 py-3 text-xs tracking-[0.22em] uppercase text-primary-foreground"
+            style={{ background: "#143A2A" }}
+          >
             Shop Starter Kit
           </Link>
         </div>
@@ -58,7 +79,10 @@ function CartPage() {
 
         <div className="mt-8 space-y-4">
           {items.map((item) => (
-            <div key={item.sku} className="rounded-2xl bg-white p-5 md:p-6 border border-foreground/5 shadow-sm flex gap-4">
+            <div
+              key={item.sku}
+              className="rounded-2xl bg-white p-5 md:p-6 border border-foreground/5 shadow-sm flex gap-4"
+            >
               <div className="h-20 w-20 md:h-24 md:w-24 shrink-0 rounded-xl bg-[color:var(--ivory)] grid place-items-center">
                 <ShoppingBag className="h-8 w-8 text-foreground/40" strokeWidth={1.2} />
               </div>
@@ -67,15 +91,24 @@ function CartPage() {
                 <p className="text-xs text-foreground/50 mt-0.5">28-Day Skin Reset</p>
                 <div className="mt-3 flex items-center justify-between">
                   <div className="flex items-center gap-2 rounded-full border border-foreground/10 px-1 py-1">
-                    <button onClick={() => setStarterKitQty(item.quantity - 1)} className="h-8 w-8 grid place-items-center rounded-full hover:bg-foreground/5">
+                    <button
+                      onClick={() => setStarterKitQty(item.quantity - 1)}
+                      className="h-8 w-8 grid place-items-center rounded-full hover:bg-foreground/5"
+                    >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
                     <span className="w-6 text-center text-sm font-medium">{item.quantity}</span>
-                    <button onClick={() => setStarterKitQty(item.quantity + 1)} className="h-8 w-8 grid place-items-center rounded-full hover:bg-foreground/5">
+                    <button
+                      onClick={() => setStarterKitQty(item.quantity + 1)}
+                      className="h-8 w-8 grid place-items-center rounded-full hover:bg-foreground/5"
+                    >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <button onClick={() => removeItem(item.sku)} className="text-foreground/40 hover:text-foreground p-2">
+                  <button
+                    onClick={() => removeItem(item.sku)}
+                    className="text-foreground/40 hover:text-foreground p-2"
+                  >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
@@ -83,8 +116,6 @@ function CartPage() {
             </div>
           ))}
         </div>
-
-
 
         {/* Summary */}
         <div className="mt-8 rounded-3xl bg-white p-6 md:p-7 border border-foreground/5 shadow-sm">

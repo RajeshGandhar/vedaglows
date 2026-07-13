@@ -102,8 +102,8 @@ export function CartDrawer() {
           md:w-[440px] md:rounded-none md:rounded-l-[24px]"
         style={{
           background: "linear-gradient(180deg, #FFFDF7 0%, #F7F1E5 100%)",
-          boxShadow: isOpen 
-            ? "0 -20px 60px -10px rgba(8,28,22,0.4), -30px 0 60px -10px rgba(8,28,22,0.35)" 
+          boxShadow: isOpen
+            ? "0 -20px 60px -10px rgba(8,28,22,0.4), -30px 0 60px -10px rgba(8,28,22,0.35)"
             : "none",
           transform: isOpen
             ? "translate3d(0,0,0)"
@@ -113,7 +113,8 @@ export function CartDrawer() {
           opacity: isOpen ? 1 : 0,
           visibility: isOpen ? "visible" : "hidden",
           pointerEvents: isOpen ? "auto" : "none",
-          transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms, visibility 420ms, box-shadow 420ms",
+          transition:
+            "transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms, visibility 420ms, box-shadow 420ms",
           willChange: "transform, opacity",
         }}
       >
@@ -139,7 +140,10 @@ export function CartDrawer() {
                 Added to cart
               </div>
             ) : (
-              <div className="text-[10px] tracking-[0.28em] uppercase font-semibold" style={{ color: GOLD }}>
+              <div
+                className="text-[10px] tracking-[0.28em] uppercase font-semibold"
+                style={{ color: GOLD }}
+              >
                 Your Cart {qty > 0 ? `· ${qty}` : ""}
               </div>
             )}
@@ -179,14 +183,23 @@ export function CartDrawer() {
                     <div
                       className="h-20 w-20 rounded-xl overflow-hidden shrink-0 grid place-items-center"
                       style={{
-                        background: "linear-gradient(135deg, rgba(232,201,138,0.18), rgba(20,58,42,0.06))",
+                        background:
+                          "linear-gradient(135deg, rgba(232,201,138,0.18), rgba(20,58,42,0.06))",
                       }}
                     >
-                      <img decoding="async" src={kitAsset} alt={it.name} className="w-full h-full object-cover" />
+                      <img
+                        decoding="async"
+                        src={kitAsset}
+                        alt={it.name}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
                       <div>
-                        <div className="font-serif text-[15px] leading-tight" style={{ color: INK }}>
+                        <div
+                          className="font-serif text-[15px] leading-tight"
+                          style={{ color: INK }}
+                        >
                           {it.name}
                         </div>
                         <div className="text-[11px] text-foreground/55 mt-0.5">
@@ -194,10 +207,7 @@ export function CartDrawer() {
                         </div>
                       </div>
                       <div className="flex items-center justify-between mt-1.5">
-                        <QuantityStepper
-                          qty={it.quantity}
-                          onChange={(n) => setStarterKitQty(n)}
-                        />
+                        <QuantityStepper qty={it.quantity} onChange={(n) => setStarterKitQty(n)} />
                         <div className="font-serif text-[16px]" style={{ color: INK }}>
                           {inr(it.price * it.quantity)}
                         </div>
@@ -207,14 +217,18 @@ export function CartDrawer() {
                 ))}
               </div>
 
-
-
               {/* Social proof */}
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-foreground/65">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping" style={{ background: "#1F5A40" }} />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5" style={{ background: "#1F5A40" }} />
+                    <span
+                      className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping"
+                      style={{ background: "#1F5A40" }}
+                    />
+                    <span
+                      className="relative inline-flex rounded-full h-1.5 w-1.5"
+                      style={{ background: "#1F5A40" }}
+                    />
                   </span>
                   {viewing} people viewing this kit right now
                 </span>
@@ -227,10 +241,17 @@ export function CartDrawer() {
               {/* Trust row */}
               <div
                 className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-2xl px-3 py-3"
-                style={{ background: "rgba(20,58,42,0.05)", border: "1px solid rgba(20,58,42,0.08)" }}
+                style={{
+                  background: "rgba(20,58,42,0.05)",
+                  border: "1px solid rgba(20,58,42,0.08)",
+                }}
               >
                 {TRUST.map(({ Icon, label }) => (
-                  <div key={label} className="flex items-center gap-1.5 text-[10.5px]" style={{ color: INK }}>
+                  <div
+                    key={label}
+                    className="flex items-center gap-1.5 text-[10.5px]"
+                    style={{ color: INK }}
+                  >
                     <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: GOLD }} />
                     <span className="truncate">{label}</span>
                   </div>
@@ -238,15 +259,25 @@ export function CartDrawer() {
               </div>
 
               {/* Summary */}
-              <div className="mt-4 rounded-2xl p-4" style={{ background: "rgba(255,255,255,0.65)", border: "1px solid rgba(20,58,42,0.08)" }}>
+              <div
+                className="mt-4 rounded-2xl p-4"
+                style={{
+                  background: "rgba(255,255,255,0.65)",
+                  border: "1px solid rgba(20,58,42,0.08)",
+                }}
+              >
                 <Row label="Subtotal" value={inr(subtotalRetail)} />
                 {discount > 0 && (
                   <Row label="Bundle discount" value={`− ${inr(discount)}`} accent />
                 )}
                 <Row label="Shipping" value={shipping === 0 ? "Free" : inr(shipping)} />
                 <div className="mt-3 pt-3 border-t border-foreground/10 flex items-end justify-between">
-                  <span className="text-[11px] tracking-[0.22em] uppercase text-foreground/65">Total</span>
-                  <span className="font-serif text-[28px] leading-none" style={{ color: INK }}>{inr(total)}</span>
+                  <span className="text-[11px] tracking-[0.22em] uppercase text-foreground/65">
+                    Total
+                  </span>
+                  <span className="font-serif text-[28px] leading-none" style={{ color: INK }}>
+                    {inr(total)}
+                  </span>
                 </div>
               </div>
             </>
@@ -272,7 +303,8 @@ export function CartDrawer() {
               style={{
                 background: `linear-gradient(135deg, #1F5A40 0%, ${INK_SOFT} 55%, ${INK} 100%)`,
                 color: IVORY,
-                boxShadow: "0 20px 40px -14px rgba(20,58,42,0.6), 0 0 0 1px rgba(244,236,220,0.18) inset",
+                boxShadow:
+                  "0 20px 40px -14px rgba(20,58,42,0.6), 0 0 0 1px rgba(244,236,220,0.18) inset",
               }}
             >
               <ShoppingBag className="h-4 w-4" />
@@ -296,7 +328,9 @@ function Row({ label, value, accent }: { label: string; value: string; accent?: 
   return (
     <div className="flex items-center justify-between py-1 text-[13px]">
       <span className="text-foreground/65">{label}</span>
-      <span style={{ color: accent ? "#1F5A40" : INK, fontWeight: accent ? 600 : 500 }}>{value}</span>
+      <span style={{ color: accent ? "#1F5A40" : INK, fontWeight: accent ? 600 : 500 }}>
+        {value}
+      </span>
     </div>
   );
 }
@@ -314,7 +348,9 @@ function QuantityStepper({ qty, onChange }: { qty: number; onChange: (n: number)
       >
         <Minus className="h-3 w-3" />
       </button>
-      <span className="w-6 text-center text-[13px] font-medium" style={{ color: INK }}>{qty}</span>
+      <span className="w-6 text-center text-[13px] font-medium" style={{ color: INK }}>
+        {qty}
+      </span>
       <button
         onClick={() => onChange(qty + 1)}
         aria-label="Increase"
@@ -335,7 +371,9 @@ function EmptyState({ onClose }: { onClose: () => void }) {
       >
         <Eye className="h-6 w-6" style={{ color: INK }} />
       </div>
-      <p className="mt-4 text-sm text-foreground/65">Your cart is empty. Add a Starter Kit to get started.</p>
+      <p className="mt-4 text-sm text-foreground/65">
+        Your cart is empty. Add a Starter Kit to get started.
+      </p>
       <button
         onClick={onClose}
         className="mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[11px] tracking-[0.26em] uppercase font-semibold"
