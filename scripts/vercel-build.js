@@ -70,6 +70,10 @@ if (fs.existsSync(path.join(distDir, "server"))) {
     launcherType: "Nodejs",
   };
   fs.writeFileSync(path.join(funcDir, ".vc-config.json"), JSON.stringify(vcConfig, null, 2));
+  // Vercel resolves the module system from the nearest package.json inside the
+  // function's own bundle (not the repo root), so server.js needs its own
+  // "type": "module" or Node loads Nitro's ESM output as CommonJS and fails.
+  fs.writeFileSync(path.join(funcDir, "package.json"), JSON.stringify({ type: "module" }, null, 2));
   console.log("✅ Server function copied to .vercel/output/functions/__server.func/");
 }
 
