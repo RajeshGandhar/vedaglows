@@ -342,30 +342,17 @@ function RealCustomerPhotos() {
       >
         <div className="relative w-full aspect-[3/4]">
           {CUSTOMER_PHOTOS.map((src, i) => (
-            <div
+            <img
               key={i}
-              className="absolute inset-0 transition-opacity duration-700 ease-in-out"
+              decoding="async"
+              src={src}
+              alt="Verified VedaGlows customer"
+              className="absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ease-in-out"
               style={{
                 opacity: i === index ? 1 : 0,
                 pointerEvents: i === index ? "auto" : "none",
               }}
-            >
-              <img
-                aria-hidden
-                decoding="async"
-                src={src}
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover scale-110"
-                style={{ filter: "blur(28px) saturate(1.15) brightness(0.8)" }}
-              />
-              <div className="absolute inset-0" style={{ background: "rgba(20,58,42,0.25)" }} />
-              <img
-                decoding="async"
-                src={src}
-                alt="Verified VedaGlows customer"
-                className="absolute inset-0 h-full w-full object-contain"
-              />
-            </div>
+            />
           ))}
         </div>
 
