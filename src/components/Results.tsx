@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import { useAddStarterKit } from "@/lib/buy-actions";
 
 import {
-  Star,
   ShieldCheck,
   BadgeCheck,
   Sparkles,
@@ -17,110 +16,15 @@ import {
 } from "lucide-react";
 import beforeImg from "@/assets/before.jpg";
 import afterImg from "@/assets/after.jpg";
-import customer1 from "@/assets/customer-1.jpg";
-import customer2 from "@/assets/customer-2.jpg";
-import customer3 from "@/assets/customer-3.jpg";
-import customer4 from "@/assets/customer-4.jpg";
-import customer5 from "@/assets/customer-5.jpg";
-import customer6 from "@/assets/customer-6.jpg";
-import customer7 from "@/assets/customer-7.jpg";
-import customer8 from "@/assets/customer-8.jpg";
+import customerReview1 from "@/assets/customer-review-1.jpg";
+import customerReview2 from "@/assets/customer-review-2.jpg";
+import customerReview3 from "@/assets/customer-review-3.jpg";
 
 const leaf1 = "/assets/leaf-1.webp";
 
 const leaf2 = "/assets/leaf-2.webp";
 
-type Story = {
-  img: string;
-  name: string;
-  location: string;
-  rating: number;
-  product: string;
-  days: number;
-  quote: string;
-};
-
-const STORIES: Story[] = [
-  {
-    img: customer1,
-    name: "Ananya R.",
-    location: "Bengaluru, IN",
-    rating: 5,
-    product: "The Complete Ritual",
-    days: 28,
-    quote:
-      "The first routine that actually felt designed for my skin. Calmer, clearer in just weeks.",
-  },
-  {
-    img: customer2,
-    name: "Priya S.",
-    location: "Mumbai, IN",
-    rating: 5,
-    product: "The Starter Kit",
-    days: 35,
-    quote:
-      "Three jars replaced my whole shelf. The glow is real and I'm finally not guessing anymore.",
-  },
-  {
-    img: customer3,
-    name: "Meera K.",
-    location: "Kochi, IN",
-    rating: 5,
-    product: "The Complete Ritual",
-    days: 21,
-    quote:
-      "By day 21 the breakouts had quieted. My skin just looks like skin again — soft, even, alive.",
-  },
-  {
-    img: customer4,
-    name: "Arjun M.",
-    location: "Bengaluru, IN",
-    rating: 5,
-    product: "Daily Clean + Glow Repair",
-    days: 30,
-    quote:
-      "Didn't think a 3-step thing could work for someone who travels constantly. My skin stopped reacting.",
-  },
-  {
-    img: customer5,
-    name: "Lakshmi V.",
-    location: "Chennai, IN",
-    rating: 5,
-    product: "The Complete Ritual",
-    days: 56,
-    quote: "I'm 42 and my skin hasn't felt this firm in a decade. The ritual is honestly magic.",
-  },
-  {
-    img: customer6,
-    name: "Kavya N.",
-    location: "Hyderabad, IN",
-    rating: 5,
-    product: "Glow Repair",
-    days: 42,
-    quote:
-      "Years of sun damage are visibly faded. My husband noticed before I even told him I'd started.",
-  },
-  {
-    img: customer7,
-    name: "Aisha F.",
-    location: "Lucknow, IN",
-    rating: 5,
-    product: "The Starter Kit",
-    days: 21,
-    quote:
-      "Mum bought it for me after nothing else worked. Three weeks in, my cheeks are actually clear.",
-  },
-  {
-    img: customer8,
-    name: "Rohan D.",
-    location: "Pune, IN",
-    rating: 5,
-    product: "Daily Clean + Deep Detox",
-    days: 14,
-    quote:
-      "Post-shave my skin used to burn for hours. With this routine there's just nothing. Crazy.",
-  },
-];
+const CUSTOMER_PHOTOS = [customerReview1, customerReview2, customerReview3];
 
 const METRICS = [
   { value: "7,200+", label: "Happy Customers" },
@@ -243,8 +147,8 @@ export function Results() {
           ))}
         </div>
 
-        {/* ── Reviews carousel ── */}
-        <ReviewsCarousel />
+        {/* ── Real customer photos ── */}
+        <RealCustomerPhotos />
 
         {/* ── Conversion block ── */}
         <BuyingTrigger />
@@ -394,157 +298,120 @@ function BeforeAfterSlider() {
 
 /* ────────────────────────────────────────────────────── */
 
-function ReviewsCarousel() {
-  const scrollerRef = useRef<HTMLDivElement>(null);
+function RealCustomerPhotos() {
+  const [index, setIndex] = useState(0);
   const pausedRef = useRef(false);
 
-  const scrollBy = (dir: 1 | -1) => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const card = el.querySelector("[data-review]") as HTMLElement | null;
-    const w = card ? card.offsetWidth + 16 : 320;
-    el.scrollBy({ left: dir * w, behavior: "smooth" });
-  };
-
-  // Auto-advance every 4s; loops back to start when reaching the end.
   useEffect(() => {
-    const el = scrollerRef.current;
-    if (!el) return;
     const id = setInterval(() => {
       if (pausedRef.current) return;
-      const card = el.querySelector("[data-review]") as HTMLElement | null;
-      const w = card ? card.offsetWidth + 16 : 320;
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
-      if (atEnd) {
-        el.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        el.scrollBy({ left: w, behavior: "smooth" });
-      }
-    }, 2000);
+      setIndex((i) => (i + 1) % CUSTOMER_PHOTOS.length);
+    }, 3000);
     return () => clearInterval(id);
   }, []);
 
-  const pause = () => (pausedRef.current = true);
-  const resume = () => (pausedRef.current = false);
+  const go = (dir: 1 | -1) => {
+    pausedRef.current = true;
+    setIndex((i) => (i + dir + CUSTOMER_PHOTOS.length) % CUSTOMER_PHOTOS.length);
+    setTimeout(() => (pausedRef.current = false), 4000);
+  };
 
   return (
     <div className="mt-12 md:mt-16">
-      <div className="flex items-end justify-between gap-4 mb-4 md:mb-6">
-        <div>
-          <div className="text-[10.5px] tracking-[0.4em] uppercase text-foreground/50 mb-2">
-            Customer Stories
-          </div>
-          <h3 className="font-serif font-light text-foreground text-[clamp(1.4rem,2.6vw,2rem)] leading-tight">
-            What our customers say
-          </h3>
+      <div className="text-center max-w-[640px] mx-auto mb-6 md:mb-8">
+        <div className="text-[10.5px] tracking-[0.4em] uppercase text-foreground/50 mb-2">
+          Customer Stories
         </div>
-        <div className="flex gap-2">
-          <button
-            aria-label="Previous review"
-            onClick={() => {
-              pause();
-              scrollBy(-1);
-              setTimeout(resume, 2500);
-            }}
-            className="h-10 w-10 rounded-full flex items-center justify-center bg-white/80 border border-foreground/10 hover:bg-white transition"
-          >
-            <ChevronLeft className="h-4 w-4" strokeWidth={1.6} />
-          </button>
-          <button
-            aria-label="Next review"
-            onClick={() => {
-              pause();
-              scrollBy(1);
-              setTimeout(resume, 2500);
-            }}
-            className="h-10 w-10 rounded-full flex items-center justify-center bg-white/80 border border-foreground/10 hover:bg-white transition"
-          >
-            <ChevronRight className="h-4 w-4" strokeWidth={1.6} />
-          </button>
-        </div>
+        <h3 className="font-serif font-light text-foreground text-[clamp(1.4rem,2.6vw,2rem)] leading-tight">
+          Loved by customers across India
+        </h3>
+        <p className="mt-3 text-[13.5px] leading-[1.65] text-foreground/65">
+          Real experiences from people who trusted VedaGlows with their skin journey. Witness the
+          transformative power of authentic Ayurvedic skincare.
+        </p>
       </div>
 
       <div
-        ref={scrollerRef}
-        onMouseEnter={pause}
-        onMouseLeave={resume}
-        onTouchStart={pause}
-        onTouchEnd={() => setTimeout(resume, 3500)}
-        className="-mx-4 md:mx-0 px-4 md:px-0 flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth"
+        className="relative mx-auto w-full max-w-[420px] rounded-2xl overflow-hidden"
+        style={{
+          boxShadow: "0 18px 40px -22px rgba(60,40,20,0.28), 0 1px 0 rgba(255,255,255,0.8) inset",
+          background: "rgba(20,58,42,0.04)",
+        }}
+        onMouseEnter={() => (pausedRef.current = true)}
+        onMouseLeave={() => (pausedRef.current = false)}
       >
-        {STORIES.map((s, i) => (
-          <ReviewCard key={i} s={s} />
-        ))}
-      </div>
-
-      <style>{`
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { scrollbar-width: none; }
-      `}</style>
-    </div>
-  );
-}
-
-function ReviewCard({ s }: { s: Story }) {
-  return (
-    <article
-      data-review
-      className="snap-start shrink-0 w-[85vw] sm:w-[60vw] md:w-[calc((100%-32px)/3)] flex flex-col rounded-2xl p-5 md:p-6"
-      style={{
-        background: "linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(247,243,236,0.7) 100%)",
-        border: "1px solid rgba(20,58,42,0.10)",
-        boxShadow: "0 18px 40px -22px rgba(60,40,20,0.22), 0 1px 0 rgba(255,255,255,0.8) inset",
-      }}
-    >
-      <div className="flex items-center gap-3">
-        <img
-          decoding="async"
-          src={s.img}
-          alt={s.name}
-          className="h-12 w-12 rounded-full object-cover"
-          style={{ boxShadow: "0 6px 14px -6px rgba(60,40,20,0.3)" }}
-        />
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-1.5">
-            <span className="font-serif italic text-[1.05rem] text-foreground leading-tight">
-              {s.name}
-            </span>
-            <BadgeCheck className="h-3.5 w-3.5" strokeWidth={2} style={{ color: "#1F5A40" }} />
-          </div>
-          <div className="text-[10.5px] tracking-[0.18em] uppercase text-foreground/55">
-            {s.location}
-          </div>
-        </div>
-        <div className="flex">
-          {[...Array(s.rating)].map((_, i) => (
-            <Star
+        <div className="relative w-full aspect-[3/4]">
+          {CUSTOMER_PHOTOS.map((src, i) => (
+            <div
               key={i}
-              className="h-3 w-3"
-              style={{ fill: "#E8C98A", color: "#E8C98A" }}
-              strokeWidth={0}
-            />
+              className="absolute inset-0 transition-opacity duration-700 ease-in-out"
+              style={{
+                opacity: i === index ? 1 : 0,
+                pointerEvents: i === index ? "auto" : "none",
+              }}
+            >
+              <img
+                aria-hidden
+                decoding="async"
+                src={src}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover scale-110"
+                style={{ filter: "blur(28px) saturate(1.15) brightness(0.8)" }}
+              />
+              <div className="absolute inset-0" style={{ background: "rgba(20,58,42,0.25)" }} />
+              <img
+                decoding="async"
+                src={src}
+                alt="Verified VedaGlows customer"
+                className="absolute inset-0 h-full w-full object-contain"
+              />
+            </div>
           ))}
         </div>
-      </div>
 
-      <p className="mt-4 text-[13.5px] leading-[1.6] text-foreground/80">“{s.quote}”</p>
-
-      <div className="mt-4 pt-4 border-t border-foreground/10 flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="text-[9.5px] tracking-[0.22em] uppercase text-foreground/50">Used</div>
-          <div className="text-[12px] text-foreground/85 truncate">{s.product}</div>
-        </div>
         <span
-          className="shrink-0 text-[10px] tracking-[0.18em] uppercase px-2.5 py-1 rounded-full"
-          style={{
-            background: "rgba(20,58,42,0.08)",
-            color: "#143A2A",
-          }}
+          className="absolute left-3 bottom-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase z-10"
+          style={{ background: "rgba(20,58,42,0.85)", color: "#E8C98A" }}
         >
-          {s.days} Days
+          <BadgeCheck className="h-3 w-3" strokeWidth={2} />
+          Verified Customer
         </span>
+
+        <button
+          aria-label="Previous photo"
+          onClick={() => go(-1)}
+          className="absolute left-2 top-1/2 -translate-y-1/2 z-10 h-9 w-9 rounded-full flex items-center justify-center bg-white/85 border border-foreground/10 hover:bg-white transition"
+        >
+          <ChevronLeft className="h-4 w-4" strokeWidth={1.8} />
+        </button>
+        <button
+          aria-label="Next photo"
+          onClick={() => go(1)}
+          className="absolute right-2 top-1/2 -translate-y-1/2 z-10 h-9 w-9 rounded-full flex items-center justify-center bg-white/85 border border-foreground/10 hover:bg-white transition"
+        >
+          <ChevronRight className="h-4 w-4" strokeWidth={1.8} />
+        </button>
       </div>
-    </article>
+
+      <div className="mt-4 flex items-center justify-center gap-2">
+        {CUSTOMER_PHOTOS.map((_, i) => (
+          <button
+            key={i}
+            aria-label={`Go to photo ${i + 1}`}
+            onClick={() => {
+              pausedRef.current = true;
+              setIndex(i);
+              setTimeout(() => (pausedRef.current = false), 4000);
+            }}
+            className="h-1.5 rounded-full transition-all"
+            style={{
+              width: i === index ? 20 : 6,
+              background: i === index ? "#143A2A" : "rgba(20,58,42,0.25)",
+            }}
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 
