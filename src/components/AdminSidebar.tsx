@@ -33,6 +33,7 @@ const NAV: NavItem[] = [
   { to: "/admin/users", label: "Customers", Icon: Users },
   { to: "/admin/analytics", label: "Analytics", Icon: BarChart3 },
   { to: "/admin/popups", label: "Popups", Icon: Bell },
+  { to: "/admin/settings", label: "Settings", Icon: Settings },
 ];
 
 export function AdminSidebar() {

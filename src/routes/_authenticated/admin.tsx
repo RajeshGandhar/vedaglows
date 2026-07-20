@@ -1,9 +1,10 @@
 import { createFileRoute, Outlet, useNavigate, useRouterState, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useIsAdmin } from "@/hooks/use-is-admin";
+import { useAuth } from "@/hooks/use-auth";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AdminSidebar } from "@/components/AdminSidebar";
-import { Bell, Search, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { ImmersiveLoader } from "@/components/ImmersiveLoader";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -24,6 +25,7 @@ const PAGE_TITLES: Record<string, string> = {
 
 function AdminLayout() {
   const { isAdmin, loading } = useIsAdmin();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (r) => r.location.pathname });
   useEffect(() => {
@@ -54,28 +56,17 @@ function AdminLayout() {
               <span className="text-sm font-medium truncate">{title}</span>
             </div>
             <div className="ml-auto flex items-center gap-2">
-              <div className="hidden md:flex items-center gap-2 rounded-full bg-foreground/5 px-3 py-1.5 w-64">
-                <Search className="h-3.5 w-3.5 text-foreground/50" />
-                <input
-                  placeholder="Search orders, customers…"
-                  className="bg-transparent text-xs outline-none flex-1"
-                />
-                <kbd className="text-[10px] text-foreground/40 border border-foreground/15 rounded px-1.5">
-                  ⌘K
-                </kbd>
-              </div>
               <Link
                 to="/"
                 className="hidden md:inline-flex items-center gap-1.5 text-xs text-foreground/60 hover:text-foreground px-2.5 py-1.5 rounded-full hover:bg-foreground/5"
               >
                 <ExternalLink className="h-3.5 w-3.5" /> View store
               </Link>
-              <button className="relative h-9 w-9 grid place-items-center rounded-full hover:bg-foreground/5">
-                <Bell className="h-4 w-4 text-foreground/70" />
-                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#D4773A]" />
-              </button>
-              <div className="h-9 w-9 rounded-full bg-gradient-to-br from-[#143A2A] to-[#1f4a36] grid place-items-center text-white text-xs font-semibold">
-                A
+              <div
+                className="h-9 w-9 rounded-full bg-gradient-to-br from-[#143A2A] to-[#1f4a36] grid place-items-center text-white text-xs font-semibold"
+                title={user?.email ?? undefined}
+              >
+                {(user?.email?.[0] ?? "A").toUpperCase()}
               </div>
             </div>
           </header>

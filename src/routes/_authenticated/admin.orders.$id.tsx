@@ -18,15 +18,7 @@ export const Route = createFileRoute("/_authenticated/admin/orders/$id")({
   component: AdminOrderDetail,
 });
 
-const STATUSES = [
-  "pending",
-  "confirmed",
-  "processing",
-  "shipped",
-  "delivered",
-  "cancelled",
-  "refunded",
-];
+const STATUSES = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"];
 const PAY_STATUSES = ["pending", "paid", "failed", "refunded"];
 
 function AdminOrderDetail() {

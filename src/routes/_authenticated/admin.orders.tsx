@@ -7,7 +7,7 @@ import { inr, formatDate } from "@/lib/format";
 import { toast } from "sonner";
 import { useMemo, useState } from "react";
 import { StatusBadge } from "@/components/admin/StatusBadge";
-import { Search, Filter, Download, ArrowUpRight } from "lucide-react";
+import { Search, Download, ArrowUpRight } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/admin/orders")({
@@ -69,6 +69,41 @@ function AdminOrders() {
     return c;
   }, [orders]);
 
+  function exportCsv() {
+    const header = [
+      "Order",
+      "Customer",
+      "Email",
+      "Phone",
+      "Coupon",
+      "Date",
+      "Payment",
+      "Total",
+      "Status",
+    ];
+    const rows = filtered.map((o: any) => [
+      o.order_number,
+      o.customer_name,
+      o.customer_email,
+      o.customer_phone,
+      o.coupon_code ?? "",
+      formatDate(o.created_at),
+      o.payment_status ?? "",
+      o.total,
+      o.status,
+    ]);
+    const csv = [header, ...rows]
+      .map((r) => r.map((v: any) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `orders-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex flex-col md:flex-row md:items-center gap-3">
@@ -97,10 +132,11 @@ function AdminOrders() {
               className="bg-transparent text-xs outline-none flex-1"
             />
           </div>
-          <button className="inline-flex items-center gap-1.5 rounded-full border border-foreground/10 bg-white px-3.5 py-2 text-xs font-medium text-foreground/70 hover:bg-foreground/5 shadow-sm">
-            <Filter className="h-3.5 w-3.5" /> Filters
-          </button>
-          <button className="inline-flex items-center gap-1.5 rounded-full border border-foreground/10 bg-white px-3.5 py-2 text-xs font-medium text-foreground/70 hover:bg-foreground/5 shadow-sm">
+          <button
+            onClick={exportCsv}
+            disabled={filtered.length === 0}
+            className="inline-flex items-center gap-1.5 rounded-full border border-foreground/10 bg-white px-3.5 py-2 text-xs font-medium text-foreground/70 hover:bg-foreground/5 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+          >
             <Download className="h-3.5 w-3.5" /> Export
           </button>
         </div>
