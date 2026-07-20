@@ -10,7 +10,7 @@ import { StatusBadge } from "@/components/admin/StatusBadge";
 import { Search, Download, ArrowUpRight } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_authenticated/admin/orders")({
+export const Route = createFileRoute("/_authenticated/admin/orders/")({
   component: AdminOrders,
 });
 
