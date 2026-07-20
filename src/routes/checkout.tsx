@@ -64,6 +64,7 @@ const COD_ADVANCE = 40;
 interface Address {
   full_name: string;
   phone: string;
+  whatsapp: string;
   email: string;
   line1: string;
   line2: string;
@@ -71,6 +72,7 @@ interface Address {
   state: string;
   pincode: string;
   country: string;
+  note: string;
 }
 
 function CheckoutPage() {
@@ -85,6 +87,7 @@ function CheckoutPage() {
   const [address, setAddress] = useState<Address>({
     full_name: "",
     phone: "",
+    whatsapp: "",
     email: "",
     line1: "",
     line2: "",
@@ -92,6 +95,7 @@ function CheckoutPage() {
     state: "",
     pincode: "",
     country: "India",
+    note: "",
   });
   const [coupon, setCoupon] = useState("");
   const [discount, setDiscount] = useState(0);
@@ -211,12 +215,14 @@ function CheckoutPage() {
           address: {
             full_name: address.full_name,
             phone: address.phone,
+            whatsapp: address.whatsapp || null,
             line1: address.line1,
             line2: address.line2,
             city: address.city,
             state: address.state,
             pincode: address.pincode,
             country: address.country,
+            note: address.note || null,
           },
           coupon_code: couponApplied,
           payment_method: paymentBackend,
@@ -520,6 +526,19 @@ function AddressCard({ address, onChange }: { address: Address; onChange: (a: Ad
           }
         />
         <FloatingInput
+          label="WhatsApp Number (if different)"
+          value={address.whatsapp}
+          onChange={upd("whatsapp")}
+          type="tel"
+          inputMode="numeric"
+          autoComplete="off"
+          error={
+            address.whatsapp && !/^\d{10}$/.test(address.whatsapp.trim())
+              ? "Please enter a valid 10-digit number"
+              : undefined
+          }
+        />
+        <FloatingInput
           label="Email"
           value={address.email}
           onChange={upd("email")}
@@ -584,6 +603,12 @@ function AddressCard({ address, onChange }: { address: Address; onChange: (a: Ad
           onChange={upd("country")}
           autoComplete="country-name"
         />
+        <FloatingTextarea
+          label="Order Notes (optional)"
+          value={address.note}
+          onChange={(e) => onChange({ ...address, note: e.target.value })}
+          colSpan={2}
+        />
       </div>
     </Card>
   );
@@ -641,6 +666,46 @@ function FloatingInput({
       ) : hint ? (
         <span className="mt-1 block text-[10.5px] text-foreground/55 px-1">{hint}</span>
       ) : null}
+    </label>
+  );
+}
+
+function FloatingTextarea({
+  label,
+  value,
+  onChange,
+  colSpan = 1,
+}: {
+  label: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+  colSpan?: 1 | 2;
+}) {
+  const hasValue = value.length > 0;
+  return (
+    <label className={`relative block ${colSpan === 2 ? "sm:col-span-2" : ""}`}>
+      <textarea
+        value={value}
+        onChange={onChange}
+        placeholder=" "
+        rows={2}
+        maxLength={500}
+        className="peer w-full rounded-xl bg-white/70 px-4 pt-5 pb-2 text-[14px] text-foreground placeholder-transparent outline-none transition-all focus:bg-white resize-none"
+        style={{
+          border: "1px solid rgba(20,58,42,0.14)",
+          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.6)",
+        }}
+      />
+      <span
+        className={`pointer-events-none absolute left-4 transition-all duration-200 ${
+          hasValue
+            ? "top-1.5 text-[10px] tracking-[0.18em] uppercase"
+            : "top-4 text-[13px]"
+        } peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:tracking-[0.18em] peer-focus:uppercase`}
+        style={{ color: hasValue ? "rgba(20,58,42,0.55)" : "rgba(20,58,42,0.45)" }}
+      >
+        {label}
+      </span>
     </label>
   );
 }

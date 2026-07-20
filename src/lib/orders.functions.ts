@@ -9,12 +9,14 @@ import { getKitSubtotal } from "@/lib/products";
 const addressSchema = z.object({
   full_name: z.string().min(1).max(120),
   phone: z.string().min(7).max(20),
+  whatsapp: z.string().max(20).optional().nullable(),
   line1: z.string().min(1).max(200),
   line2: z.string().max(200).optional().nullable(),
   city: z.string().min(1).max(80),
   state: z.string().min(1).max(80),
   pincode: z.string().min(4).max(12),
   country: z.string().min(1).max(80).default("India"),
+  note: z.string().max(500).optional().nullable(),
 });
 
 const itemSchema = z.object({

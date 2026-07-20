@@ -8,9 +8,23 @@ import {
   adminUpdateOrderNotes,
   adminUpdatePaymentStatus,
 } from "@/lib/admin.functions";
+import { adminGetSettings } from "@/lib/settings.functions";
 import { inr, formatDate } from "@/lib/format";
 import { StatusBadge } from "@/components/admin/StatusBadge";
-import { ArrowLeft, MapPin, User, Phone, Mail, CreditCard, Ticket } from "lucide-react";
+import { PrintSlipModal } from "@/components/admin/PrintSlipModal";
+import { WHATSAPP_ACTIONS, buildWhatsAppUrl, getWhatsAppMessage } from "@/lib/whatsapp";
+import {
+  ArrowLeft,
+  MapPin,
+  User,
+  Phone,
+  MessageCircle,
+  Mail,
+  CreditCard,
+  Ticket,
+  StickyNote,
+  Printer,
+} from "lucide-react";
 import { toast } from "sonner";
 import { ImmersiveLoader } from "@/components/ImmersiveLoader";
 
@@ -27,13 +41,19 @@ function AdminOrderDetail() {
   const upStatus = useServerFn(adminUpdateOrderStatus);
   const upPay = useServerFn(adminUpdatePaymentStatus);
   const upNotes = useServerFn(adminUpdateOrderNotes);
+  const getSettings = useServerFn(adminGetSettings);
   const qc = useQueryClient();
   const { data } = useQuery({
     queryKey: ["admin-order", id],
     queryFn: () => get({ data: { id } }),
   });
+  const { data: settingsData } = useQuery({
+    queryKey: ["admin-settings"],
+    queryFn: () => getSettings(),
+  });
   const order: any = data?.order;
   const [notes, setNotes] = useState("");
+  const [printOpen, setPrintOpen] = useState(false);
   useEffect(() => {
     if (order?.notes !== undefined) setNotes(order.notes ?? "");
   }, [order?.notes]);
@@ -69,6 +89,9 @@ function AdminOrderDetail() {
   };
 
   const addr = (order.shipping_address ?? {}) as any;
+  const whatsappNumber = addr.whatsapp || order.customer_phone;
+  const storeName = settingsData?.settings?.store_name ?? "VedaGlows";
+  const logoUrl = settingsData?.settings?.logo_url || "/favicon.png";
 
   return (
     <div className="space-y-5">
@@ -96,8 +119,7 @@ function AdminOrderDetail() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2 space-y-4">
-          <div className="rounded-2xl bg-white p-5 border border-foreground/8">
-            <h3 className="font-serif text-lg mb-3">Items</h3>
+          <Card title="Order Summary">
             <div className="divide-y divide-foreground/5">
               {(order.order_items ?? []).map((it: any) => (
                 <div key={it.id} className="py-3 flex items-center justify-between text-sm">
@@ -105,6 +127,7 @@ function AdminOrderDetail() {
                     <div className="font-medium">{it.product_name}</div>
                     <div className="text-[11px] text-foreground/55 font-mono">
                       {it.product_sku} · qty {it.quantity}
+                      {it.variant ? ` · ${it.variant}` : ""}
                     </div>
                   </div>
                   <div className="text-right">
@@ -131,7 +154,7 @@ function AdminOrderDetail() {
                 accent={Number(order.shipping) > 0 ? "" : "text-emerald-700"}
               />
               <div className="pt-2 mt-2 border-t border-foreground/8 flex justify-between font-serif text-xl">
-                <span>Total</span>
+                <span>Final Payable Amount</span>
                 <span>{inr(Number(order.total))}</span>
               </div>
               {order.payment_method === "cod" && (
@@ -149,10 +172,46 @@ function AdminOrderDetail() {
                 </div>
               )}
             </div>
-          </div>
+            {addr.note && (
+              <div className="mt-4 pt-4 border-t border-foreground/8">
+                <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-foreground/50 mb-1.5">
+                  <StickyNote className="h-3.5 w-3.5" /> Customer Notes
+                </div>
+                <p className="text-sm text-foreground/75">{addr.note}</p>
+              </div>
+            )}
+          </Card>
 
-          <div className="rounded-2xl bg-white p-5 border border-foreground/8">
-            <h3 className="font-serif text-lg mb-3">Order Timeline</h3>
+          <Card title="Payment Information">
+            <div className="text-sm space-y-1.5">
+              <Row
+                label="Payment Method"
+                value={order.payment_method === "cod" ? "Cash on Delivery" : "Online (Prepaid)"}
+              />
+              <Row label="Payment Status" value={order.payment_status} />
+              <Row label="Coupon Applied" value={order.coupon_code ?? "—"} />
+              <Row
+                label="Discount"
+                value={Number(order.discount) > 0 ? `− ${inr(Number(order.discount))}` : "—"}
+              />
+              <Row
+                label="Shipping Charges"
+                value={Number(order.shipping) > 0 ? inr(Number(order.shipping)) : "FREE"}
+              />
+              {order.razorpay_order_id && (
+                <div className="text-[10px] text-foreground/50 pt-1 truncate">
+                  RZP Order: {order.razorpay_order_id}
+                </div>
+              )}
+              {order.razorpay_payment_id && (
+                <div className="text-[10px] text-foreground/50 truncate">
+                  RZP Pay: {order.razorpay_payment_id}
+                </div>
+              )}
+            </div>
+          </Card>
+
+          <Card title="Order Timeline">
             <ol className="relative border-l border-foreground/10 ml-2 space-y-4 text-sm">
               <Step label="Order placed" date={formatDate(order.created_at)} done />
               <Step
@@ -167,10 +226,54 @@ function AdminOrderDetail() {
               <Step label="Shipped" done={["shipped", "delivered"].includes(order.status)} />
               <Step label="Delivered" done={order.status === "delivered"} />
             </ol>
-          </div>
+          </Card>
 
-          <div className="rounded-2xl bg-white p-5 border border-foreground/8">
-            <h3 className="font-serif text-lg mb-2">Internal Notes</h3>
+          <Card title="WhatsApp Actions">
+            <p className="text-xs text-foreground/55 mb-3">
+              Opens WhatsApp with a pre-filled message to {whatsappNumber || "the customer"}. Nothing
+              is sent automatically — review and press Send yourself.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {WHATSAPP_ACTIONS.map((action) => {
+                const message = getWhatsAppMessage(action.key, order.customer_name, order.order_number);
+                const url = whatsappNumber ? buildWhatsAppUrl(whatsappNumber, message) : null;
+                return (
+                  <a
+                    key={action.key}
+                    href={url ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-disabled={!url}
+                    onClick={(e) => {
+                      if (!url) {
+                        e.preventDefault();
+                        toast.error("No valid phone number on this order");
+                      }
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium border transition-colors ${
+                      url
+                        ? "border-[#3F8E5E]/30 bg-[#3F8E5E]/10 text-[#0F4A2C] hover:bg-[#3F8E5E]/20"
+                        : "border-foreground/10 text-foreground/40 cursor-not-allowed"
+                    }`}
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" /> {action.label}
+                  </a>
+                );
+              })}
+            </div>
+          </Card>
+
+          <Card title="Print Actions">
+            <button
+              onClick={() => setPrintOpen(true)}
+              className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs uppercase tracking-widest font-semibold text-white"
+              style={{ background: "#143A2A" }}
+            >
+              <Printer className="h-4 w-4" /> Print Shipping Slip
+            </button>
+          </Card>
+
+          <Card title="Internal Notes">
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -187,12 +290,11 @@ function AdminOrderDetail() {
                 Save
               </button>
             </div>
-          </div>
+          </Card>
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-2xl bg-white p-5 border border-foreground/8">
-            <h3 className="font-serif text-lg mb-3">Customer</h3>
+          <Card title="Customer Details">
             <div className="text-sm space-y-1.5">
               <div className="inline-flex items-center gap-2">
                 <User className="h-3.5 w-3.5 text-foreground/50" />
@@ -206,24 +308,28 @@ function AdminOrderDetail() {
                 <Phone className="h-3.5 w-3.5 text-foreground/50" />
                 {order.customer_phone}
               </div>
+              <div className="inline-flex items-center gap-2 text-foreground/70">
+                <MessageCircle className="h-3.5 w-3.5 text-foreground/50" />
+                {addr.whatsapp ? addr.whatsapp : "Same as mobile number"}
+              </div>
             </div>
-          </div>
+          </Card>
 
-          <div className="rounded-2xl bg-white p-5 border border-foreground/8">
-            <h3 className="font-serif text-lg mb-3 inline-flex items-center gap-2">
-              <MapPin className="h-4 w-4" />
-              Shipping Address
-            </h3>
-            <div className="text-sm text-foreground/70 leading-relaxed">
-              {addr.line1}
-              {addr.line2 ? `, ${addr.line2}` : ""}
-              <br />
-              {addr.city}, {addr.state} {addr.pincode}
+          <Card title="Shipping Information">
+            <div className="text-sm text-foreground/70 space-y-1.5">
+              <div className="inline-flex items-start gap-2">
+                <MapPin className="h-3.5 w-3.5 text-foreground/50 mt-0.5 shrink-0" />
+                <span>{addr.line1}</span>
+              </div>
+              <Row label="Landmark" value={addr.line2 || "—"} />
+              <Row label="City" value={addr.city || "—"} />
+              <Row label="State" value={addr.state || "—"} />
+              <Row label="Pincode" value={addr.pincode || "—"} />
+              <Row label="Country" value={addr.country || "—"} />
             </div>
-          </div>
+          </Card>
 
-          <div className="rounded-2xl bg-white p-5 border border-foreground/8 space-y-3">
-            <h3 className="font-serif text-lg">Manage</h3>
+          <Card title="Manage Order">
             <label className="block text-xs">
               <span className="text-[10px] uppercase tracking-widest text-foreground/55">
                 Order status
@@ -240,7 +346,7 @@ function AdminOrderDetail() {
                 ))}
               </select>
             </label>
-            <label className="block text-xs">
+            <label className="block text-xs mt-3">
               <span className="text-[10px] uppercase tracking-widest text-foreground/55">
                 Payment status
               </span>
@@ -256,7 +362,7 @@ function AdminOrderDetail() {
                 ))}
               </select>
             </label>
-            <div className="text-xs text-foreground/60 pt-2 border-t border-foreground/8 space-y-1">
+            <div className="text-xs text-foreground/60 pt-3 mt-3 border-t border-foreground/8 space-y-1">
               <div className="inline-flex items-center gap-2">
                 <CreditCard className="h-3.5 w-3.5" />
                 Payment: {order.payment_method.toUpperCase()}
@@ -267,29 +373,37 @@ function AdminOrderDetail() {
                   Coupon: {order.coupon_code}
                 </div>
               )}
-              {order.razorpay_order_id && (
-                <div className="text-[10px] text-foreground/50 mt-1 truncate">
-                  RZP Order: {order.razorpay_order_id}
-                </div>
-              )}
-              {order.razorpay_payment_id && (
-                <div className="text-[10px] text-foreground/50 truncate">
-                  RZP Pay: {order.razorpay_payment_id}
-                </div>
-              )}
             </div>
-          </div>
+          </Card>
         </div>
       </div>
+
+      {printOpen && (
+        <PrintSlipModal
+          order={order}
+          storeName={storeName}
+          logoUrl={logoUrl}
+          onClose={() => setPrintOpen(false)}
+        />
+      )}
+    </div>
+  );
+}
+
+function Card({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-2xl bg-white p-5 border border-foreground/8">
+      <h3 className="font-serif text-lg mb-3">{title}</h3>
+      {children}
     </div>
   );
 }
 
 function Row({ label, value, accent = "" }: { label: string; value: string; accent?: string }) {
   return (
-    <div className={`flex justify-between ${accent || "text-foreground/70"}`}>
+    <div className={`flex justify-between gap-3 ${accent || "text-foreground/70"}`}>
       <span>{label}</span>
-      <span>{value}</span>
+      <span className="text-right">{value}</span>
     </div>
   );
 }
