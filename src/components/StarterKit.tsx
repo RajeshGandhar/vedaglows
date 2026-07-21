@@ -51,7 +51,7 @@ const TRUST = [
 
 const GALLERY = [
   {
-    src: "/kit image.png",
+    src: "/kit image.webp",
     alt: "VedaGlows 28-Day Skin Reset Kit — full set with box",
     label: "The Kit",
   },
@@ -70,9 +70,9 @@ const GALLERY = [
     alt: "Deep Detox — Herbal Detox Facial",
     label: "Deep Detox",
   },
-  { src: "/6.png", alt: "Additional view 2", label: "View 2" },
-  { src: "/7.png", alt: "Additional view 3", label: "View 3" },
-  { src: "/8.png", alt: "Additional view 4", label: "View 4" },
+  { src: "/6.webp", alt: "Additional view 2", label: "View 2" },
+  { src: "/7.webp", alt: "Additional view 3", label: "View 3" },
+  { src: "/8.webp", alt: "Additional view 4", label: "View 4" },
 ];
 
 export function StarterKit() {

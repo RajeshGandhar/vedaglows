@@ -136,7 +136,7 @@ export function Reset() {
               <div style={{ animation: "resetFloat 7s ease-in-out infinite" }}>
                 <img
                   decoding="async"
-                  src={"/kittbelow.png"}
+                  src={"/kittbelow.webp"}
                   alt="VedaGlows 28-Day Skin Reset Starter Kit with Daily Clean, Glow Repair, and Deep Detox"
                   className="w-full h-auto"
                   draggable={false}

@@ -1010,7 +1010,7 @@ function MobileProductShowcase({
           >
             <div className="relative overflow-hidden rounded-[6px]">
               <img
-                src="/kitt.png"
+                src="/kitt.webp"
                 alt="Starter Kit"
                 className="w-full h-auto object-contain transition-[filter] duration-700"
                 style={{
